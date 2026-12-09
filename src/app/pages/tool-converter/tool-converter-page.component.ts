@@ -55,25 +55,19 @@ interface MaxWidthOption {
       <!-- Subtle Atmospheric Header Band -->
       <div class="relative -mt-4 overflow-hidden">
         <div class="pointer-events-none absolute inset-0 z-0" aria-hidden="true">
-          <img
-            src="/images/gallery/art-tribal-relief.jpg"
-            alt=""
-            class="h-full w-full object-cover object-center opacity-[0.14] saturate-[0.75]"
-          />
-          <div class="afro-ambient-glow absolute inset-0"></div>
-          <div class="absolute inset-0 bg-gradient-to-b from-canvas/85 via-canvas/75 to-canvas"></div>
+          <div class="afro-ambient-glow absolute inset-0 opacity-65"></div>
         </div>
 
-        <header class="relative z-10 mx-auto w-full max-w-[1320px] px-5 pt-10 pb-8 sm:px-[8.9vw] sm:pt-12 sm:pb-10 md:px-14 md:pt-16 md:pb-12 xl:px-20">
-          <p class="m-0 mb-3 font-code text-[0.74rem] uppercase tracking-[0.26em] text-lime-alt">
+        <header class="relative z-10 mx-auto w-full max-w-[1320px] px-5 pt-6 pb-6 sm:px-[8.9vw] sm:pt-12 sm:pb-10 md:px-14 md:pt-16 md:pb-12 xl:px-20">
+          <p class="m-0 mb-2 font-code text-[0.68rem] uppercase tracking-[0.2em] text-lime-alt sm:mb-3 sm:text-[0.74rem] sm:tracking-[0.26em]">
             Outil gratuit · 100 % privé dans votre navigateur
           </p>
           <h1
-            class="m-0 font-display text-[clamp(2.1rem,4.5vw,3.5rem)] font-extrabold tracking-[-0.04em] leading-[1.08] text-ink-strong"
+            class="m-0 font-display text-[clamp(1.6rem,4.5vw,3.5rem)] font-extrabold tracking-[-0.04em] leading-[1.08] text-ink-strong"
           >
             <span class="font-normal text-lime">/</span>outil converter<span class="text-electric">.</span>
           </h1>
-          <p class="mt-4 mb-0 max-w-[680px] text-[1.04rem] leading-[1.6] text-ink md:text-[1.12rem]">
+          <p class="mt-3 mb-0 max-w-[680px] text-[0.9rem] leading-[1.58] text-ink sm:mt-4 sm:text-[1.04rem] sm:leading-[1.6] md:text-[1.12rem]">
             Convertissez et compressez vos images (PNG, JPG, WebP) en quelques secondes, directement
             sur votre appareil. Aucune image n’est envoyée sur un serveur.
           </p>
@@ -147,7 +141,7 @@ interface MaxWidthOption {
               [value]="qualityPercent()"
               [disabled]="outputFormat() === 'image/png'"
               (input)="onQualityInput($event)"
-              class="h-2 w-full cursor-pointer appearance-none rounded-lg bg-canvas accent-[#E50914] disabled:cursor-not-allowed disabled:opacity-40"
+              class="h-2 w-full cursor-pointer appearance-none rounded-lg bg-canvas accent-[#3B82F6] disabled:cursor-not-allowed disabled:opacity-40"
             />
 
             @if (outputFormat() === 'image/png') {
@@ -435,7 +429,7 @@ interface MaxWidthOption {
           class="mt-12 grid grid-cols-1 gap-4 border-t border-border/60 pt-10 sm:grid-cols-3"
         >
           <div class="rounded-lg border border-border/60 bg-surface/65 p-5">
-            <p class="m-0 font-code text-[0.72rem] uppercase tracking-[0.16em] text-electric">
+            <p class="m-0 font-code text-[0.72rem] uppercase tracking-[0.16em] text-electric-bright">
               01 · Confidentialité
             </p>
             <p class="mt-2 mb-0 text-[0.9rem] leading-[1.55] text-ink">
@@ -444,7 +438,7 @@ interface MaxWidthOption {
             </p>
           </div>
           <div class="rounded-lg border border-border/60 bg-surface/65 p-5">
-            <p class="m-0 font-code text-[0.72rem] uppercase tracking-[0.16em] text-electric">
+            <p class="m-0 font-code text-[0.72rem] uppercase tracking-[0.16em] text-electric-bright">
               02 · Rapide &amp; par lot
             </p>
             <p class="mt-2 mb-0 text-[0.9rem] leading-[1.55] text-ink">
@@ -453,7 +447,7 @@ interface MaxWidthOption {
             </p>
           </div>
           <div class="rounded-lg border border-border/60 bg-surface/65 p-5">
-            <p class="m-0 font-code text-[0.72rem] uppercase tracking-[0.16em] text-electric">
+            <p class="m-0 font-code text-[0.72rem] uppercase tracking-[0.16em] text-electric-bright">
               03 · Prêt pour le web
             </p>
             <p class="mt-2 mb-0 text-[0.9rem] leading-[1.55] text-ink">

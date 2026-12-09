@@ -14,7 +14,7 @@ interface SiteNavLink {
   imports: [RouterLink, RouterLinkActive],
   template: `
     <header
-      class="relative z-[1000] mx-auto flex w-full max-w-[1320px] items-center justify-between px-5 pt-6 pb-4 sm:px-[8.9vw] sm:pt-8 sm:pb-5 md:px-14 md:pt-10 md:pb-6 xl:px-20"
+      class="relative z-[1000] mx-auto flex w-full max-w-[1320px] items-center justify-between px-6 pt-5 pb-4 sm:px-[8.9vw] sm:pt-8 sm:pb-5 md:px-14 md:pt-10 md:pb-6 xl:px-20"
     >
       <!-- Bespoke Bold Wordmark Logo: Pure White + Signature Red Dot -->
       <a
@@ -24,12 +24,12 @@ interface SiteNavLink {
         class="group relative z-[1002] inline-flex items-baseline gap-0.5 text-ink-strong transition-opacity duration-300 hover:opacity-90"
       >
         <span
-          class="font-display text-[1.55rem] font-extrabold tracking-[-0.055em] leading-none sm:text-[1.75rem]"
+          class="font-display text-[1.35rem] font-extrabold tracking-[-0.055em] leading-none sm:text-[1.75rem]"
         >
           dominique
         </span>
         <span
-          class="inline-block h-2 w-2 rounded-full bg-electric transition-transform duration-300 group-hover:scale-125"
+          class="inline-block h-1.5 w-1.5 rounded-full bg-electric transition-transform duration-300 group-hover:scale-125 sm:h-2 sm:w-2"
           aria-hidden="true"
         ></span>
       </a>
@@ -138,7 +138,7 @@ interface SiteNavLink {
           </span>
           <ul class="flex flex-col gap-2.5 text-[0.98rem] sm:text-[1.02rem] md:text-[0.95rem]">
             <li>
-              <a [href]="'mailto:' + profile.email" class="ola-link break-all text-electric sm:break-normal">
+              <a [href]="'mailto:' + profile.email" class="ola-link break-all text-electric-bright sm:break-normal">
                 {{ profile.email }}
               </a>
             </li>
@@ -147,7 +147,7 @@ interface SiteNavLink {
                 [href]="whatsappUrl"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="ola-link text-electric"
+                class="ola-link text-electric-bright"
               >
                 WhatsApp · +226 64 54 83 55
               </a>

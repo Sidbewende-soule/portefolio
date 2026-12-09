@@ -10,69 +10,90 @@ import { MotionService } from '../../services/motion.service';
   imports: [RouterLink],
   template: `
     <div #rootEl class="page-enter">
-      <!-- Minimalist Editorial Hero — Obsidian Canvas Opening Into Backlit Black & Red Relief -->
+      <!-- Distinct Elevated Architectural Hero Stage (Full-Viewport 100svh on Mobile, 2-Column Editorial on Desktop) -->
       <section
         #heroEl
         aria-labelledby="home-heading"
-        class="relative overflow-hidden bg-canvas pt-6 pb-4 sm:pt-10 sm:pb-6 md:-mt-[108px] md:flex md:min-h-[80vh] md:items-center md:pt-[156px] md:pb-24 lg:min-h-[86vh] lg:pt-[168px] lg:pb-28"
+        class="relative -mt-[80px] flex min-h-screen min-h-[100svh] items-center overflow-hidden border-b border-border/75 bg-purple pt-[112px] pb-20 shadow-[0_24px_64px_-20px_rgba(0,0,0,0.95)] sm:-mt-[96px] sm:pt-[132px] sm:pb-20 md:-mt-[108px] md:min-h-[78vh] md:max-h-[840px] md:pt-[148px] md:pb-20 lg:min-h-[84vh] lg:pt-[156px] lg:pb-24"
       >
-        <!-- Unified Crimson Studio Bounce Light -->
-        <div class="hero-mural-glow pointer-events-none absolute inset-0 z-0" aria-hidden="true"></div>
-
-        <!-- Subtle Top Navbar Legibility Veil (Desktop/Tablet) -->
+        <!-- Unified Cobalt Studio Ambient Light (Right-Anchored from Mobile to Desktop) -->
         <div
           aria-hidden="true"
-          class="pointer-events-none hidden md:block md:absolute md:inset-x-0 md:top-0 md:z-[2] md:h-32 md:bg-gradient-to-b md:from-canvas/85 md:via-canvas/35 md:to-transparent"
+          class="pointer-events-none absolute inset-0 z-0 bg-[radial-gradient(ellipse_55%_55%_at_84%_38%,rgba(37,99,235,0.22),transparent_72%)] md:hidden"
+        ></div>
+        <div
+          class="hero-mural-glow pointer-events-none hidden md:block md:absolute md:inset-0 md:z-0"
+          aria-hidden="true"
         ></div>
 
-        <!-- Pure Obsidian Typography Column (Zero Fog, Maximum Contrast) -->
-        <div class="relative z-10 mx-auto w-full max-w-[1320px] px-5 sm:px-[8.9vw] md:px-14 xl:px-20">
-          <div class="relative max-w-[560px] lg:max-w-[610px]">
-            <!-- Backlit Crimson Hairline Echoing the Wall's Glowing Seams -->
+        <!-- Side-by-Side Compact Rail: Title Left + Symbol Right on Mobile; Full 2-Column on Desktop -->
+        <div class="relative z-10 mx-auto grid w-full max-w-[1320px] grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-5 px-5 sm:gap-x-7 sm:gap-y-6 sm:px-[8.9vw] md:grid-cols-12 md:gap-x-10 md:gap-y-0 md:px-14 lg:gap-x-14 xl:px-20">
+          <!-- Title Block (Left beside Symbol on Mobile; Top-Left on Desktop) -->
+          <div class="min-w-0 md:col-span-7 md:self-end">
             <div
               data-home-stagger
-              class="mb-5 flex items-center gap-3 sm:mb-6"
+              class="mb-4 hidden items-center gap-3 sm:mb-5 md:flex"
               aria-hidden="true"
             >
-              <span class="h-[2px] w-11 bg-electric shadow-[0_0_16px_rgba(255,34,43,0.85)]"></span>
-              <span class="h-1 w-1 rounded-full bg-electric-bright shadow-[0_0_10px_rgba(255,34,43,0.9)]"></span>
+              <span class="h-[2px] w-11 bg-electric shadow-[0_0_16px_rgba(59,130,246,0.85)]"></span>
+              <span class="h-1 w-1 rounded-full bg-electric-bright shadow-[0_0_10px_rgba(96,165,250,0.9)]"></span>
             </div>
 
             <h1
               id="home-heading"
               data-home-stagger
-              class="m-0 font-display text-[clamp(1.85rem,6.2vw,3.85rem)] font-extrabold leading-[1.04] tracking-[-0.035em] text-ink-strong [text-shadow:0_4px_24px_rgba(0,0,0,0.9)]"
+              class="m-0 font-display text-[clamp(1.36rem,5.5vw,2.25rem)] font-extrabold leading-[1.08] tracking-[-0.035em] text-ink-strong md:text-[clamp(2.35rem,4.4vw,3.75rem)] md:leading-[1.06]"
             >
               <span class="block">INGÉNIEUR WEB<span class="text-electric">.</span></span>
-              <span class="mt-1.5 block text-electric-bright">
+              <span class="mt-1 block text-electric-bright md:mt-1.5">
                 PROPULSÉ PAR L’IA<span class="text-ink-strong">.</span>
               </span>
             </h1>
+          </div>
 
+          <!-- Compact Sculpted Blue Symbol (Right beside Title on Mobile; Centered Right Column on Desktop) -->
+          <div class="flex justify-end md:col-span-5 md:row-span-2 md:self-center" aria-hidden="true">
+            <div class="relative w-[86px] sm:w-[136px] md:w-[255px] lg:w-[330px] xl:w-[370px]">
+              <div
+                class="pointer-events-none absolute -inset-4 rounded-full bg-electric/24 blur-2xl sm:-inset-6 md:-inset-8 md:bg-electric/18 md:blur-3xl"
+              ></div>
+              <div class="relative aspect-square w-full">
+                <img
+                  data-home-mural
+                  src="/images/hero-geometric-blue-nobg.png"
+                  alt=""
+                  fetchpriority="high"
+                  class="h-full w-full object-contain drop-shadow-[0_10px_24px_rgba(37,99,235,0.42)] md:drop-shadow-[0_18px_36px_rgba(37,99,235,0.34)] will-change-transform"
+                />
+              </div>
+            </div>
+          </div>
+
+          <!-- Subtitle & Actions (Full Width Left-Aligned below Title+Symbol on Mobile; Directly below Title on Desktop) -->
+          <div class="col-span-2 md:col-span-7 md:self-start">
             <p
               data-home-stagger
-              class="mt-5 mb-0 max-w-[460px] text-[0.95rem] leading-[1.7] text-ink [text-shadow:0_2px_16px_rgba(0,0,0,0.9)] md:text-[1.02rem]"
+              class="m-0 max-w-[440px] text-[0.88rem] leading-[1.62] text-ink/90 sm:text-[0.95rem] md:mt-5 md:max-w-[460px] md:text-[1.02rem] md:leading-[1.7]"
             >
-              Je crée des sites et des applications simples, rapides et utiles, en combinant
-              savoir-faire technique et outils d’intelligence artificielle.
+              Sites et applications simples, rapides et utiles — propulsés par l’intelligence artificielle.
             </p>
 
             <div
               data-home-stagger
-              class="mt-7 flex flex-col items-start gap-4 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-7"
+              class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3.5 sm:mt-7 sm:gap-x-6 md:mt-8 md:gap-x-7"
             >
               <a
                 routerLink="/contact"
-                class="inline-flex w-full items-center justify-center gap-2 rounded-md bg-electric px-6 py-3.5 text-[0.84rem] font-bold uppercase tracking-[0.1em] text-ink-strong shadow-[0_12px_32px_-8px_rgba(229,9,20,0.65)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-electric-bright hover:shadow-[0_16px_38px_-6px_rgba(255,34,43,0.75)] sm:w-auto sm:text-[0.86rem]"
+                class="inline-flex items-center justify-center gap-2 rounded-md bg-electric px-5 py-3 text-[0.78rem] font-bold uppercase tracking-[0.1em] text-ink-strong shadow-[0_12px_32px_-8px_rgba(37,99,235,0.65)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-electric-bright hover:shadow-[0_16px_38px_-6px_rgba(59,130,246,0.75)] sm:px-6 sm:py-3.5 sm:text-[0.84rem] md:text-[0.86rem]"
               >
                 <span>Démarrer un projet</span>
-                <svg class="h-4 w-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <svg class="h-3.5 w-3.5 sm:h-4 sm:w-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M3.5 12.5 12.5 3.5M6 3.5h6.5V10" />
                 </svg>
               </a>
 
-              <a routerLink="/projets" class="ola-arrow-link text-[0.96rem]">
-                Voir les projets
+              <a routerLink="/projets" class="ola-arrow-link text-[0.88rem] sm:text-[0.94rem] md:text-[0.96rem]">
+                Projets
                 <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M3.5 12.5 12.5 3.5M6 3.5h6.5V10" />
                 </svg>
@@ -81,67 +102,58 @@ import { MotionService } from '../../services/motion.service';
           </div>
         </div>
 
-        <!-- Sculpted Black & Red Backlit Architectural Relief (Crisp, Unfogged Emergence) -->
+        <!-- Crisp Architectural Bottom Horizon + Subtle Scroll Cue (Visible on Mobile & Desktop) -->
         <div
           aria-hidden="true"
-          class="hero-mural-mask pointer-events-none relative z-[1] mt-7 aspect-[16/9] w-full overflow-hidden md:absolute md:inset-y-0 md:right-0 md:mt-0 md:aspect-auto md:h-full md:w-[62%] lg:w-[66%] xl:w-[64%]"
-        >
-          <img
-            data-home-mural
-            src="/images/Composition%20murale%20g%C3%A9om%C3%A9trique%20noire%20et%20rouge.png"
-            alt=""
-            fetchpriority="high"
-            class="h-full w-full scale-[1.06] object-cover object-[58%_center] brightness-[1.02] contrast-[1.08] saturate-[1.08] will-change-transform"
-          />
-        </div>
-
-        <!-- Seamless Bottom Fade + Subtle Red Scroll Hairline -->
-        <div
-          aria-hidden="true"
-          class="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-20 bg-gradient-to-t from-canvas via-canvas/60 to-transparent"
+          class="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-px bg-gradient-to-r from-transparent via-electric-bright/65 to-transparent"
         ></div>
         <div
           aria-hidden="true"
-          class="pointer-events-none hidden md:flex md:absolute md:bottom-6 md:left-1/2 md:z-20 md:-translate-x-1/2 md:flex-col md:items-center"
+          class="pointer-events-none absolute bottom-5 left-1/2 z-20 flex -translate-x-1/2 flex-col items-center gap-1.5"
         >
-          <span class="block h-8 w-px bg-gradient-to-b from-electric/80 via-electric/25 to-transparent"></span>
+          <span class="block h-8 w-px bg-gradient-to-b from-electric-bright/85 via-electric/35 to-transparent"></span>
+          <svg
+            class="h-3 w-3 text-electric-bright/75 md:hidden"
+            viewBox="0 0 12 12"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M2.5 4.5 6 8l3.5-3.5" />
+          </svg>
         </div>
       </section>
 
-      <!-- Selected Work Preview Strip with Fluid Sculpted Tribal Relief -->
+      <!-- Selected Work Preview Strip (lets continuous blue wave canvas breathe cleanly) -->
       <section
         aria-labelledby="selected-work-heading"
-        class="relative overflow-hidden py-12 sm:py-16 md:py-22"
+        class="relative overflow-hidden py-14 sm:py-16 md:py-22"
       >
         <div class="pointer-events-none absolute inset-0 z-0" aria-hidden="true">
-          <img
-            src="/images/gallery/art-tribal-relief.jpg"
-            alt=""
-            loading="lazy"
-            class="h-full w-full object-cover object-center opacity-[0.12] saturate-[0.75]"
-          />
-          <div class="afro-ambient-glow absolute inset-0 opacity-65"></div>
-          <div class="absolute inset-0 bg-gradient-to-b from-canvas via-canvas/75 to-canvas"></div>
+          <div class="afro-ambient-glow absolute inset-0 opacity-45 sm:opacity-60"></div>
         </div>
 
-        <div class="relative z-10 mx-auto w-full max-w-[1320px] px-5 sm:px-[8.9vw] md:px-14 xl:px-20">
-          <div class="mb-7 flex flex-col items-start justify-between gap-3 sm:mb-8 sm:flex-row sm:items-end sm:gap-4">
+        <div class="relative z-10 mx-auto w-full max-w-[1320px] px-6 sm:px-[8.9vw] md:px-14 xl:px-20">
+          <div class="mb-7 flex items-baseline justify-between gap-4 sm:mb-8 sm:items-end">
             <h2
               id="selected-work-heading"
-              class="m-0 font-display text-[1.45rem] font-bold tracking-[-0.03em] text-ink-strong md:text-[1.7rem]"
+              class="m-0 font-display text-[1.2rem] font-bold tracking-[-0.03em] text-ink-strong sm:text-[1.45rem] md:text-[1.7rem]"
             >
-              <span class="text-lime">/</span>réalisations clés.
+              <span class="text-lime">/</span>réalisations<span class="hidden sm:inline"> clés</span>.
             </h2>
 
-            <a routerLink="/projets" class="ola-arrow-link text-[0.94rem]">
-              Voir les {{ totalProjects }} projets
+            <a routerLink="/projets" class="ola-arrow-link shrink-0 text-[0.84rem] sm:text-[0.94rem]">
+              <span class="sm:hidden">Tout voir</span>
+              <span class="hidden sm:inline">Voir les {{ totalProjects }} projets</span>
               <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M3.5 12.5 12.5 3.5M6 3.5h6.5V10" />
               </svg>
             </a>
           </div>
 
-          <ul class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6" data-reveal="stagger">
+          <ul class="grid grid-cols-1 gap-6 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 lg:gap-6" data-reveal="stagger">
             @for (project of featuredProjects; track project.id) {
               <li class="ola-card group relative flex flex-col overflow-hidden border border-border/60">
                 <a
@@ -157,26 +169,26 @@ import { MotionService } from '../../services/motion.service';
                       class="h-full w-full object-cover object-top"
                     />
                     <span
-                      class="absolute top-3 right-3 rounded bg-canvas/85 px-2.5 py-1 font-code text-[0.68rem] font-medium text-electric-bright backdrop-blur-sm"
+                      class="hidden sm:inline-block absolute top-3 right-3 rounded bg-canvas/85 px-2.5 py-1 font-code text-[0.68rem] font-medium text-electric-bright backdrop-blur-sm"
                     >
                       {{ project.year }}
                     </span>
                   </div>
 
-                  <div class="flex flex-1 flex-col justify-between p-5">
+                  <div class="flex flex-1 flex-col justify-between p-4 sm:p-5">
                     <div>
-                      <p class="m-0 mb-1 font-code text-[0.68rem] uppercase tracking-[0.14em] text-muted">
+                      <p class="hidden sm:block m-0 mb-1 font-code text-[0.68rem] uppercase tracking-[0.14em] text-muted">
                         {{ project.category }}
                       </p>
-                      <h3 class="m-0 text-[1.08rem] font-bold tracking-[-0.02em] text-ink-strong transition-colors group-hover:text-electric-bright">
+                      <h3 class="m-0 text-[0.98rem] font-bold tracking-[-0.02em] text-ink-strong transition-colors group-hover:text-electric-bright sm:text-[1.08rem]">
                         {{ project.title }}
                       </h3>
-                      <p class="mt-2 mb-0 line-clamp-2 text-[0.86rem] leading-[1.55] text-muted">
+                      <p class="hidden sm:block mt-2 mb-0 line-clamp-2 text-[0.86rem] leading-[1.55] text-muted">
                         {{ project.summary }}
                       </p>
                     </div>
 
-                    <div class="mt-4 flex items-center justify-between gap-3 border-t border-border/50 pt-3.5 text-[0.82rem] font-medium text-electric">
+                    <div class="mt-3 flex items-center justify-between gap-3 border-t border-border/45 pt-3 text-[0.78rem] font-medium text-electric-bright sm:mt-4 sm:pt-3.5 sm:text-[0.82rem]">
                       <span class="min-w-0 truncate">{{ project.domain }}</span>
                       <span class="shrink-0 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true">→</span>
                     </div>
@@ -188,10 +200,10 @@ import { MotionService } from '../../services/motion.service';
 
           <!-- True Widescreen Uncropped Mask Portrait Banner (@vyjor / @chefduvillage47) -->
           <div
-            class="relative mt-12 flex min-h-[260px] items-center overflow-hidden rounded-xl border border-border/75 bg-canvas sm:mt-14 sm:min-h-[280px] md:mt-16 md:min-h-[340px]"
+            class="relative mt-14 flex min-h-[190px] items-center overflow-hidden rounded-xl border border-border/75 bg-canvas sm:mt-16 sm:min-h-[280px] md:min-h-[340px]"
           >
             <img
-              src="/images/gallery/art-mask-banner-wide.jpg"
+              src="/images/gallery/art-mask-banner-wide-blue.jpg"
               alt=""
               loading="lazy"
               aria-hidden="true"
@@ -203,23 +215,23 @@ import { MotionService } from '../../services/motion.service';
             ></div>
 
             <div class="relative z-10 w-full max-w-[640px] p-6 sm:p-8 md:p-12">
-              <p class="m-0 mb-2 font-code text-[0.72rem] uppercase tracking-[0.2em] text-lime-alt">
+              <p class="hidden sm:block m-0 mb-2 font-code text-[0.72rem] uppercase tracking-[0.2em] text-lime-alt">
                 Savoir-faire · Pratique · IA
               </p>
-              <h3 class="m-0 text-[1.25rem] font-bold tracking-[-0.03em] text-ink-strong [text-shadow:0_2px_18px_rgba(0,0,0,0.75)] sm:text-[1.45rem] md:text-[1.75rem]">
+              <h3 class="m-0 text-[1.1rem] font-bold tracking-[-0.03em] text-ink-strong [text-shadow:0_2px_18px_rgba(0,0,0,0.75)] sm:text-[1.45rem] md:text-[1.75rem]">
                 Ancré en Afrique, livré aux standards mondiaux.
               </h3>
 
-              <div class="mt-6 flex flex-col items-start gap-4 sm:mt-7 sm:flex-row sm:flex-wrap sm:items-center sm:gap-6">
-                <a routerLink="/a-propos" class="ola-arrow-link text-[0.94rem] sm:text-[0.96rem]">
+              <div class="mt-5 flex flex-wrap items-center gap-4 sm:mt-7 sm:gap-6">
+                <a routerLink="/a-propos" class="hidden sm:inline-flex ola-arrow-link text-[0.96rem]">
                   Ma façon de travailler
                   <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M3.5 12.5 12.5 3.5M6 3.5h6.5V10" />
                   </svg>
                 </a>
-                <a routerLink="/contact" class="ola-btn w-full gap-3 bg-canvas/70 backdrop-blur-sm sm:w-auto sm:gap-4">
+                <a routerLink="/contact" class="ola-btn gap-3 bg-canvas/70 backdrop-blur-sm sm:gap-4">
                   <span>Démarrer un projet</span>
-                  <svg class="w-8 sm:w-11" height="14" viewBox="0 0 72 22" fill="none" aria-hidden="true">
+                  <svg class="w-7 sm:w-11" height="14" viewBox="0 0 72 22" fill="none" aria-hidden="true">
                     <path
                       stroke="currentColor"
                       stroke-width="2"
@@ -272,22 +284,23 @@ export class HomePageComponent implements OnDestroy {
 
           const mural = root.querySelector<HTMLElement>('[data-home-mural]');
           if (mural) {
-            gsap.fromTo(
-              mural,
-              { scale: 1.1, opacity: 0 },
-              {
-                scale: 1.06,
-                opacity: 1,
-                duration: 1.15,
-                ease: 'power2.out',
-                clearProps: 'opacity',
-              }
-            );
-
             const hero = this.heroEl()?.nativeElement;
             const supportsHover =
               typeof window !== 'undefined' &&
               window.matchMedia?.('(hover: hover) and (pointer: fine)')?.matches;
+            const restingScale = 1;
+
+            gsap.fromTo(
+              mural,
+              { scale: 0.96, opacity: 0 },
+              {
+                scale: restingScale,
+                opacity: 1,
+                duration: 0.95,
+                ease: 'power2.out',
+                clearProps: 'opacity',
+              }
+            );
 
             if (hero && supportsHover) {
               const moveX = gsap.quickTo(mural, 'x', { duration: 0.9, ease: 'power3.out' });
@@ -298,8 +311,8 @@ export class HomePageComponent implements OnDestroy {
                 if (!rect.width || !rect.height) return;
                 const nx = (event.clientX - rect.left) / rect.width - 0.5;
                 const ny = (event.clientY - rect.top) / rect.height - 0.5;
-                moveX(nx * -14);
-                moveY(ny * -10);
+                moveX(nx * -8);
+                moveY(ny * -6);
               };
 
               const onPointerLeave = () => {

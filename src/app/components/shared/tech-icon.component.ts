@@ -1,5 +1,7 @@
 import { Component, computed, input } from '@angular/core';
 
+let nextIconUid = 0;
+
 @Component({
   selector: 'app-tech-icon',
   template: `
@@ -143,10 +145,46 @@ import { Component, computed, input } from '@angular/core';
             <path stroke="#fff" stroke-width="2" d="M24 18.5v11M24 18.5l5.5 5.5" />
           </svg>
         }
+        @case ('claude') {
+          <svg viewBox="0 0 48 48" class="h-full w-full">
+            <rect width="48" height="48" fill="#1F1815" />
+            <g stroke="#D97757" stroke-width="2.7" stroke-linecap="round">
+              <line x1="24" y1="10" x2="24" y2="38" />
+              <line x1="10" y1="24" x2="38" y2="24" />
+              <line x1="14.1" y1="14.1" x2="33.9" y2="33.9" />
+              <line x1="33.9" y1="14.1" x2="14.1" y2="33.9" />
+              <line x1="18.6" y1="11.1" x2="29.4" y2="36.9" />
+              <line x1="29.4" y1="11.1" x2="18.6" y2="36.9" />
+              <line x1="11.1" y1="18.6" x2="36.9" y2="29.4" />
+              <line x1="36.9" y1="18.6" x2="11.1" y2="29.4" />
+            </g>
+            <circle cx="24" cy="24" r="3.4" fill="#D97757" />
+          </svg>
+        }
+        @case ('gemini') {
+          <svg viewBox="0 0 48 48" class="h-full w-full">
+            <defs>
+              <linearGradient [attr.id]="geminiGradId" x1="8" y1="8" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#38BDF8" />
+                <stop offset="50%" stop-color="#4285F4" />
+                <stop offset="100%" stop-color="#8B5CF6" />
+              </linearGradient>
+            </defs>
+            <rect width="48" height="48" fill="#0F172A" />
+            <path [attr.fill]="'url(#' + geminiGradId + ')'" d="M24 8c1.4 8.6 7.4 14.6 16 16-8.6 1.4-14.6 7.4-16 16-1.4-8.6-7.4-14.6-16-16 8.6-1.4 14.6-7.4 16-16z" />
+          </svg>
+        }
+        @case ('codex') {
+          <svg viewBox="0 0 48 48" class="h-full w-full">
+            <rect width="48" height="48" fill="#0D1117" />
+            <path fill="none" stroke="#10A37F" stroke-width="2.4" stroke-linejoin="round" d="M24 10l12 7v14l-12 7-12-7V17l12-7z" />
+            <path fill="none" stroke="#F5F5F5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M19.5 20.5 16 24l3.5 3.5M28.5 20.5 32 24l-3.5 3.5M25.5 19l-3 10" />
+          </svg>
+        }
         @default {
           <svg viewBox="0 0 48 48" class="h-full w-full">
-            <rect width="48" height="48" fill="#1A1814" />
-            <text x="24" y="28" text-anchor="middle" fill="#F2541B" font-family="monospace" font-weight="700" font-size="14">&lt;/&gt;</text>
+            <rect width="48" height="48" fill="#141820" />
+            <text x="24" y="28" text-anchor="middle" fill="#3B82F6" font-family="monospace" font-weight="700" font-size="14">&lt;/&gt;</text>
           </svg>
         }
       }
@@ -155,6 +193,7 @@ import { Component, computed, input } from '@angular/core';
 })
 export class TechIconComponent {
   readonly tech = input.required<string>();
+  protected readonly geminiGradId = `gemini-grad-${++nextIconUid}`;
 
   protected readonly label = computed(() => this.tech());
 
@@ -177,6 +216,9 @@ export class TechIconComponent {
     if (normalized.includes('docker')) return 'docker';
     if (normalized.includes('figma')) return 'figma';
     if (normalized.includes('git')) return 'git';
+    if (normalized.includes('claude')) return 'claude';
+    if (normalized.includes('gemini')) return 'gemini';
+    if (normalized.includes('codex')) return 'codex';
     return 'default';
   });
 }

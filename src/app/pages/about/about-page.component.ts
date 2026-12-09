@@ -21,35 +21,26 @@ import { TechMarqueeComponent } from '../../components/hero/tech-marquee.compone
       <!-- Full-Bleed Fluid Atmospheric Header with Edge-Feathered Mask & Cowrie Portrait -->
       <div class="relative -mt-4 overflow-hidden">
         <div class="pointer-events-none absolute inset-0 z-0" aria-hidden="true">
-          <img
-            src="/images/gallery/art-tribal-relief.jpg"
-            alt=""
-            class="h-full w-full object-cover object-center opacity-22 saturate-[0.78]"
-          />
-          <div class="afro-ambient-glow absolute inset-0"></div>
-          <div class="absolute inset-0 bg-gradient-to-r from-canvas/95 via-canvas/82 to-canvas/60"></div>
-          <div class="absolute inset-0 bg-gradient-to-b from-canvas/80 via-transparent to-canvas"></div>
+          <div class="afro-ambient-glow absolute inset-0 opacity-70"></div>
         </div>
 
-        <header class="relative z-10 mx-auto grid w-full max-w-[1320px] grid-cols-1 items-center gap-8 px-5 pt-10 pb-12 sm:px-[8.9vw] sm:gap-10 sm:pt-12 sm:pb-16 md:px-14 md:pt-16 md:pb-18 lg:grid-cols-12 xl:px-20">
+        <header class="relative z-10 mx-auto grid w-full max-w-[1320px] grid-cols-1 items-center gap-8 px-6 pt-8 pb-10 sm:gap-10 sm:px-[8.9vw] sm:pt-12 sm:pb-16 md:px-14 md:pt-16 md:pb-18 lg:grid-cols-12 xl:px-20">
           <div class="lg:col-span-7">
             <h1
-              class="m-0 font-display text-[clamp(2.1rem,4.5vw,3.5rem)] font-extrabold tracking-[-0.04em] leading-[1.08] text-ink-strong"
+              class="m-0 font-display text-[clamp(1.6rem,4.5vw,3.5rem)] font-extrabold tracking-[-0.04em] leading-[1.08] text-ink-strong"
             >
               <span class="font-normal text-lime">/</span>à-propos<span class="text-electric">.</span>
             </h1>
-            <p class="mt-5 mb-0 text-[1.18rem] font-semibold leading-[1.45] text-ink-strong md:text-[1.32rem]">
-              Je suis <span class="text-electric">Dominique SOULE</span>, ingénieur web basé à
-              Ouagadougou.
+            <p class="mt-4 mb-0 text-[1rem] font-semibold leading-[1.48] text-ink-strong sm:mt-5 sm:text-[1.18rem] md:text-[1.32rem]">
+              Je suis <span class="text-electric-bright">Dominique SOULE</span>, ingénieur web à Ouagadougou.
             </p>
-            <p class="mt-3 mb-0 text-[1.02rem] leading-[1.6] text-ink md:text-[1.08rem]">
-              Fervent utilisateur de l’intelligence artificielle, je combine mes compétences
-              techniques et plusieurs outils IA au quotidien pour concevoir et livrer des sites et
-              applications rapides, fiables et adaptés à vos objectifs.
+            <p class="mt-3 mb-0 text-[0.88rem] leading-[1.65] text-ink/90 sm:text-[1.02rem] md:text-[1.08rem]">
+              Fervent utilisateur de l’IA, je combine plusieurs outils et mes compétences techniques
+              pour livrer des sites et applications rapides et fiables.
             </p>
 
-            <!-- Explicit AI-Augmented Positioning Strip -->
-            <div class="mt-7 flex flex-wrap gap-2.5">
+            <!-- Explicit AI-Augmented Positioning Strip (Desktop/Tablet) -->
+            <div class="hidden sm:flex mt-7 flex-wrap gap-2.5">
               <span class="rounded border border-electric/45 bg-canvas/80 px-3 py-1.5 font-code text-[0.74rem] text-electric-bright backdrop-blur-sm">
                 ✦ Sites &amp; applications web
               </span>
@@ -64,7 +55,7 @@ import { TechMarqueeComponent } from '../../components/hero/tech-marquee.compone
 
           <!-- Dominique's Original Portrait -->
           <div class="relative justify-self-center lg:col-span-5 lg:justify-self-end">
-            <div class="relative w-full max-w-[260px] sm:max-w-[300px] lg:max-w-[340px]">
+            <div class="relative w-full max-w-[180px] sm:max-w-[280px] lg:max-w-[340px]">
               <div aria-hidden="true" class="pointer-events-none absolute -inset-4 rounded-2xl bg-electric/12 blur-2xl"></div>
               <figure class="relative z-10 m-0 overflow-hidden rounded-xl border border-white/15 bg-surface shadow-[0_24px_50px_-20px_rgba(0,0,0,0.75)]">
                 <img
@@ -78,58 +69,49 @@ import { TechMarqueeComponent } from '../../components/hero/tech-marquee.compone
         </header>
       </div>
 
-      <!-- Main Body framed subtly by Terracotta Geometric Art Profile -->
+      <!-- Main Body over Continuous Blue Wave Canvas -->
       <div class="relative overflow-hidden">
-        <div class="pointer-events-none absolute inset-0 z-0" aria-hidden="true">
-          <img
-            src="/images/gallery/art-pattern-profile.jpg"
-            alt=""
-            loading="lazy"
-            class="h-full w-full object-cover object-right opacity-[0.07] saturate-[0.8]"
-          />
-          <div class="absolute inset-0 bg-gradient-to-r from-canvas via-canvas/90 to-canvas/75"></div>
-        </div>
 
-        <div class="relative z-10 mx-auto w-full max-w-[1320px] px-5 pt-10 pb-10 sm:px-[8.9vw] sm:pt-14 md:px-14 md:pt-18 xl:px-20">
+        <div class="relative z-10 mx-auto w-full max-w-[1320px] px-6 pt-10 pb-12 sm:px-[8.9vw] sm:pt-14 md:px-14 md:pt-18 xl:px-20">
 
       <!-- Section 1: Expertise & Savoir-faire -->
       <section aria-labelledby="expertise-title" class="relative mb-16 sm:mb-20 md:mb-24">
-        <div class="mb-8 flex items-end justify-between gap-4">
+        <div class="mb-7 flex items-end justify-between gap-4 sm:mb-8">
           <div>
-            <p class="m-0 mb-2 font-code text-[0.74rem] uppercase tracking-[0.2em] text-muted">
-              01 · Ce que je fais
+            <p class="m-0 mb-1.5 font-code text-[0.68rem] uppercase tracking-[0.2em] text-muted sm:mb-2 sm:text-[0.74rem]">
+              01 · Services
             </p>
-            <h2 id="expertise-title" class="m-0 font-display text-[1.6rem] font-bold tracking-[-0.03em] text-ink-strong md:text-[2rem]">
-              Comment je peux vous aider.
+            <h2 id="expertise-title" class="m-0 font-display text-[1.25rem] font-bold tracking-[-0.03em] text-ink-strong sm:text-[1.6rem] md:text-[2rem]">
+              Ce que je crée.
             </h2>
           </div>
           <app-african-motif
             variant="petales"
-            class="pointer-events-none hidden w-40 text-electric opacity-[0.14] sm:block"
+            class="pointer-events-none hidden w-40 text-electric-bright opacity-[0.22] sm:block"
           />
         </div>
 
-        <div class="grid grid-cols-1 gap-6 md:grid-cols-2" data-reveal="stagger">
+        <div class="grid grid-cols-1 gap-5 sm:gap-6 md:grid-cols-2" data-reveal="stagger">
           @for (pillar of pillars; track pillar.id) {
             <article class="ola-card flex flex-col justify-between border border-border/55 p-5 sm:p-7 md:p-8">
               <div>
-                <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
-                  <span class="font-code text-[0.78rem] font-semibold text-electric">
+                <div class="mb-3 flex flex-wrap items-center justify-between gap-2 sm:mb-4">
+                  <span class="font-code text-[0.74rem] font-semibold text-electric-bright sm:text-[0.78rem]">
                     {{ pillar.index }}
                   </span>
-                  <span class="rounded bg-canvas px-2.5 py-1 font-code text-[0.7rem] text-lime-alt">
+                  <span class="hidden sm:inline-block rounded bg-canvas px-2.5 py-1 font-code text-[0.7rem] text-lime-alt">
                     {{ pillar.tagline }}
                   </span>
                 </div>
-                <h3 class="m-0 text-[1.28rem] font-bold tracking-[-0.025em] text-ink-strong">
+                <h3 class="m-0 text-[1.05rem] font-bold tracking-[-0.025em] text-ink-strong sm:text-[1.28rem]">
                   {{ pillar.title }}
                 </h3>
-                <p class="mt-3 mb-5 text-[0.94rem] leading-[1.6] text-ink">
+                <p class="mt-2 mb-0 text-[0.86rem] leading-[1.6] text-ink/90 sm:mt-3 sm:mb-5 sm:text-[0.94rem]">
                   {{ pillar.description }}
                 </p>
               </div>
 
-              <ul class="space-y-2 border-t border-border/60 pt-4 text-[0.86rem] text-muted">
+              <ul class="hidden sm:block space-y-2 border-t border-border/60 pt-4 text-[0.86rem] text-muted">
                 @for (item of pillar.deliverables; track item) {
                   <li class="flex items-start gap-2.5">
                     <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-electric" aria-hidden="true"></span>
@@ -142,29 +124,29 @@ import { TechMarqueeComponent } from '../../components/hero/tech-marquee.compone
         </div>
       </section>
 
-      <!-- Section 2: Technologies (17 Real SVG Logos) -->
-      <section aria-labelledby="stack-title" class="relative mb-20 md:mb-24">
-        <div class="mb-8">
-          <p class="m-0 mb-2 font-code text-[0.74rem] uppercase tracking-[0.2em] text-muted">
-            02 · Mes outils
+      <!-- Section 2: Technologies -->
+      <section aria-labelledby="stack-title" class="relative mb-16 sm:mb-20 md:mb-24">
+        <div class="mb-7 sm:mb-8">
+          <p class="m-0 mb-1.5 font-code text-[0.68rem] uppercase tracking-[0.2em] text-muted sm:mb-2 sm:text-[0.74rem]">
+            02 · Outils
           </p>
-          <h2 id="stack-title" class="m-0 font-display text-[1.6rem] font-bold tracking-[-0.03em] text-ink-strong md:text-[2rem]">
-            Les technologies que j’utilise.
+          <h2 id="stack-title" class="m-0 font-display text-[1.25rem] font-bold tracking-[-0.03em] text-ink-strong sm:text-[1.6rem] md:text-[2rem]">
+            Technologies.
           </h2>
         </div>
 
-        <div class="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3 lg:gap-6" data-reveal="stagger">
+        <div class="grid grid-cols-1 gap-4 sm:gap-5 md:grid-cols-2 lg:grid-cols-3 lg:gap-6" data-reveal="stagger">
           @for (group of stackCategories; track group.id) {
-            <div class="rounded border border-border/60 bg-surface p-6 shadow-[0_10px_22px_-16px_rgba(0,0,0,0.45)]">
-              <h3 class="m-0 mb-4 font-code text-[0.76rem] font-semibold uppercase tracking-[0.16em] text-electric">
+            <div class="rounded border border-border/60 bg-surface p-5 shadow-[0_10px_22px_-16px_rgba(0,0,0,0.45)] sm:p-6">
+              <h3 class="m-0 mb-3 font-code text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-electric-bright sm:mb-4 sm:text-[0.76rem]">
                 {{ group.label }}
               </h3>
-              <ul class="flex flex-wrap gap-2.5">
+              <ul class="flex flex-wrap gap-2 sm:gap-2.5">
                 @for (tech of group.items; track tech) {
                   <li
-                    class="inline-flex items-center gap-2 rounded border border-border/70 bg-canvas px-3 py-1.5 text-[0.84rem] font-medium text-ink-strong transition-colors hover:border-electric/60 hover:bg-surface"
+                    class="inline-flex items-center gap-1.5 rounded border border-border/70 bg-canvas px-2.5 py-1 text-[0.78rem] font-medium text-ink-strong transition-colors hover:border-electric/60 hover:bg-surface sm:gap-2 sm:px-3 sm:py-1.5 sm:text-[0.84rem]"
                   >
-                    <app-tech-icon [tech]="tech" class="h-4 w-4 shrink-0" />
+                    <app-tech-icon [tech]="tech" class="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
                     <span>{{ tech }}</span>
                   </li>
                 }
@@ -173,45 +155,45 @@ import { TechMarqueeComponent } from '../../components/hero/tech-marquee.compone
           }
         </div>
 
-        <!-- Smooth Velocity-Reactive Marquee -->
-        <div class="mt-8 overflow-hidden rounded border border-border/60 bg-surface py-4">
+        <!-- Smooth Velocity-Reactive Marquee (Desktop/Tablet) -->
+        <div class="hidden sm:block mt-8 overflow-hidden rounded border border-border/60 bg-surface py-4">
           <app-tech-marquee />
         </div>
       </section>
 
       <!-- Section 3: Process (4 étapes) -->
-      <section aria-labelledby="process-title" class="relative mb-20 md:mb-24">
-        <div class="mb-8 flex items-end justify-between gap-4">
+      <section aria-labelledby="process-title" class="relative mb-16 sm:mb-20 md:mb-24">
+        <div class="mb-7 flex items-end justify-between gap-4 sm:mb-8">
           <div>
-            <p class="m-0 mb-2 font-code text-[0.74rem] uppercase tracking-[0.2em] text-muted">
-              03 · Ma méthode
+            <p class="m-0 mb-1.5 font-code text-[0.68rem] uppercase tracking-[0.2em] text-muted sm:mb-2 sm:text-[0.74rem]">
+              03 · Méthode
             </p>
-            <h2 id="process-title" class="m-0 font-display text-[1.6rem] font-bold tracking-[-0.03em] text-ink-strong md:text-[2rem]">
-              4 étapes simples, du premier échange à la mise en ligne.
+            <h2 id="process-title" class="m-0 font-display text-[1.25rem] font-bold tracking-[-0.03em] text-ink-strong sm:text-[1.6rem] md:text-[2rem]">
+              4 étapes simples.
             </h2>
           </div>
           <app-african-motif
             variant="soleil"
-            class="pointer-events-none hidden w-44 text-electric opacity-[0.14] sm:block"
+            class="pointer-events-none hidden w-44 text-electric-bright opacity-[0.22] sm:block"
           />
         </div>
 
-        <ol class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4" data-reveal="stagger">
+        <ol class="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4" data-reveal="stagger">
           @for (step of processSteps; track step.number) {
-            <li class="flex flex-col justify-between rounded border border-border/60 bg-surface p-6">
+            <li class="flex flex-col justify-between rounded border border-border/60 bg-surface p-5 sm:p-6">
               <div>
-                <div class="mb-4 flex items-center justify-between">
-                  <span class="font-display text-[1.35rem] font-extrabold text-electric">
+                <div class="mb-2.5 flex items-center justify-between sm:mb-4">
+                  <span class="font-display text-[1.1rem] font-extrabold text-electric-bright sm:text-[1.35rem]">
                     {{ step.number }}
                   </span>
-                  <span class="font-code text-[0.7rem] text-muted">{{ step.duration }}</span>
+                  <span class="hidden sm:inline font-code text-[0.7rem] text-muted">{{ step.duration }}</span>
                 </div>
-                <h3 class="m-0 text-[1.02rem] font-bold text-ink-strong">{{ step.title }}</h3>
-                <p class="mt-2.5 mb-0 text-[0.88rem] leading-[1.58] text-muted">
+                <h3 class="m-0 text-[0.96rem] font-bold text-ink-strong sm:text-[1.02rem]">{{ step.title }}</h3>
+                <p class="mt-2 mb-0 text-[0.84rem] leading-[1.58] text-muted sm:mt-2.5 sm:text-[0.88rem]">
                   {{ step.summary }}
                 </p>
               </div>
-              <p class="mt-5 mb-0 border-t border-border/60 pt-3 font-code text-[0.72rem] text-lime-alt">
+              <p class="hidden sm:block mt-5 mb-0 border-t border-border/60 pt-3 font-code text-[0.72rem] text-lime-alt">
                 → {{ step.deliverable }}
               </p>
             </li>
@@ -220,9 +202,9 @@ import { TechMarqueeComponent } from '../../components/hero/tech-marquee.compone
       </section>
 
       <!-- Closing Callout with Widescreen Mask Portrait (@vyjor / @chefduvillage47) -->
-      <section class="relative flex min-h-[260px] items-center overflow-hidden rounded-xl border border-border/75 bg-canvas md:min-h-[300px]">
+      <section class="relative flex min-h-[190px] items-center overflow-hidden rounded-xl border border-border/75 bg-canvas sm:min-h-[260px] md:min-h-[300px]">
         <img
-          src="/images/gallery/art-mask-banner-wide.jpg"
+          src="/images/gallery/art-mask-banner-wide-blue.jpg"
           alt=""
           loading="lazy"
           aria-hidden="true"
@@ -234,15 +216,15 @@ import { TechMarqueeComponent } from '../../components/hero/tech-marquee.compone
         ></div>
 
         <div class="relative z-10 w-full max-w-[640px] p-6 sm:p-8 md:p-11">
-          <h2 class="m-0 text-[1.3rem] font-bold tracking-[-0.03em] text-electric-bright [text-shadow:0_2px_18px_rgba(0,0,0,0.75)] sm:text-[1.45rem] md:text-[1.75rem]">
-            Un site ou une application à créer ?
+          <h2 class="m-0 text-[1.12rem] font-bold tracking-[-0.03em] text-electric-bright [text-shadow:0_2px_18px_rgba(0,0,0,0.75)] sm:text-[1.45rem] md:text-[1.75rem]">
+            Un projet en tête ?
           </h2>
-          <p class="mt-2 mb-6 text-[0.94rem] text-ink [text-shadow:0_2px_14px_rgba(0,0,0,0.75)] sm:mb-7 sm:text-[0.98rem]">
+          <p class="hidden sm:block mt-2 mb-7 text-[0.98rem] text-ink [text-shadow:0_2px_14px_rgba(0,0,0,0.75)]">
             Parlez-moi de votre projet — je vous réponds sous 24 heures.
           </p>
-          <a routerLink="/contact" class="ola-btn w-full gap-4 bg-canvas/70 backdrop-blur-sm sm:w-auto sm:gap-5">
+          <a routerLink="/contact" class="ola-btn mt-5 gap-3 bg-canvas/70 backdrop-blur-sm sm:mt-0 sm:gap-5">
             <span>En discuter</span>
-            <svg class="w-9 sm:w-14" height="18" viewBox="0 0 72 22" fill="none" aria-hidden="true">
+            <svg class="w-7 sm:w-14" height="16" viewBox="0 0 72 22" fill="none" aria-hidden="true">
               <path
                 stroke="currentColor"
                 stroke-width="2"

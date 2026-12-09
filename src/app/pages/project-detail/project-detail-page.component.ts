@@ -16,7 +16,7 @@ import { DECK_PROJECTS } from '../../data/portfolio.data';
       <div class="mb-8">
         <a
           routerLink="/projets"
-          class="ola-link inline-flex items-center gap-2 font-code text-[0.8rem] uppercase tracking-[0.14em] text-electric"
+          class="ola-link inline-flex items-center gap-2 font-code text-[0.8rem] uppercase tracking-[0.14em] text-electric-bright"
         >
           <span aria-hidden="true">←</span>
           <span>Tous les projets</span>
@@ -26,21 +26,21 @@ import { DECK_PROJECTS } from '../../data/portfolio.data';
       @if (project(); as item) {
         <!-- Editorial Case Study Header (olaolu.dev /work/:slug pattern) -->
         <header class="max-w-[940px]">
-          <p class="m-0 mb-3 font-code text-[0.76rem] uppercase tracking-[0.18em] text-muted">
+          <p class="m-0 mb-2 font-code text-[0.7rem] uppercase tracking-[0.18em] text-muted sm:mb-3 sm:text-[0.76rem]">
             {{ item.category }} · {{ item.year }}
           </p>
           <h1
-            class="m-0 font-display text-[clamp(2rem,4.2vw,3.3rem)] font-extrabold tracking-[-0.04em] leading-[1.08] text-ink-strong"
+            class="m-0 font-display text-[clamp(1.6rem,4.2vw,3.3rem)] font-extrabold tracking-[-0.04em] leading-[1.08] text-ink-strong"
           >
             {{ item.title }}<span class="text-electric">.</span>
           </h1>
-          <p class="mt-4 mb-0 text-[1.08rem] leading-[1.6] text-ink md:text-[1.2rem]">
+          <p class="mt-3 mb-0 text-[0.92rem] leading-[1.58] text-ink sm:mt-4 sm:text-[1.08rem] md:text-[1.2rem]">
             {{ item.summary }}
           </p>
 
           <!-- Meta Bar -->
           <dl
-            class="mt-8 grid grid-cols-1 gap-x-8 gap-y-5 border-y border-border py-6 text-[0.9rem] sm:grid-cols-3"
+            class="mt-6 grid grid-cols-1 gap-x-8 gap-y-3.5 border-y border-border py-4 text-[0.84rem] sm:mt-8 sm:grid-cols-3 sm:gap-y-5 sm:py-6 sm:text-[0.9rem]"
           >
             <div>
               <dt class="font-code text-[0.7rem] uppercase tracking-[0.16em] text-muted">Rôle</dt>
@@ -83,7 +83,7 @@ import { DECK_PROJECTS } from '../../data/portfolio.data';
 
         <!-- Elevated Full-Width Realistic UI Preview -->
         <figure
-          class="my-10 overflow-hidden rounded border border-border/70 bg-surface p-2 shadow-[0_18px_40px_-24px_rgba(0,0,0,0.55)] md:my-14 md:p-3"
+          class="my-7 overflow-hidden rounded border border-border/70 bg-surface p-1.5 shadow-[0_18px_40px_-24px_rgba(0,0,0,0.55)] sm:my-10 sm:p-2 md:my-14 md:p-3"
         >
           <img
             [src]="item.image"
@@ -93,22 +93,22 @@ import { DECK_PROJECTS } from '../../data/portfolio.data';
         </figure>
 
         <!-- Readable Editorial Narrative Column -->
-        <div class="mx-auto max-w-[900px] space-y-12">
-          <div class="grid grid-cols-1 gap-10 md:grid-cols-2">
+        <div class="mx-auto max-w-[900px] space-y-9 sm:space-y-12">
+          <div class="grid grid-cols-1 gap-7 sm:gap-10 md:grid-cols-2">
             <section>
-              <h2 class="m-0 mb-3 text-[1.25rem] font-bold tracking-[-0.02em] text-ink-strong">
+              <h2 class="m-0 mb-2.5 text-[1.08rem] font-bold tracking-[-0.02em] text-ink-strong sm:mb-3 sm:text-[1.25rem]">
                 Le besoin au départ
               </h2>
-              <p class="m-0 text-[0.98rem] leading-[1.7] text-ink">
+              <p class="m-0 text-[0.9rem] leading-[1.65] text-ink sm:text-[0.98rem] sm:leading-[1.7]">
                 {{ item.caseStudy.context }}
               </p>
             </section>
 
             <section>
-              <h2 class="m-0 mb-3 text-[1.25rem] font-bold tracking-[-0.02em] text-ink-strong">
+              <h2 class="m-0 mb-2.5 text-[1.08rem] font-bold tracking-[-0.02em] text-ink-strong sm:mb-3 sm:text-[1.25rem]">
                 La solution mise en place
               </h2>
-              <p class="m-0 text-[0.98rem] leading-[1.7] text-ink">
+              <p class="m-0 text-[0.9rem] leading-[1.65] text-ink sm:text-[0.98rem] sm:leading-[1.7]">
                 {{ item.caseStudy.architecture }}
               </p>
             </section>
@@ -116,15 +116,15 @@ import { DECK_PROJECTS } from '../../data/portfolio.data';
 
           <!-- Next Project + Contact CTA -->
           <footer
-            class="flex flex-col justify-between gap-8 border-t border-border pt-10 sm:flex-row sm:items-center"
+            class="flex flex-col justify-between gap-6 border-t border-border pt-7 sm:flex-row sm:items-center sm:gap-8 sm:pt-10"
           >
             <div>
-              <span class="block font-code text-[0.72rem] uppercase tracking-[0.16em] text-muted">
+              <span class="block font-code text-[0.68rem] uppercase tracking-[0.16em] text-muted sm:text-[0.72rem]">
                 Projet suivant
               </span>
               <a
                 [routerLink]="['/projets', nextProject().id]"
-                class="ola-arrow-link mt-1 text-[1.25rem] font-bold"
+                class="ola-arrow-link mt-1 text-[1.05rem] font-bold sm:text-[1.25rem]"
               >
                 {{ nextProject().title }}
                 <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">

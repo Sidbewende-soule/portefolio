@@ -1,21 +1,21 @@
 @import 'tailwindcss';
 
 /* =========================================================
-   DOMINIQUE SOULE PORTFOLIO — Pure Noir · Blanc · Rouge Vif Palette
+   DOMINIQUE SOULE PORTFOLIO — Pure Noir · Blanc · Bleu Électrique Palette
    - Noir mat galerie (#0C0C0C / #161616) — zéro reflet, zéro fatigue
    - Blanc pur adouci (#F5F5F5 / #C9C9C9) — lisibilité nette sans halo
-   - Rouge vif (#E50914 / #FF222B) — seul accent chromatique
+   - Bleu électrique (#2563EB / #3B82F6 / #60A5FA) — seul accent chromatique
    ========================================================= */
 @theme {
   --color-canvas: #0c0c0c;
   --color-canvas-soft: #121212;
   --color-surface: #161616;
-  --color-electric: #e50914;
-  --color-electric-bright: #ff222b;
+  --color-electric: #2563eb;
+  --color-electric-bright: #3b82f6;
   --color-purple: #080808;
   --color-purple-deep: #050505;
-  --color-lime: #e50914;
-  --color-lime-alt: #ff222b;
+  --color-lime: #3b82f6;
+  --color-lime-alt: #60a5fa;
   --color-ink: #c9c9c9;
   --color-ink-strong: #f5f5f5;
   --color-muted: #8a8a8a;
@@ -62,7 +62,7 @@ body {
 }
 
 ::selection {
-  background-color: rgba(229, 9, 20, 0.42);
+  background-color: rgba(37, 99, 235, 0.42);
   color: var(--color-ink-strong);
 }
 
@@ -154,27 +154,27 @@ body {
     -webkit-mask-image:
       linear-gradient(106deg,
         transparent 0%,
-        transparent 10%,
-        rgba(0, 0, 0, 0.16) 22%,
-        rgba(0, 0, 0, 0.66) 36%,
-        #000 54%,
+        transparent 20%,
+        rgba(0, 0, 0, 0.16) 32%,
+        rgba(0, 0, 0, 0.68) 46%,
+        #000 62%,
         #000 100%),
-      radial-gradient(ellipse 90% 92% at 70% 48%,
-        #000 54%,
-        rgba(0, 0, 0, 0.76) 76%,
+      radial-gradient(ellipse 92% 92% at 72% 48%,
+        #000 56%,
+        rgba(0, 0, 0, 0.78) 78%,
         transparent 99%);
     -webkit-mask-composite: source-in;
     mask-image:
       linear-gradient(106deg,
         transparent 0%,
-        transparent 10%,
-        rgba(0, 0, 0, 0.16) 22%,
-        rgba(0, 0, 0, 0.66) 36%,
-        #000 54%,
+        transparent 20%,
+        rgba(0, 0, 0, 0.16) 32%,
+        rgba(0, 0, 0, 0.68) 46%,
+        #000 62%,
         #000 100%),
-      radial-gradient(ellipse 90% 92% at 70% 48%,
-        #000 54%,
-        rgba(0, 0, 0, 0.76) 76%,
+      radial-gradient(ellipse 92% 92% at 72% 48%,
+        #000 56%,
+        rgba(0, 0, 0, 0.78) 78%,
         transparent 99%);
     mask-composite: intersect;
   }
@@ -183,17 +183,29 @@ body {
 .hero-mural-glow {
   background:
     radial-gradient(ellipse 46% 58% at 68% 48%,
-      rgba(229, 9, 20, 0.18),
-      rgba(229, 9, 20, 0.05) 48%,
+      rgba(37, 99, 235, 0.2),
+      rgba(59, 130, 246, 0.06) 48%,
       transparent 74%),
     radial-gradient(ellipse 28% 36% at 22% 48%,
-      rgba(229, 9, 20, 0.05),
+      rgba(37, 99, 235, 0.06),
       transparent 70%);
 }
 
-/* Subtle crimson gallery ambiance */
+/* Subtle cobalt gallery ambiance */
 .afro-ambient-glow {
-  background: radial-gradient(ellipse 56% 58% at 80% 40%, rgba(229, 9, 20, 0.16), transparent 72%);
+  background: radial-gradient(ellipse 56% 58% at 80% 40%, rgba(37, 99, 235, 0.16), transparent 72%);
+}
+
+/* =========================================================
+   Single Continuous Discreet Blue Wave Canvas (from pattern.jpeg)
+   ========================================================= */
+.blue-wave-canvas {
+  background-image: url('/images/pattern-blue.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  -webkit-mask-image: radial-gradient(ellipse 96% 92% at 38% 48%, #000 30%, rgba(0, 0, 0, 0.52) 72%, rgba(0, 0, 0, 0.15) 100%);
+  mask-image: radial-gradient(ellipse 96% 92% at 38% 48%, #000 30%, rgba(0, 0, 0, 0.52) 72%, rgba(0, 0, 0, 0.15) 100%);
 }
 
 /* =========================================================
@@ -245,10 +257,10 @@ body {
   color: var(--color-ink-strong);
   background: transparent;
   font-weight: 700;
-  font-size: 0.78rem;
-  letter-spacing: 0.11em;
+  font-size: 0.74rem;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  padding: 0.95em 1.5em;
+  padding: 0.8em 1.25em;
   transition: color 0.45s var(--ease-ola), border-color 0.45s var(--ease-ola);
 }
 
@@ -338,10 +350,10 @@ body {
 
 .ola-card:hover {
   transform: translateY(-6px);
-  border-color: rgba(229, 9, 20, 0.65);
+  border-color: rgba(59, 130, 246, 0.65);
   box-shadow:
     0 22px 42px -18px rgba(0, 0, 0, 0.85),
-    0 0 0 1px rgba(229, 9, 20, 0.32);
+    0 0 0 1px rgba(59, 130, 246, 0.32);
 }
 
 /* Gentle anti-glare filter on bright project screenshots */

@@ -5,19 +5,19 @@ import { PORTFOLIO_PROFILE } from '../../data/portfolio.data';
   selector: 'app-site-footer',
   standalone: true,
   template: `
-    <footer class="mt-14 border-t border-border/55 bg-canvas text-muted md:mt-20">
+    <footer class="relative mt-14 border-t border-electric/20 bg-canvas/85 text-muted backdrop-blur-[1px] md:mt-20">
       <div
-        class="mx-auto flex w-full max-w-[1320px] flex-col items-start justify-between gap-4 px-5 py-7 text-[0.86rem] sm:flex-row sm:items-center sm:px-[8.9vw] sm:py-8 md:px-14 xl:px-20"
+        class="mx-auto flex w-full max-w-[1320px] flex-col items-start justify-between gap-4 px-6 py-7 text-[0.82rem] sm:px-[8.9vw] sm:py-8 sm:text-[0.86rem] md:px-14 lg:flex-row lg:items-center xl:px-20"
       >
         <p class="m-0 text-muted">
           <span class="font-semibold text-ink-strong">Dominique SOULE</span><span class="text-electric">.</span>
           <span class="ml-2">© {{ year }}</span>
         </p>
 
-        <div class="flex flex-wrap items-center gap-x-5 gap-y-3">
+        <div class="flex flex-wrap items-center gap-x-5 gap-y-2.5">
           <a
             [href]="'mailto:' + profile.email"
-            class="transition-colors hover:text-ink-strong"
+            class="hidden sm:inline transition-colors hover:text-ink-strong"
           >
             {{ profile.email }}
           </a>
@@ -26,14 +26,14 @@ import { PORTFOLIO_PROFILE } from '../../data/portfolio.data';
             [href]="whatsappUrl"
             target="_blank"
             rel="noopener noreferrer"
-            class="transition-colors hover:text-electric-bright"
+            class="hidden sm:inline transition-colors hover:text-electric-bright"
           >
             WhatsApp
           </a>
 
           <span class="hidden h-3.5 w-px bg-border sm:inline-block" aria-hidden="true"></span>
 
-          <ul class="flex items-center gap-3.5">
+          <ul class="flex items-center gap-1.5">
             @for (social of socials; track social.key) {
               <li>
                 <a
@@ -42,7 +42,7 @@ import { PORTFOLIO_PROFILE } from '../../data/portfolio.data';
                   rel="noopener noreferrer"
                   [attr.aria-label]="social.label"
                   [title]="social.label"
-                  class="inline-flex items-center justify-center p-1 text-muted transition-colors duration-200 hover:text-electric-bright"
+                  class="inline-flex h-9 w-9 items-center justify-center rounded-md text-muted transition-colors duration-200 hover:text-electric-bright"
                 >
                   @switch (social.key) {
                     @case ('github') {

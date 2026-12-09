@@ -72,6 +72,9 @@ export const PORTFOLIO_PROFILE: PortfolioProfile = {
     'Figma',
     'Git',
     'JavaScript',
+    'Claude',
+    'Gemini',
+    'Codex',
   ],
   socials: [
     { key: 'github', label: 'GitHub', href: 'https://github.com/Sidbewende-soule', icon: 'github' },
@@ -122,22 +125,22 @@ export const DECK_PROJECTS: DeckProject[] = [
     id: 'teely',
     title: 'Teely',
     domain: 'teely.net',
-    category: 'Épargne & Paiement',
+    category: 'Site vitrine · Épargne',
     filterGroup: 'Paiement & Fintech',
     year: '2026',
     summary:
-      'Application d’épargne, de tontines entre proches et de cagnottes solidaires reliée au Mobile Money.',
+      'Site vitrine d’une application d’épargne, pensé pour présenter simplement le service et inciter au téléchargement.',
     image: '/projects/teely.jpg',
-    stack: ['Angular', 'TypeScript', 'Laravel', 'PostgreSQL'],
+    stack: ['Angular', 'TypeScript', 'Tailwind CSS'],
     glowColor: 'rgba(18, 49, 40, 0.42)',
     url: 'https://teely.net',
     caseStudy: {
-      role: 'Développement web & serveur (en équipe)',
-      duration: '8 semaines',
+      role: 'Développement du site web (en équipe)',
+      duration: '5 semaines',
       context:
-        'Créer une application simple et fiable où plusieurs personnes peuvent épargner ensemble et voir chaque mouvement d’argent en direct, même avec une connexion mobile faible.',
+        'L’application d’épargne Teely avait besoin d’un site vitrine clair et rassurant pour expliquer son fonctionnement et convaincre de nouveaux utilisateurs dès la première visite.',
       architecture:
-        'Une interface légère et claire reliée à un serveur sécurisé : chaque cotisation s’affiche aussitôt pour tous les membres, sans avoir besoin de recharger la page.',
+        'Un site léger, rapide à charger sur mobile et structuré autour d’un message simple : présentation des fonctionnalités clés, réponses aux questions courantes et accès direct à l’application.',
     },
   },
   {
@@ -239,7 +242,7 @@ export const DECK_PROJECTS: DeckProject[] = [
       'Outil web de conversion et compression d’images (PNG, JPG, WebP) rapide, gratuit et 100 % privé dans le navigateur.',
     image: '/projects/outil-converter.jpg',
     stack: ['Angular', 'TypeScript', 'Tailwind CSS', 'JavaScript'],
-    glowColor: 'rgba(229, 9, 20, 0.36)',
+    glowColor: 'rgba(37, 99, 235, 0.36)',
     url: '/outil-converter',
     caseStudy: {
       role: 'Conception & développement (solo)',
@@ -287,8 +290,8 @@ export const TECH_STACK_CATEGORIES: TechStackCategory[] = [
   },
   {
     id: 'infra',
-    label: 'Bases de données & Outils',
-    items: ['PostgreSQL', 'Git'],
+    label: 'IA, Bases de données & Outils',
+    items: ['Claude', 'Gemini', 'Codex', 'PostgreSQL', 'Git'],
   },
 ];
 
@@ -297,9 +300,9 @@ export const EXPERTISE_PILLARS: ExpertisePillar[] = [
     id: 'ia',
     index: '01',
     title: 'Livraison accélérée par l’IA',
-    tagline: 'Plusieurs outils IA combinés',
+    tagline: 'Claude · Gemini · Codex',
     description:
-      'J’utilise et je combine au quotidien les meilleurs outils IA (code, design, automatisation) pour avancer plus vite et intégrer des fonctions utiles à vos projets.',
+      'J’utilise et je combine au quotidien Claude, Gemini et Codex (code, design, automatisation) pour avancer plus vite et intégrer des fonctions utiles à vos projets.',
     previewImage: '/projects/farakanlabs.jpg',
     previewDomain: 'farakanlabs.com',
     deliverables: [
@@ -307,7 +310,7 @@ export const EXPERTISE_PILLARS: ExpertisePillar[] = [
       'Automatisation des tâches répétitives (relances, résumés, tri)',
       'Intégration d’outils IA pratiques directement dans vos sites et logiciels',
     ],
-    stack: ['Node.js', 'NestJS', 'TypeScript', 'PostgreSQL'],
+    stack: ['Claude', 'Gemini', 'Codex', 'TypeScript'],
   },
   {
     id: 'saas',

@@ -105,7 +105,10 @@ describe('App — Portfolio Multi-Pages Dominique SOULE', () => {
 
     const el = fixture.nativeElement as HTMLElement;
     expect(el.querySelector('h1')?.textContent).toContain('/à-propos.');
-    expect(el.querySelectorAll('app-tech-icon').length).toBeGreaterThanOrEqual(12);
+    expect(el.querySelectorAll('app-tech-icon').length).toBeGreaterThanOrEqual(15);
+    for (const expectedAi of ['Claude', 'Gemini', 'Codex']) {
+      expect(el.textContent).toContain(expectedAi);
+    }
     for (const removed of ['Python', 'Docker', 'Redis', 'React', 'Next.js']) {
       expect(el.textContent).not.toContain(removed);
     }

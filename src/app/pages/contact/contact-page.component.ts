@@ -9,49 +9,43 @@ import { PORTFOLIO_PROFILE } from '../../data/portfolio.data';
       aria-labelledby="contact-heading"
       class="page-enter relative overflow-hidden py-8 sm:py-12 md:py-16"
     >
-      <!-- Ambient Sculpted Relief Backdrop -->
+      <!-- Subtle Ambient Glow over Continuous Blue Wave Canvas -->
       <div class="pointer-events-none absolute inset-0 z-0" aria-hidden="true">
-        <img
-          src="/images/gallery/art-tribal-relief.jpg"
-          alt=""
-          class="h-full w-full object-cover object-center opacity-[0.12] saturate-[0.75]"
-        />
-        <div class="absolute inset-0 bg-gradient-to-b from-canvas via-canvas/80 to-canvas"></div>
+        <div class="afro-ambient-glow absolute inset-0 opacity-60"></div>
       </div>
 
-      <div class="relative z-10 mx-auto grid w-full max-w-[1320px] grid-cols-1 items-center gap-10 px-5 sm:px-[8.9vw] md:px-14 lg:grid-cols-12 lg:gap-12 xl:px-20">
+      <div class="relative z-10 mx-auto grid w-full max-w-[1320px] grid-cols-1 items-center gap-10 px-6 sm:px-[8.9vw] md:px-14 lg:grid-cols-12 lg:gap-12 xl:px-20">
         <div class="lg:col-span-7">
-          <header class="mb-10 max-w-[720px] md:mb-12">
-            <p class="m-0 mb-3 font-code text-[0.74rem] uppercase tracking-[0.26em] text-lime-alt">
-              Contact direct · Réponse sous 24h
+          <header class="mb-8 max-w-[720px] sm:mb-10 md:mb-12">
+            <p class="m-0 mb-2 font-code text-[0.68rem] uppercase tracking-[0.2em] text-lime-alt sm:mb-3 sm:text-[0.74rem] sm:tracking-[0.26em]">
+              Réponse sous 24h
             </p>
             <h1
               id="contact-heading"
-              class="m-0 font-display text-[clamp(2.1rem,4.5vw,3.5rem)] font-extrabold leading-[1.08] tracking-[-0.04em] text-ink-strong"
+              class="m-0 font-display text-[clamp(1.6rem,4.5vw,3.5rem)] font-extrabold leading-[1.08] tracking-[-0.04em] text-ink-strong"
             >
               Parlons de votre projet<span class="text-electric">.</span>
             </h1>
-            <p class="mt-4 mb-0 max-w-[600px] text-[1.06rem] leading-[1.55] text-ink md:text-[1.18rem]">
-              Un site à créer, une application à lancer ou une refonte à faire ? Contactez-moi
-              directement sur WhatsApp ou par email — sans formulaire à remplir.
+            <p class="mt-3 mb-0 max-w-[540px] text-[0.9rem] leading-[1.6] text-ink/90 sm:mt-4 sm:text-[1.06rem] md:text-[1.16rem]">
+              Écrivez-moi directement sur WhatsApp ou par email.
             </p>
           </header>
 
           <!-- Direct Contact Cards (No Form) -->
           <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
             <!-- WhatsApp Card (Primary) -->
-            <div class="flex flex-col justify-between rounded-xl border border-electric/50 bg-surface p-6 md:p-7">
+            <div class="flex flex-col justify-between rounded-xl border border-electric/50 bg-surface p-5 sm:p-6 md:p-7">
               <div>
-                <p class="m-0 font-code text-[0.72rem] uppercase tracking-[0.2em] text-electric-bright">
+                <p class="hidden sm:block m-0 font-code text-[0.72rem] uppercase tracking-[0.2em] text-electric-bright">
                   01 · Le plus rapide
                 </p>
-                <h2 class="mt-2 mb-0 text-[1.35rem] font-bold tracking-[-0.02em] text-ink-strong">
+                <h2 class="m-0 text-[1.12rem] font-bold tracking-[-0.02em] text-ink-strong sm:mt-2 sm:text-[1.35rem]">
                   WhatsApp
                 </h2>
-                <p class="mt-2 mb-0 text-[0.92rem] leading-[1.55] text-ink">
+                <p class="hidden sm:block mt-2 mb-0 text-[0.92rem] leading-[1.55] text-ink">
                   Envoyez un message vocal ou écrit directement pour échanger sur votre besoin.
                 </p>
-                <p class="mt-4 mb-0 font-code text-[0.86rem] font-semibold text-ink-strong">
+                <p class="mt-2 mb-0 font-code text-[0.82rem] font-semibold text-muted sm:mt-4 sm:text-[0.86rem] sm:text-ink-strong">
                   +226 64 54 83 55
                 </p>
               </div>
@@ -60,39 +54,39 @@ import { PORTFOLIO_PROFILE } from '../../data/portfolio.data';
                 [href]="profile.whatsappUrl"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="mt-6 inline-flex w-full items-center justify-center gap-2.5 rounded-md bg-electric px-5 py-3.5 text-[0.84rem] font-bold uppercase tracking-[0.12em] text-ink-strong shadow-[0_14px_34px_-10px_rgba(229,9,20,0.65)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-electric-bright"
+                class="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-md bg-electric px-4 py-3 text-[0.78rem] font-bold uppercase tracking-[0.1em] text-ink-strong shadow-[0_14px_34px_-10px_rgba(37,99,235,0.65)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-electric-bright sm:mt-6 sm:gap-2.5 sm:px-5 sm:py-3.5 sm:text-[0.84rem] sm:tracking-[0.12em]"
               >
                 <span>Écrire sur WhatsApp</span>
-                <svg class="h-4 w-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <svg class="h-3.5 w-3.5 sm:h-4 sm:w-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M3.5 12.5 12.5 3.5M6 3.5h6.5V10" />
                 </svg>
               </a>
             </div>
 
             <!-- Email Card -->
-            <div class="flex flex-col justify-between rounded-xl border border-border/80 bg-surface p-6 md:p-7">
+            <div class="flex flex-col justify-between rounded-xl border border-border/80 bg-surface p-5 sm:p-6 md:p-7">
               <div>
-                <p class="m-0 font-code text-[0.72rem] uppercase tracking-[0.2em] text-muted">
+                <p class="hidden sm:block m-0 font-code text-[0.72rem] uppercase tracking-[0.2em] text-muted">
                   02 · Email direct
                 </p>
-                <h2 class="mt-2 mb-0 text-[1.35rem] font-bold tracking-[-0.02em] text-ink-strong">
-                  Par email
+                <h2 class="m-0 text-[1.12rem] font-bold tracking-[-0.02em] text-ink-strong sm:mt-2 sm:text-[1.35rem]">
+                  Email
                 </h2>
-                <p class="mt-2 mb-0 text-[0.92rem] leading-[1.55] text-ink">
+                <p class="hidden sm:block mt-2 mb-0 text-[0.92rem] leading-[1.55] text-ink">
                   Idéal si vous souhaitez joindre un cahier des charges, des maquettes ou des documents.
                 </p>
-                <p class="mt-4 mb-0 break-all font-code text-[0.82rem] font-semibold text-ink-strong">
+                <p class="mt-2 mb-0 break-all font-code text-[0.78rem] font-semibold text-muted sm:mt-4 sm:text-[0.82rem] sm:text-ink-strong">
                   {{ profile.email }}
                 </p>
               </div>
 
-              <div class="mt-6 flex flex-col gap-2.5">
+              <div class="mt-5 flex flex-col gap-2 sm:mt-6 sm:gap-2.5">
                 <a
                   [href]="'mailto:' + profile.email"
-                  class="inline-flex w-full items-center justify-center gap-2.5 rounded-md border border-electric px-5 py-3 text-[0.84rem] font-bold uppercase tracking-[0.12em] text-ink-strong transition-colors hover:bg-electric"
+                  class="inline-flex w-full items-center justify-center gap-2 rounded-md border border-electric px-4 py-2.5 text-[0.78rem] font-bold uppercase tracking-[0.1em] text-ink-strong transition-colors hover:bg-electric sm:gap-2.5 sm:px-5 sm:py-3 sm:text-[0.84rem] sm:tracking-[0.12em]"
                 >
                   <span>Envoyer un email</span>
-                  <svg class="h-4 w-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <svg class="h-3.5 w-3.5 sm:h-4 sm:w-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M3.5 12.5 12.5 3.5M6 3.5h6.5V10" />
                   </svg>
                 </a>
@@ -100,16 +94,16 @@ import { PORTFOLIO_PROFILE } from '../../data/portfolio.data';
                 <button
                   type="button"
                   (click)="copyEmail()"
-                  class="rounded-md border border-border bg-canvas px-4 py-2.5 font-code text-[0.76rem] text-muted transition-colors hover:border-electric hover:text-ink-strong"
+                  class="rounded-md border border-border bg-canvas px-4 py-2 font-code text-[0.72rem] text-muted transition-colors hover:border-electric hover:text-ink-strong sm:py-2.5 sm:text-[0.76rem]"
                 >
-                  {{ copied() ? 'Adresse copiée ✓' : 'Copier l’adresse email' }}
+                  {{ copied() ? 'Copié ✓' : 'Copier l’adresse' }}
                 </button>
               </div>
             </div>
           </div>
 
-          <!-- Availability Strip -->
-          <div class="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-border/70 pt-6 text-[0.88rem] text-muted">
+          <!-- Availability Strip (Desktop/Tablet) -->
+          <div class="hidden sm:flex mt-8 flex-wrap items-center justify-between gap-4 border-t border-border/70 pt-6 text-[0.88rem] text-muted">
             <span>{{ profile.location }}</span>
             <span class="font-code text-[0.78rem] text-lime-alt">
               Réponse garantie sous 24 heures ouvrées
@@ -119,11 +113,11 @@ import { PORTFOLIO_PROFILE } from '../../data/portfolio.data';
 
         <!-- Right Red African Vessels Sculptural Artwork -->
         <aside class="flex justify-center lg:col-span-5">
-          <div class="relative w-full max-w-[230px] sm:max-w-[280px] lg:max-w-[400px]">
+          <div class="relative w-full max-w-[140px] sm:max-w-[260px] lg:max-w-[400px]">
             <div aria-hidden="true" class="pointer-events-none absolute -inset-6 rounded-full bg-electric/16 blur-3xl"></div>
             <img
-              src="/images/gallery/footer-vases-red.png"
-              alt="Vases rouges aux motifs africains"
+              src="/images/gallery/contact-vases-blue.png"
+              alt="Vases bleus aux motifs africains"
               class="relative z-10 w-full object-contain drop-shadow-[0_28px_46px_rgba(0,0,0,0.85)]"
             />
           </div>

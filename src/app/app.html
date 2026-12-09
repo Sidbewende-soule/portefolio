@@ -1,9 +1,14 @@
 <a class="skip-link" href="#main">Aller au contenu</a>
 
-<div class="flex min-h-screen flex-col bg-canvas text-ink">
+<div class="relative flex min-h-screen flex-col bg-canvas text-ink">
+  <div
+    aria-hidden="true"
+    class="blue-wave-canvas pointer-events-none fixed inset-0 z-0 opacity-[0.075] sm:opacity-[0.095]"
+  ></div>
+
   <app-site-header />
 
-  <main id="main" tabindex="-1" class="flex-1 focus:outline-none">
+  <main id="main" tabindex="-1" class="relative z-[1] flex-1 focus:outline-none">
     <router-outlet />
   </main>
 
@@ -11,5 +16,5 @@
     Navigation vers : {{ currentPath() }}
   </span>
 
-  <app-site-footer />
+  <app-site-footer class="relative z-[1]" />
 </div>
