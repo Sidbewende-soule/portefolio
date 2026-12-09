@@ -1,0 +1,17 @@
+{
+  "name": "Dominique SOULE — Ingénieur Logiciel",
+  "short_name": "Dominique SOULE",
+  "description": "Portfolio de Dominique SOULE, ingénieur logiciel (web & mobile) orienté architecture système et propulsé par l'IA, basé à Ouagadougou.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0C0C0C",
+  "theme_color": "#0C0C0C",
+  "lang": "fr",
+  "icons": [
+    {
+      "src": "/favicon-orange.ico",
+      "sizes": "48x48 32x32 16x16",
+      "type": "image/x-icon"
+    }
+  ]
+}

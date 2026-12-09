@@ -141,7 +141,7 @@ interface MaxWidthOption {
               [value]="qualityPercent()"
               [disabled]="outputFormat() === 'image/png'"
               (input)="onQualityInput($event)"
-              class="h-2 w-full cursor-pointer appearance-none rounded-lg bg-canvas accent-[#3B82F6] disabled:cursor-not-allowed disabled:opacity-40"
+              class="h-2 w-full cursor-pointer appearance-none rounded-lg bg-canvas accent-[#F97316] disabled:cursor-not-allowed disabled:opacity-40"
             />
 
             @if (outputFormat() === 'image/png') {

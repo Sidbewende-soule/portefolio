@@ -16,10 +16,10 @@ import { MotionService } from '../../services/motion.service';
         aria-labelledby="home-heading"
         class="relative -mt-[80px] flex min-h-screen min-h-[100svh] items-center overflow-hidden border-b border-border/75 bg-purple pt-[112px] pb-20 shadow-[0_24px_64px_-20px_rgba(0,0,0,0.95)] sm:-mt-[96px] sm:pt-[132px] sm:pb-20 md:-mt-[108px] md:min-h-[78vh] md:max-h-[840px] md:pt-[148px] md:pb-20 lg:min-h-[84vh] lg:pt-[156px] lg:pb-24"
       >
-        <!-- Unified Cobalt Studio Ambient Light (Right-Anchored from Mobile to Desktop) -->
+        <!-- Unified Vivid Orange Studio Ambient Light (Right-Anchored from Mobile to Desktop) -->
         <div
           aria-hidden="true"
-          class="pointer-events-none absolute inset-0 z-0 bg-[radial-gradient(ellipse_55%_55%_at_84%_38%,rgba(37,99,235,0.22),transparent_72%)] md:hidden"
+          class="pointer-events-none absolute inset-0 z-0 bg-[radial-gradient(ellipse_55%_55%_at_84%_38%,rgba(234,88,12,0.22),transparent_72%)] md:hidden"
         ></div>
         <div
           class="hero-mural-glow pointer-events-none hidden md:block md:absolute md:inset-0 md:z-0"
@@ -35,16 +35,16 @@ import { MotionService } from '../../services/motion.service';
               class="mb-4 hidden items-center gap-3 sm:mb-5 md:flex"
               aria-hidden="true"
             >
-              <span class="h-[2px] w-11 bg-electric shadow-[0_0_16px_rgba(59,130,246,0.85)]"></span>
-              <span class="h-1 w-1 rounded-full bg-electric-bright shadow-[0_0_10px_rgba(96,165,250,0.9)]"></span>
+              <span class="h-[2px] w-11 bg-electric shadow-[0_0_16px_rgba(249,115,22,0.85)]"></span>
+              <span class="h-1 w-1 rounded-full bg-electric-bright shadow-[0_0_10px_rgba(251,146,60,0.9)]"></span>
             </div>
 
             <h1
               id="home-heading"
               data-home-stagger
-              class="m-0 font-display text-[clamp(1.36rem,5.5vw,2.25rem)] font-extrabold leading-[1.08] tracking-[-0.035em] text-ink-strong md:text-[clamp(2.35rem,4.4vw,3.75rem)] md:leading-[1.06]"
+              class="m-0 font-display text-[clamp(1.25rem,5.1vw,2.2rem)] font-extrabold leading-[1.08] tracking-[-0.035em] text-ink-strong md:text-[clamp(2.35rem,4.3vw,3.75rem)] md:leading-[1.06]"
             >
-              <span class="block">INGÉNIEUR WEB<span class="text-electric">.</span></span>
+              <span class="block">INGÉNIEUR LOGICIEL<span class="text-electric">.</span></span>
               <span class="mt-1 block text-electric-bright md:mt-1.5">
                 PROPULSÉ PAR L’IA<span class="text-ink-strong">.</span>
               </span>
@@ -60,10 +60,10 @@ import { MotionService } from '../../services/motion.service';
               <div class="relative aspect-square w-full">
                 <img
                   data-home-mural
-                  src="/images/hero-geometric-blue-nobg.png"
+                  src="/images/hero-geometric-orange-nobg.png"
                   alt=""
                   fetchpriority="high"
-                  class="h-full w-full object-contain drop-shadow-[0_10px_24px_rgba(37,99,235,0.42)] md:drop-shadow-[0_18px_36px_rgba(37,99,235,0.34)] will-change-transform"
+                  class="h-full w-full object-contain drop-shadow-[0_10px_24px_rgba(234,88,12,0.42)] md:drop-shadow-[0_18px_36px_rgba(234,88,12,0.34)] will-change-transform"
                 />
               </div>
             </div>
@@ -73,9 +73,10 @@ import { MotionService } from '../../services/motion.service';
           <div class="col-span-2 md:col-span-7 md:self-start">
             <p
               data-home-stagger
-              class="m-0 max-w-[440px] text-[0.88rem] leading-[1.62] text-ink/90 sm:text-[0.95rem] md:mt-5 md:max-w-[460px] md:text-[1.02rem] md:leading-[1.7]"
+              class="m-0 max-w-[460px] text-[0.94rem] leading-[1.68] text-ink sm:text-[0.98rem] md:mt-5 md:max-w-[500px] md:text-[1.06rem] md:leading-[1.72]"
             >
-              Sites et applications simples, rapides et utiles — propulsés par l’intelligence artificielle.
+              Je conçois des sites et applications pensés comme de vrais systèmes : solides, rapides
+              et durables — propulsés par l’intelligence artificielle.
             </p>
 
             <div
@@ -84,7 +85,7 @@ import { MotionService } from '../../services/motion.service';
             >
               <a
                 routerLink="/contact"
-                class="inline-flex items-center justify-center gap-2 rounded-md bg-electric px-5 py-3 text-[0.78rem] font-bold uppercase tracking-[0.1em] text-ink-strong shadow-[0_12px_32px_-8px_rgba(37,99,235,0.65)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-electric-bright hover:shadow-[0_16px_38px_-6px_rgba(59,130,246,0.75)] sm:px-6 sm:py-3.5 sm:text-[0.84rem] md:text-[0.86rem]"
+                class="inline-flex items-center justify-center gap-2 rounded-md bg-electric px-5 py-3 text-[0.78rem] font-bold uppercase tracking-[0.1em] text-ink-strong shadow-[0_12px_32px_-8px_rgba(234,88,12,0.65)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-electric-bright hover:shadow-[0_16px_38px_-6px_rgba(249,115,22,0.75)] sm:px-6 sm:py-3.5 sm:text-[0.84rem] md:text-[0.86rem]"
               >
                 <span>Démarrer un projet</span>
                 <svg class="h-3.5 w-3.5 sm:h-4 sm:w-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -183,12 +184,12 @@ import { MotionService } from '../../services/motion.service';
                       <h3 class="m-0 text-[0.98rem] font-bold tracking-[-0.02em] text-ink-strong transition-colors group-hover:text-electric-bright sm:text-[1.08rem]">
                         {{ project.title }}
                       </h3>
-                      <p class="hidden sm:block mt-2 mb-0 line-clamp-2 text-[0.86rem] leading-[1.55] text-muted">
+                      <p class="hidden sm:block mt-2 mb-0 line-clamp-2 text-[0.9rem] leading-[1.6] text-muted">
                         {{ project.summary }}
                       </p>
                     </div>
 
-                    <div class="mt-3 flex items-center justify-between gap-3 border-t border-border/45 pt-3 text-[0.78rem] font-medium text-electric-bright sm:mt-4 sm:pt-3.5 sm:text-[0.82rem]">
+                    <div class="mt-3 flex items-center justify-between gap-3 border-t border-border/55 pt-3 text-[0.84rem] font-semibold text-electric-bright sm:mt-4 sm:pt-3.5 sm:text-[0.86rem]">
                       <span class="min-w-0 truncate">{{ project.domain }}</span>
                       <span class="shrink-0 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true">→</span>
                     </div>
@@ -203,7 +204,7 @@ import { MotionService } from '../../services/motion.service';
             class="relative mt-14 flex min-h-[190px] items-center overflow-hidden rounded-xl border border-border/75 bg-canvas sm:mt-16 sm:min-h-[280px] md:min-h-[340px]"
           >
             <img
-              src="/images/gallery/art-mask-banner-wide-blue.jpg"
+              src="/images/gallery/art-mask-banner-wide-orange.jpg"
               alt=""
               loading="lazy"
               aria-hidden="true"
@@ -211,7 +212,7 @@ import { MotionService } from '../../services/motion.service';
             />
             <div
               aria-hidden="true"
-              class="pointer-events-none absolute inset-0 bg-gradient-to-r from-canvas/95 via-canvas/82 to-canvas/45 sm:via-canvas/55 md:from-canvas/35 md:via-transparent md:to-transparent"
+              class="pointer-events-none absolute inset-0 bg-gradient-to-r from-canvas/95 via-canvas/85 to-canvas/45 md:from-canvas/82 md:via-canvas/55 md:to-transparent"
             ></div>
 
             <div class="relative z-10 w-full max-w-[640px] p-6 sm:p-8 md:p-12">

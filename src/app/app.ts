@@ -4,6 +4,7 @@ import { filter, Subscription } from 'rxjs';
 import { SiteFooterComponent } from './components/site-footer/site-footer.component';
 import { SiteHeaderComponent } from './components/site-header/site-header.component';
 import { MotionService } from './services/motion.service';
+import { SeoService } from './services/seo.service';
 
 @Component({
   selector: 'app-root',
@@ -14,12 +15,14 @@ import { MotionService } from './services/motion.service';
 export class App implements OnDestroy {
   private readonly router = inject(Router);
   private readonly motion = inject(MotionService);
+  private readonly seo = inject(SeoService);
   private routerSub: Subscription | null = null;
 
   readonly currentPath = signal('/');
 
   constructor() {
     this.motion.markReady();
+    this.seo.updateForPath(this.router.url || '/');
 
     afterNextRender(() => {
       this.motion.initSmoothScroll();
@@ -28,7 +31,9 @@ export class App implements OnDestroy {
     this.routerSub = this.router.events
       .pipe(filter((event): event is NavigationEnd => event instanceof NavigationEnd))
       .subscribe((event) => {
-        this.currentPath.set(event.urlAfterRedirects || '/');
+        const nextUrl = event.urlAfterRedirects || '/';
+        this.currentPath.set(nextUrl);
+        this.seo.updateForPath(nextUrl);
         this.motion.scrollToTopImmediate();
       });
   }

@@ -61,6 +61,14 @@ let nextIconUid = 0;
             <path fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round" d="M12 15l6-3 6 3v14l6-3 6 3v7l-12 6-12-6V15zm0 0l6 3 6-3m-6 3v14m6-3l6 3 6-3m-6 3v7" />
           </svg>
         }
+        @case ('java') {
+          <svg viewBox="0 0 48 48" class="h-full w-full">
+            <rect width="48" height="48" fill="#1C1917" />
+            <path fill="none" stroke="#F89820" stroke-width="2.1" stroke-linecap="round" d="M22 10c-2 2.4 2 4.2 0 6.6M27.5 11.2c-1.8 2 1.8 3.6 0 5.6" />
+            <path fill="none" stroke="#5382A1" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" d="M14 21h16v6.5c0 4-3.2 7-8 7s-8-3-8-7V21zm16 1.5h3a3.5 3.5 0 0 1 0 7h-3" />
+            <path fill="none" stroke="#F89820" stroke-width="2.2" stroke-linecap="round" d="M13 38.5c5.5 1.8 14.5 1.8 21 0" />
+          </svg>
+        }
         @case ('php') {
           <svg viewBox="0 0 48 48" class="h-full w-full">
             <rect width="48" height="48" fill="#4F5B93" />
@@ -207,6 +215,7 @@ export class TechIconComponent {
     if (normalized.includes('tailwind')) return 'tailwind';
     if (normalized.includes('laravel')) return 'laravel';
     if (normalized.includes('php')) return 'php';
+    if (normalized === 'java') return 'java';
     if (normalized.includes('node')) return 'nodejs';
     if (normalized.includes('nest')) return 'nestjs';
     if (normalized.includes('python')) return 'python';

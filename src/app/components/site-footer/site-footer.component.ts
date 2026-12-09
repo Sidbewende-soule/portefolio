@@ -5,19 +5,31 @@ import { PORTFOLIO_PROFILE } from '../../data/portfolio.data';
   selector: 'app-site-footer',
   standalone: true,
   template: `
-    <footer class="relative mt-14 border-t border-electric/20 bg-canvas/85 text-muted backdrop-blur-[1px] md:mt-20">
+    <footer
+      class="relative mt-14 overflow-hidden border-t border-electric-bright/35 bg-[#150c07]/95 text-ink backdrop-blur-[2px] md:mt-20"
+    >
+      <!-- Subtle Warm Orange Top Sheen & Hairline -->
       <div
-        class="mx-auto flex w-full max-w-[1320px] flex-col items-start justify-between gap-4 px-6 py-7 text-[0.82rem] sm:px-[8.9vw] sm:py-8 sm:text-[0.86rem] md:px-14 lg:flex-row lg:items-center xl:px-20"
+        aria-hidden="true"
+        class="pointer-events-none absolute inset-0 bg-gradient-to-b from-electric/[0.16] via-electric/[0.06] to-transparent"
+      ></div>
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-electric-bright/75 to-transparent"
+      ></div>
+
+      <div
+        class="relative z-10 mx-auto flex w-full max-w-[1320px] flex-col items-start justify-between gap-4 px-6 py-7 text-[0.86rem] sm:px-[8.9vw] sm:py-8 sm:text-[0.9rem] md:px-14 lg:flex-row lg:items-center xl:px-20"
       >
-        <p class="m-0 text-muted">
-          <span class="font-semibold text-ink-strong">Dominique SOULE</span><span class="text-electric">.</span>
-          <span class="ml-2">© {{ year }}</span>
+        <p class="m-0 text-ink/85">
+          <span class="font-semibold text-ink-strong">Dominique SOULE</span><span class="text-electric-bright">.</span>
+          <span class="ml-2 text-muted">© {{ year }}</span>
         </p>
 
         <div class="flex flex-wrap items-center gap-x-5 gap-y-2.5">
           <a
             [href]="'mailto:' + profile.email"
-            class="hidden sm:inline transition-colors hover:text-ink-strong"
+            class="hidden sm:inline text-ink transition-colors hover:text-ink-strong"
           >
             {{ profile.email }}
           </a>
@@ -26,12 +38,12 @@ import { PORTFOLIO_PROFILE } from '../../data/portfolio.data';
             [href]="whatsappUrl"
             target="_blank"
             rel="noopener noreferrer"
-            class="hidden sm:inline transition-colors hover:text-electric-bright"
+            class="hidden sm:inline font-medium text-lime-alt transition-colors hover:text-ink-strong"
           >
             WhatsApp
           </a>
 
-          <span class="hidden h-3.5 w-px bg-border sm:inline-block" aria-hidden="true"></span>
+          <span class="hidden h-3.5 w-px bg-electric-bright/30 sm:inline-block" aria-hidden="true"></span>
 
           <ul class="flex items-center gap-1.5">
             @for (social of socials; track social.key) {
@@ -42,7 +54,7 @@ import { PORTFOLIO_PROFILE } from '../../data/portfolio.data';
                   rel="noopener noreferrer"
                   [attr.aria-label]="social.label"
                   [title]="social.label"
-                  class="inline-flex h-9 w-9 items-center justify-center rounded-md text-muted transition-colors duration-200 hover:text-electric-bright"
+                  class="inline-flex h-9 w-9 items-center justify-center rounded-md text-ink transition-colors duration-200 hover:bg-electric/20 hover:text-lime-alt"
                 >
                   @switch (social.key) {
                     @case ('github') {

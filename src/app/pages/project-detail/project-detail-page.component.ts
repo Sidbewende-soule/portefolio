@@ -34,13 +34,13 @@ import { DECK_PROJECTS } from '../../data/portfolio.data';
           >
             {{ item.title }}<span class="text-electric">.</span>
           </h1>
-          <p class="mt-3 mb-0 text-[0.92rem] leading-[1.58] text-ink sm:mt-4 sm:text-[1.08rem] md:text-[1.2rem]">
+          <p class="mt-3 mb-0 text-[0.96rem] leading-[1.65] text-ink sm:mt-4 sm:text-[1.1rem] md:text-[1.2rem]">
             {{ item.summary }}
           </p>
 
           <!-- Meta Bar -->
           <dl
-            class="mt-6 grid grid-cols-1 gap-x-8 gap-y-3.5 border-y border-border py-4 text-[0.84rem] sm:mt-8 sm:grid-cols-3 sm:gap-y-5 sm:py-6 sm:text-[0.9rem]"
+            class="mt-6 grid grid-cols-1 gap-x-8 gap-y-3.5 border-y border-border py-4 text-[0.9rem] sm:mt-8 sm:grid-cols-3 sm:gap-y-5 sm:py-6 sm:text-[0.94rem]"
           >
             <div>
               <dt class="font-code text-[0.7rem] uppercase tracking-[0.16em] text-muted">Rôle</dt>

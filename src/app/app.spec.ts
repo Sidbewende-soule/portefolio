@@ -50,7 +50,7 @@ describe('App — Portfolio Multi-Pages Dominique SOULE', () => {
 
     const el = fixture.nativeElement as HTMLElement;
     const h1 = el.querySelector('h1');
-    expect(h1?.textContent?.toUpperCase()).toContain('INGÉNIEUR WEB.');
+    expect(h1?.textContent?.toUpperCase()).toContain('INGÉNIEUR LOGICIEL.');
     expect(h1?.textContent?.toUpperCase()).toContain('PROPULSÉ PAR L’IA.');
     expect(el.textContent).toContain('intelligence artificielle');
     expect(el.querySelectorAll('section ul li.ola-card').length).toBe(3);
@@ -105,9 +105,9 @@ describe('App — Portfolio Multi-Pages Dominique SOULE', () => {
 
     const el = fixture.nativeElement as HTMLElement;
     expect(el.querySelector('h1')?.textContent).toContain('/à-propos.');
-    expect(el.querySelectorAll('app-tech-icon').length).toBeGreaterThanOrEqual(15);
-    for (const expectedAi of ['Claude', 'Gemini', 'Codex']) {
-      expect(el.textContent).toContain(expectedAi);
+    expect(el.querySelectorAll('app-tech-icon').length).toBeGreaterThanOrEqual(16);
+    for (const expectedTech of ['Java', 'Claude', 'Gemini', 'Codex']) {
+      expect(el.textContent).toContain(expectedTech);
     }
     for (const removed of ['Python', 'Docker', 'Redis', 'React', 'Next.js']) {
       expect(el.textContent).not.toContain(removed);
@@ -159,5 +159,24 @@ describe('App — Portfolio Multi-Pages Dominique SOULE', () => {
     expect(service.computeTargetDimensions(800, 600, 1920)).toEqual({ width: 800, height: 600 });
     expect(service.computeSavingsPercent(1000, 250)).toBe(75);
     expect(service.formatBytes(1536)).toBe('1,5 Ko');
+  });
+
+  it('should update canonical URL, Open Graph tags, and JSON-LD structured data per route', async () => {
+    const fixture = TestBed.createComponent(App);
+    await router.navigateByUrl('/projets/just-agro-group');
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    const canonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    expect(canonical?.getAttribute('href')).toBe(
+      'https://dominiquesoule.pages.dev/projets/just-agro-group/'
+    );
+
+    const ogTitle = document.head.querySelector<HTMLMetaElement>('meta[property="og:title"]');
+    expect(ogTitle?.getAttribute('content')).toContain('Just Agro Group');
+
+    const jsonLd = document.head.querySelector<HTMLScriptElement>('script#portfolio-seo-jsonld');
+    expect(jsonLd?.textContent).toContain('CreativeWork');
+    expect(jsonLd?.textContent).toContain('Dominique SOULE');
   });
 });

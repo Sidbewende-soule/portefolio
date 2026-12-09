@@ -26,7 +26,7 @@ import { PORTFOLIO_PROFILE } from '../../data/portfolio.data';
             >
               Parlons de votre projet<span class="text-electric">.</span>
             </h1>
-            <p class="mt-3 mb-0 max-w-[540px] text-[0.9rem] leading-[1.6] text-ink/90 sm:mt-4 sm:text-[1.06rem] md:text-[1.16rem]">
+            <p class="mt-3 mb-0 max-w-[540px] text-[0.95rem] leading-[1.65] text-ink sm:mt-4 sm:text-[1.06rem] md:text-[1.16rem]">
               Écrivez-moi directement sur WhatsApp ou par email.
             </p>
           </header>
@@ -45,7 +45,7 @@ import { PORTFOLIO_PROFILE } from '../../data/portfolio.data';
                 <p class="hidden sm:block mt-2 mb-0 text-[0.92rem] leading-[1.55] text-ink">
                   Envoyez un message vocal ou écrit directement pour échanger sur votre besoin.
                 </p>
-                <p class="mt-2 mb-0 font-code text-[0.82rem] font-semibold text-muted sm:mt-4 sm:text-[0.86rem] sm:text-ink-strong">
+                <p class="mt-2 mb-0 font-code text-[0.86rem] font-semibold text-ink-strong sm:mt-4 sm:text-[0.88rem]">
                   +226 64 54 83 55
                 </p>
               </div>
@@ -54,7 +54,7 @@ import { PORTFOLIO_PROFILE } from '../../data/portfolio.data';
                 [href]="profile.whatsappUrl"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-md bg-electric px-4 py-3 text-[0.78rem] font-bold uppercase tracking-[0.1em] text-ink-strong shadow-[0_14px_34px_-10px_rgba(37,99,235,0.65)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-electric-bright sm:mt-6 sm:gap-2.5 sm:px-5 sm:py-3.5 sm:text-[0.84rem] sm:tracking-[0.12em]"
+                class="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-md bg-electric px-4 py-3 text-[0.78rem] font-bold uppercase tracking-[0.1em] text-ink-strong shadow-[0_14px_34px_-10px_rgba(234,88,12,0.65)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-electric-bright sm:mt-6 sm:gap-2.5 sm:px-5 sm:py-3.5 sm:text-[0.84rem] sm:tracking-[0.12em]"
               >
                 <span>Écrire sur WhatsApp</span>
                 <svg class="h-3.5 w-3.5 sm:h-4 sm:w-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -75,7 +75,7 @@ import { PORTFOLIO_PROFILE } from '../../data/portfolio.data';
                 <p class="hidden sm:block mt-2 mb-0 text-[0.92rem] leading-[1.55] text-ink">
                   Idéal si vous souhaitez joindre un cahier des charges, des maquettes ou des documents.
                 </p>
-                <p class="mt-2 mb-0 break-all font-code text-[0.78rem] font-semibold text-muted sm:mt-4 sm:text-[0.82rem] sm:text-ink-strong">
+                <p class="mt-2 mb-0 break-all font-code text-[0.82rem] font-semibold text-ink-strong sm:mt-4 sm:text-[0.86rem]">
                   {{ profile.email }}
                 </p>
               </div>
@@ -116,8 +116,8 @@ import { PORTFOLIO_PROFILE } from '../../data/portfolio.data';
           <div class="relative w-full max-w-[140px] sm:max-w-[260px] lg:max-w-[400px]">
             <div aria-hidden="true" class="pointer-events-none absolute -inset-6 rounded-full bg-electric/16 blur-3xl"></div>
             <img
-              src="/images/gallery/contact-vases-blue.png"
-              alt="Vases bleus aux motifs africains"
+              src="/images/gallery/contact-vases-orange.png"
+              alt="Vases orange aux motifs africains"
               class="relative z-10 w-full object-contain drop-shadow-[0_28px_46px_rgba(0,0,0,0.85)]"
             />
           </div>

@@ -24,7 +24,7 @@ import { MotionService } from '../../services/motion.service';
             >
               <span class="font-normal text-lime">/</span>projets<span class="text-electric">.</span>
             </h1>
-            <p class="mt-2.5 mb-0 text-[0.88rem] leading-[1.55] text-ink/90 sm:mt-3 sm:text-[1.02rem]">
+            <p class="mt-2.5 mb-0 text-[0.94rem] leading-[1.6] text-ink sm:mt-3 sm:text-[1.04rem]">
               {{ totalProjects }} sites et applications réalisés en équipe ou en solo.
             </p>
           </div>
@@ -32,8 +32,8 @@ import { MotionService } from '../../services/motion.service';
           <div class="relative hidden w-[210px] shrink-0 md:block">
             <div aria-hidden="true" class="pointer-events-none absolute -inset-4 rounded-full bg-lime/15 blur-2xl"></div>
             <img
-              src="/images/gallery/art-rhythm-profile-blue.jpg"
-              alt="Portrait artistique africain perlé noir et bleu électrique"
+              src="/images/gallery/art-rhythm-profile-orange.jpg"
+              alt="Portrait artistique africain perlé noir et orange vif"
               class="art-melt relative z-10 aspect-[4/5] w-full object-cover object-top"
             />
           </div>
@@ -107,14 +107,14 @@ import { MotionService } from '../../services/motion.service';
                 <h2 class="m-0 text-[1rem] font-bold tracking-[-0.02em] text-ink-strong transition-colors group-hover:text-electric-bright sm:text-[1.15rem]">
                   {{ project.title }}
                 </h2>
-                <p class="hidden sm:block mt-2 mb-5 line-clamp-2 text-[0.88rem] leading-[1.58] text-muted">
+                <p class="hidden sm:block mt-2 mb-5 line-clamp-2 text-[0.92rem] leading-[1.6] text-muted">
                   {{ project.summary }}
                 </p>
               </div>
 
               <div>
                 <!-- Live Domain Link (above card overlay z-20) -->
-                <div class="mt-3 flex items-center justify-between gap-3 border-t border-border/45 pt-3 text-[0.8rem] sm:mt-0 sm:pt-4 sm:text-[0.85rem]">
+                <div class="mt-3 flex items-center justify-between gap-3 border-t border-border/55 pt-3 text-[0.84rem] sm:mt-0 sm:pt-4 sm:text-[0.88rem]">
                   @if (project.url.startsWith('/')) {
                     <a
                       [routerLink]="project.url"

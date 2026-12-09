@@ -20,14 +20,14 @@ export const PORTFOLIO_PROFILE: PortfolioProfile = {
   wordmark: 'DOMINIQUE',
   firstName: 'Dominique',
   fullName: 'Dominique SOULE',
-  role: 'Ingénieur Web · Propulsé par l’IA',
+  role: 'Ingénieur Logiciel · Propulsé par l’IA',
   location: 'Ouagadougou · Disponible partout à distance',
   availability: 'Disponible',
-  bio: 'Ingénieur web et fervent utilisateur de l’IA : je combine technique et plusieurs outils IA pour livrer des sites et applications rapides et utiles.',
+  bio: 'Ingénieur logiciel (web & mobile) orienté architecture système et fervent utilisateur de l’IA : je structure des sites et applications solides, rapides et durables.',
   email: 'souledominique257@gmail.com',
   whatsappNumber: '22664548355',
   whatsappUrl: 'https://wa.me/22664548355?s=p',
-  copyright: '© 2026 Dominique SOULE — Ingénieur Web',
+  copyright: '© 2026 Dominique SOULE — Ingénieur Logiciel',
   heroWords: [
     { text: 'Architecturer' },
     { text: 'des' },
@@ -64,6 +64,7 @@ export const PORTFOLIO_PROFILE: PortfolioProfile = {
     'TypeScript',
     'Laravel',
     'PHP',
+    'Java',
     'Tailwind CSS',
     'Node.js',
     'NestJS',
@@ -242,7 +243,7 @@ export const DECK_PROJECTS: DeckProject[] = [
       'Outil web de conversion et compression d’images (PNG, JPG, WebP) rapide, gratuit et 100 % privé dans le navigateur.',
     image: '/projects/outil-converter.jpg',
     stack: ['Angular', 'TypeScript', 'Tailwind CSS', 'JavaScript'],
-    glowColor: 'rgba(37, 99, 235, 0.36)',
+    glowColor: 'rgba(234, 88, 12, 0.36)',
     url: '/outil-converter',
     caseStudy: {
       role: 'Conception & développement (solo)',
@@ -286,7 +287,7 @@ export const TECH_STACK_CATEGORIES: TechStackCategory[] = [
   {
     id: 'back',
     label: 'Serveurs, Apps & Paiements',
-    items: ['Laravel', 'PHP', 'Node.js', 'NestJS', 'Flutter'],
+    items: ['Laravel', 'PHP', 'Java', 'Node.js', 'NestJS', 'Flutter'],
   },
   {
     id: 'infra',
@@ -315,16 +316,16 @@ export const EXPERTISE_PILLARS: ExpertisePillar[] = [
   {
     id: 'saas',
     index: '02',
-    title: 'Sites & logiciels sur mesure',
-    tagline: 'Web & applications métier',
+    title: 'Architecture système & logiciels métier',
+    tagline: 'Structure, données & sécurité',
     description:
-      'Des applications claires, rapides et solides (gestion, facturation, réservation, espace client) adaptées à votre activité.',
+      'Je conçois l’ensemble du système — interface, serveur, base de données et sécurité — pour des applications solides qui évoluent facilement avec votre activité.',
     previewImage: '/projects/teely.jpg',
     previewDomain: 'teely.net',
     deliverables: [
+      'Organisation claire des données, des accès et des échanges entre modules',
+      'Serveurs et bases de données pensés pour rester rapides en grandissant',
       'Espaces clients et tableaux de bord simples à prendre en main',
-      'Serveurs et bases de données fiables et sécurisés',
-      'Suivi en temps réel et gestion des accès par équipe',
     ],
     stack: ['Angular', 'TypeScript', 'Laravel', 'PostgreSQL'],
   },
@@ -374,12 +375,12 @@ export const PROCESS_STEPS: ProcessStep[] = [
   },
   {
     number: '02',
-    title: 'Maquette et bases solides',
+    title: 'Architecture système & maquette',
     duration: 'Semaine 1',
     summary:
-      'Vous validez le design et la structure du projet avant que le développement ne démarre vraiment.',
-    deliverable: 'Design validé + base technique',
-    highlights: ['Design clair', 'Base de données solide', 'Sécurité intégrée'],
+      'Avant de coder, je structure les données, les flux et le design pour poser des bases saines et éviter tout blocage par la suite.',
+    deliverable: 'Schéma du système + design validé',
+    highlights: ['Architecture claire', 'Base de données solide', 'Sécurité intégrée'],
   },
   {
     number: '03',

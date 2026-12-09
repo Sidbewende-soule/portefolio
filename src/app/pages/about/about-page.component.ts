@@ -32,23 +32,24 @@ import { TechMarqueeComponent } from '../../components/hero/tech-marquee.compone
               <span class="font-normal text-lime">/</span>à-propos<span class="text-electric">.</span>
             </h1>
             <p class="mt-4 mb-0 text-[1rem] font-semibold leading-[1.48] text-ink-strong sm:mt-5 sm:text-[1.18rem] md:text-[1.32rem]">
-              Je suis <span class="text-electric-bright">Dominique SOULE</span>, ingénieur web à Ouagadougou.
+              Je suis <span class="text-electric-bright">Dominique SOULE</span>, ingénieur logiciel (web &amp; mobile) à Ouagadougou.
             </p>
-            <p class="mt-3 mb-0 text-[0.88rem] leading-[1.65] text-ink/90 sm:text-[1.02rem] md:text-[1.08rem]">
-              Fervent utilisateur de l’IA, je combine plusieurs outils et mes compétences techniques
-              pour livrer des sites et applications rapides et fiables.
+            <p class="mt-3 mb-0 text-[0.94rem] leading-[1.68] text-ink sm:text-[1.04rem] md:text-[1.08rem]">
+              Je pense architecture système : avant de coder, je structure les données, les échanges
+              et la sécurité pour que votre outil reste fiable en grandissant. Fervent utilisateur
+              de l’IA, je combine Claude, Gemini et Codex pour livrer vite et proprement.
             </p>
 
-            <!-- Explicit AI-Augmented Positioning Strip (Desktop/Tablet) -->
+            <!-- Explicit Positioning Strip (Desktop/Tablet) -->
             <div class="hidden sm:flex mt-7 flex-wrap gap-2.5">
               <span class="rounded border border-electric/45 bg-canvas/80 px-3 py-1.5 font-code text-[0.74rem] text-electric-bright backdrop-blur-sm">
-                ✦ Sites &amp; applications web
+                ✦ Architecture système
               </span>
               <span class="rounded border border-lime/45 bg-canvas/80 px-3 py-1.5 font-code text-[0.74rem] text-lime-alt backdrop-blur-sm">
                 ✦ Combinaison d’outils IA
               </span>
               <span class="rounded border border-border bg-canvas/80 px-3 py-1.5 font-code text-[0.74rem] text-ink backdrop-blur-sm">
-                ✦ De l’idée à la mise en ligne
+                ✦ De la conception à la mise en ligne
               </span>
             </div>
           </div>
@@ -106,12 +107,12 @@ import { TechMarqueeComponent } from '../../components/hero/tech-marquee.compone
                 <h3 class="m-0 text-[1.05rem] font-bold tracking-[-0.025em] text-ink-strong sm:text-[1.28rem]">
                   {{ pillar.title }}
                 </h3>
-                <p class="mt-2 mb-0 text-[0.86rem] leading-[1.6] text-ink/90 sm:mt-3 sm:mb-5 sm:text-[0.94rem]">
+                <p class="mt-2 mb-0 text-[0.92rem] leading-[1.65] text-ink sm:mt-3 sm:mb-5 sm:text-[0.96rem]">
                   {{ pillar.description }}
                 </p>
               </div>
 
-              <ul class="hidden sm:block space-y-2 border-t border-border/60 pt-4 text-[0.86rem] text-muted">
+              <ul class="hidden sm:block space-y-2 border-t border-border/60 pt-4 text-[0.9rem] text-muted">
                 @for (item of pillar.deliverables; track item) {
                   <li class="flex items-start gap-2.5">
                     <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-electric" aria-hidden="true"></span>
@@ -189,7 +190,7 @@ import { TechMarqueeComponent } from '../../components/hero/tech-marquee.compone
                   <span class="hidden sm:inline font-code text-[0.7rem] text-muted">{{ step.duration }}</span>
                 </div>
                 <h3 class="m-0 text-[0.96rem] font-bold text-ink-strong sm:text-[1.02rem]">{{ step.title }}</h3>
-                <p class="mt-2 mb-0 text-[0.84rem] leading-[1.58] text-muted sm:mt-2.5 sm:text-[0.88rem]">
+                <p class="mt-2 mb-0 text-[0.9rem] leading-[1.62] text-muted sm:mt-2.5 sm:text-[0.92rem]">
                   {{ step.summary }}
                 </p>
               </div>
@@ -204,7 +205,7 @@ import { TechMarqueeComponent } from '../../components/hero/tech-marquee.compone
       <!-- Closing Callout with Widescreen Mask Portrait (@vyjor / @chefduvillage47) -->
       <section class="relative flex min-h-[190px] items-center overflow-hidden rounded-xl border border-border/75 bg-canvas sm:min-h-[260px] md:min-h-[300px]">
         <img
-          src="/images/gallery/art-mask-banner-wide-blue.jpg"
+          src="/images/gallery/art-mask-banner-wide-orange.jpg"
           alt=""
           loading="lazy"
           aria-hidden="true"
@@ -212,7 +213,7 @@ import { TechMarqueeComponent } from '../../components/hero/tech-marquee.compone
         />
         <div
           aria-hidden="true"
-          class="pointer-events-none absolute inset-0 bg-gradient-to-r from-canvas/95 via-canvas/82 to-canvas/45 sm:via-canvas/55 md:from-canvas/35 md:via-transparent md:to-transparent"
+          class="pointer-events-none absolute inset-0 bg-gradient-to-r from-canvas/95 via-canvas/85 to-canvas/45 md:from-canvas/82 md:via-canvas/55 md:to-transparent"
         ></div>
 
         <div class="relative z-10 w-full max-w-[640px] p-6 sm:p-8 md:p-11">

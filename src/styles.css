@@ -1,26 +1,26 @@
 @import 'tailwindcss';
 
 /* =========================================================
-   DOMINIQUE SOULE PORTFOLIO — Pure Noir · Blanc · Bleu Électrique Palette
-   - Noir mat galerie (#0C0C0C / #161616) — zéro reflet, zéro fatigue
-   - Blanc pur adouci (#F5F5F5 / #C9C9C9) — lisibilité nette sans halo
-   - Bleu électrique (#2563EB / #3B82F6 / #60A5FA) — seul accent chromatique
+   DOMINIQUE SOULE PORTFOLIO — Pure Noir · Blanc · Orange Vif (Clarté AAA)
+   - Noir mat galerie (#0C0C0C / #161616) — zéro reflet, contraste maximal
+   - Blanc pur (#FFFFFF / #E8E8E8 / #B8B8B8) — lecture irréprochable sur tout écran
+   - Orange vif (#D94A06 / #FF8533 / #FDBA74) — accent haute lisibilité
    ========================================================= */
 @theme {
   --color-canvas: #0c0c0c;
   --color-canvas-soft: #121212;
   --color-surface: #161616;
-  --color-electric: #2563eb;
-  --color-electric-bright: #3b82f6;
+  --color-electric: #d94a06;
+  --color-electric-bright: #ff8533;
   --color-purple: #080808;
   --color-purple-deep: #050505;
-  --color-lime: #3b82f6;
-  --color-lime-alt: #60a5fa;
-  --color-ink: #c9c9c9;
-  --color-ink-strong: #f5f5f5;
-  --color-muted: #8a8a8a;
-  --color-lavender: #9c9c9c;
-  --color-border: #262626;
+  --color-lime: #ff8533;
+  --color-lime-alt: #fdba74;
+  --color-ink: #e8e8e8;
+  --color-ink-strong: #ffffff;
+  --color-muted: #b8b8b8;
+  --color-lavender: #c8c8c8;
+  --color-border: #2e2e2e;
 
   --font-display: 'Syne', 'Plus Jakarta Sans', ui-sans-serif, sans-serif;
   --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
@@ -62,7 +62,7 @@ body {
 }
 
 ::selection {
-  background-color: rgba(37, 99, 235, 0.42);
+  background-color: rgba(234, 88, 12, 0.42);
   color: var(--color-ink-strong);
 }
 
@@ -183,24 +183,24 @@ body {
 .hero-mural-glow {
   background:
     radial-gradient(ellipse 46% 58% at 68% 48%,
-      rgba(37, 99, 235, 0.2),
-      rgba(59, 130, 246, 0.06) 48%,
+      rgba(234, 88, 12, 0.2),
+      rgba(249, 115, 22, 0.06) 48%,
       transparent 74%),
     radial-gradient(ellipse 28% 36% at 22% 48%,
-      rgba(37, 99, 235, 0.06),
+      rgba(234, 88, 12, 0.06),
       transparent 70%);
 }
 
-/* Subtle cobalt gallery ambiance */
+/* Subtle warm orange gallery ambiance */
 .afro-ambient-glow {
-  background: radial-gradient(ellipse 56% 58% at 80% 40%, rgba(37, 99, 235, 0.16), transparent 72%);
+  background: radial-gradient(ellipse 56% 58% at 80% 40%, rgba(234, 88, 12, 0.16), transparent 72%);
 }
 
 /* =========================================================
-   Single Continuous Discreet Blue Wave Canvas (from pattern.jpeg)
+   Single Continuous Discreet Orange Wave Canvas (from pattern.jpeg)
    ========================================================= */
 .blue-wave-canvas {
-  background-image: url('/images/pattern-blue.png');
+  background-image: url('/images/pattern-orange.png');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -253,7 +253,7 @@ body {
   max-width: 100%;
   overflow: hidden;
   isolation: isolate;
-  border: 1px solid rgba(245, 245, 245, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.72);
   color: var(--color-ink-strong);
   background: transparent;
   font-weight: 700;
@@ -350,10 +350,10 @@ body {
 
 .ola-card:hover {
   transform: translateY(-6px);
-  border-color: rgba(59, 130, 246, 0.65);
+  border-color: rgba(249, 115, 22, 0.65);
   box-shadow:
     0 22px 42px -18px rgba(0, 0, 0, 0.85),
-    0 0 0 1px rgba(59, 130, 246, 0.32);
+    0 0 0 1px rgba(249, 115, 22, 0.32);
 }
 
 /* Gentle anti-glare filter on bright project screenshots */
