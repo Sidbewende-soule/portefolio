@@ -14,48 +14,48 @@ import { MotionService } from '../../services/motion.service';
       <section
         #heroEl
         aria-labelledby="home-heading"
-        class="relative -mt-[80px] flex min-h-screen min-h-[100svh] items-center overflow-hidden border-b border-border/75 bg-purple pt-[112px] pb-20 shadow-[0_24px_64px_-20px_rgba(0,0,0,0.95)] sm:-mt-[96px] sm:pt-[132px] sm:pb-20 md:-mt-[108px] md:min-h-[78vh] md:max-h-[840px] md:pt-[148px] md:pb-20 lg:min-h-[84vh] lg:pt-[156px] lg:pb-24"
+        class="relative -mt-[80px] flex min-h-screen min-h-[100svh] flex-col justify-center overflow-hidden border-b border-border/75 bg-purple pt-[100px] pb-[76px] shadow-[0_24px_64px_-20px_rgba(0,0,0,0.95)] sm:-mt-[96px] sm:pt-[124px] sm:pb-24 md:-mt-[108px] md:min-h-[78vh] md:max-h-[840px] md:pt-[148px] md:pb-20 lg:min-h-[84vh] lg:pt-[156px] lg:pb-24"
       >
         <!-- Unified Vivid Orange Studio Ambient Light (Right-Anchored from Mobile to Desktop) -->
         <div
           aria-hidden="true"
-          class="pointer-events-none absolute inset-0 z-0 bg-[radial-gradient(ellipse_55%_55%_at_84%_38%,rgba(234,88,12,0.22),transparent_72%)] md:hidden"
+          class="pointer-events-none absolute inset-0 z-0 bg-[radial-gradient(ellipse_62%_48%_at_82%_44%,rgba(234,88,12,0.26),transparent_72%)] md:hidden"
         ></div>
         <div
           class="hero-mural-glow pointer-events-none hidden md:block md:absolute md:inset-0 md:z-0"
           aria-hidden="true"
         ></div>
 
-        <!-- Side-by-Side Compact Rail: Title Left + Symbol Right on Mobile; Full 2-Column on Desktop -->
-        <div class="relative z-10 mx-auto grid w-full max-w-[1320px] grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-5 px-5 sm:gap-x-7 sm:gap-y-6 sm:px-[8.9vw] md:grid-cols-12 md:gap-x-10 md:gap-y-0 md:px-14 lg:gap-x-14 xl:px-20">
+        <!-- Side-by-Side Sculpted Rail: Bold Stacked Title Left + Larger Symbol Right on Mobile; Full 2-Column on Desktop -->
+        <div class="relative z-10 mx-auto grid w-full max-w-[1320px] grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3.5 gap-y-8 px-6 sm:gap-x-8 sm:gap-y-9 sm:px-[8.9vw] md:grid-cols-12 md:gap-x-10 md:gap-y-0 md:px-14 lg:gap-x-14 xl:px-20">
           <!-- Title Block (Left beside Symbol on Mobile; Top-Left on Desktop) -->
           <div class="min-w-0 md:col-span-7 md:self-end">
             <div
               data-home-stagger
-              class="mb-4 hidden items-center gap-3 sm:mb-5 md:flex"
+              class="mb-5 flex items-center gap-2.5 sm:gap-3"
               aria-hidden="true"
             >
-              <span class="h-[2px] w-11 bg-electric shadow-[0_0_16px_rgba(249,115,22,0.85)]"></span>
+              <span class="h-[2px] w-9 bg-electric shadow-[0_0_16px_rgba(249,115,22,0.85)] sm:w-11"></span>
               <span class="h-1 w-1 rounded-full bg-electric-bright shadow-[0_0_10px_rgba(251,146,60,0.9)]"></span>
             </div>
 
             <h1
               id="home-heading"
               data-home-stagger
-              class="m-0 font-display text-[clamp(1.25rem,5.1vw,2.2rem)] font-extrabold leading-[1.08] tracking-[-0.035em] text-ink-strong md:text-[clamp(2.35rem,4.3vw,3.75rem)] md:leading-[1.06]"
+              class="m-0 font-display text-[clamp(1.45rem,6.7vw,2.55rem)] font-extrabold leading-[1.04] tracking-[-0.035em] text-ink-strong md:text-[clamp(2.35rem,4.3vw,3.75rem)] md:leading-[1.06]"
             >
-              <span class="block">INGÉNIEUR LOGICIEL<span class="text-electric">.</span></span>
-              <span class="mt-1 block text-electric-bright md:mt-1.5">
-                PROPULSÉ PAR L’IA<span class="text-ink-strong">.</span>
+              <span class="block">INGÉNIEUR<br class="md:hidden" /> LOGICIEL<span class="text-electric">.</span></span>
+              <span class="mt-2.5 block text-electric md:mt-1.5">
+                PROPULSÉ<br class="md:hidden" /> PAR L’IA<span class="text-ink-strong">.</span>
               </span>
             </h1>
           </div>
 
-          <!-- Compact Sculpted Blue Symbol (Right beside Title on Mobile; Centered Right Column on Desktop) -->
-          <div class="flex justify-end md:col-span-5 md:row-span-2 md:self-center" aria-hidden="true">
-            <div class="relative w-[86px] sm:w-[136px] md:w-[255px] lg:w-[330px] xl:w-[370px]">
+          <!-- Sculpted Orange Symbol (Balanced Right beside Title on Mobile; Centered Right Column on Desktop) -->
+          <div class="flex translate-x-2.5 -translate-y-10 items-center justify-end sm:translate-x-3 sm:-translate-y-12 md:col-span-5 md:row-span-2 md:translate-x-0 md:translate-y-0 md:self-center" aria-hidden="true">
+            <div class="relative w-[clamp(96px,27.5vw,160px)] md:w-[255px] lg:w-[330px] xl:w-[370px]">
               <div
-                class="pointer-events-none absolute -inset-4 rounded-full bg-electric/24 blur-2xl sm:-inset-6 md:-inset-8 md:bg-electric/18 md:blur-3xl"
+                class="pointer-events-none absolute -inset-5 rounded-full bg-electric/26 blur-2xl sm:-inset-6 md:-inset-8 md:bg-electric/18 md:blur-3xl"
               ></div>
               <div class="relative aspect-square w-full">
                 <img
@@ -63,7 +63,7 @@ import { MotionService } from '../../services/motion.service';
                   src="/images/hero-geometric-orange-nobg.png"
                   alt=""
                   fetchpriority="high"
-                  class="h-full w-full object-contain drop-shadow-[0_10px_24px_rgba(234,88,12,0.42)] md:drop-shadow-[0_18px_36px_rgba(234,88,12,0.34)] will-change-transform"
+                  class="h-full w-full object-contain drop-shadow-[0_14px_28px_rgba(234,88,12,0.44)] md:drop-shadow-[0_18px_36px_rgba(234,88,12,0.34)] will-change-transform"
                 />
               </div>
             </div>
@@ -73,7 +73,7 @@ import { MotionService } from '../../services/motion.service';
           <div class="col-span-2 md:col-span-7 md:self-start">
             <p
               data-home-stagger
-              class="m-0 max-w-[460px] text-[0.94rem] leading-[1.68] text-ink sm:text-[0.98rem] md:mt-5 md:max-w-[500px] md:text-[1.06rem] md:leading-[1.72]"
+              class="m-0 max-w-[36ch] text-[1rem] leading-[1.72] text-ink sm:max-w-[460px] sm:text-[1.04rem] md:mt-5 md:max-w-[500px] md:text-[1.06rem] md:leading-[1.72]"
             >
               Je conçois des sites et applications pensés comme de vrais systèmes : solides, rapides
               et durables — propulsés par l’intelligence artificielle.
@@ -81,19 +81,19 @@ import { MotionService } from '../../services/motion.service';
 
             <div
               data-home-stagger
-              class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3.5 sm:mt-7 sm:gap-x-6 md:mt-8 md:gap-x-7"
+              class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4 md:gap-x-7"
             >
               <a
                 routerLink="/contact"
-                class="inline-flex items-center justify-center gap-2 rounded-md bg-electric px-5 py-3 text-[0.78rem] font-bold uppercase tracking-[0.1em] text-ink-strong shadow-[0_12px_32px_-8px_rgba(234,88,12,0.65)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-electric-bright hover:shadow-[0_16px_38px_-6px_rgba(249,115,22,0.75)] sm:px-6 sm:py-3.5 sm:text-[0.84rem] md:text-[0.86rem]"
+                class="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-md bg-electric px-6 py-3.5 text-[0.82rem] font-bold uppercase tracking-[0.1em] text-ink-strong shadow-[0_12px_32px_-8px_rgba(234,88,12,0.65)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-electric-bright hover:shadow-[0_16px_38px_-6px_rgba(249,115,22,0.75)] sm:text-[0.84rem] md:min-h-0 md:text-[0.86rem]"
               >
                 <span>Démarrer un projet</span>
-                <svg class="h-3.5 w-3.5 sm:h-4 sm:w-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <svg class="h-4 w-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M3.5 12.5 12.5 3.5M6 3.5h6.5V10" />
                 </svg>
               </a>
 
-              <a routerLink="/projets" class="ola-arrow-link text-[0.88rem] sm:text-[0.94rem] md:text-[0.96rem]">
+              <a routerLink="/projets" class="ola-arrow-link text-[0.92rem] sm:text-[0.95rem] md:text-[0.96rem]">
                 Projets
                 <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M3.5 12.5 12.5 3.5M6 3.5h6.5V10" />
@@ -112,9 +112,9 @@ import { MotionService } from '../../services/motion.service';
           aria-hidden="true"
           class="pointer-events-none absolute bottom-5 left-1/2 z-20 flex -translate-x-1/2 flex-col items-center gap-1.5"
         >
-          <span class="block h-8 w-px bg-gradient-to-b from-electric-bright/85 via-electric/35 to-transparent"></span>
+          <span class="block h-9 w-px bg-gradient-to-b from-electric-bright/85 via-electric/35 to-transparent"></span>
           <svg
-            class="h-3 w-3 text-electric-bright/75 md:hidden"
+            class="h-3.5 w-3.5 text-electric-bright/80 md:hidden"
             viewBox="0 0 12 12"
             fill="none"
             stroke="currentColor"
