@@ -10,68 +10,101 @@ import { MotionService } from '../../services/motion.service';
   imports: [RouterLink],
   template: `
     <div #rootEl class="page-enter">
-      <!-- Ultra-Simple Hero with Original Dark Stone Blocks Backdrop -->
+      <!-- Minimalist Editorial Hero — Obsidian Canvas Opening Into Backlit Black & Red Relief -->
       <section
+        #heroEl
         aria-labelledby="home-heading"
-        class="relative -mt-4 flex min-h-[56vh] items-center overflow-hidden bg-canvas py-14 sm:py-16 md:min-h-[64vh] md:py-22"
+        class="relative overflow-hidden bg-canvas pt-6 pb-4 sm:pt-10 sm:pb-6 md:-mt-[108px] md:flex md:min-h-[80vh] md:items-center md:pt-[156px] md:pb-24 lg:min-h-[86vh] lg:pt-[168px] lg:pb-28"
       >
-        <!-- Original Stone Blocks Background Image -->
-        <div class="pointer-events-none absolute inset-0 z-0" aria-hidden="true">
-          <img
-            src="/images/hero-stone-bg.jpg"
-            alt=""
-            fetchpriority="high"
-            class="h-full w-full object-cover object-center opacity-70"
-          />
-          <div
-            class="absolute inset-0 bg-gradient-to-r from-canvas/90 via-canvas/65 to-canvas/35"
-          ></div>
-          <div
-            class="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-canvas/75 to-transparent"
-          ></div>
-          <div
-            class="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-canvas via-canvas/70 to-transparent"
-          ></div>
+        <!-- Unified Crimson Studio Bounce Light -->
+        <div class="hero-mural-glow pointer-events-none absolute inset-0 z-0" aria-hidden="true"></div>
+
+        <!-- Subtle Top Navbar Legibility Veil (Desktop/Tablet) -->
+        <div
+          aria-hidden="true"
+          class="pointer-events-none hidden md:block md:absolute md:inset-x-0 md:top-0 md:z-[2] md:h-32 md:bg-gradient-to-b md:from-canvas/85 md:via-canvas/35 md:to-transparent"
+        ></div>
+
+        <!-- Pure Obsidian Typography Column (Zero Fog, Maximum Contrast) -->
+        <div class="relative z-10 mx-auto w-full max-w-[1320px] px-5 sm:px-[8.9vw] md:px-14 xl:px-20">
+          <div class="relative max-w-[560px] lg:max-w-[610px]">
+            <!-- Backlit Crimson Hairline Echoing the Wall's Glowing Seams -->
+            <div
+              data-home-stagger
+              class="mb-5 flex items-center gap-3 sm:mb-6"
+              aria-hidden="true"
+            >
+              <span class="h-[2px] w-11 bg-electric shadow-[0_0_16px_rgba(255,34,43,0.85)]"></span>
+              <span class="h-1 w-1 rounded-full bg-electric-bright shadow-[0_0_10px_rgba(255,34,43,0.9)]"></span>
+            </div>
+
+            <h1
+              id="home-heading"
+              data-home-stagger
+              class="m-0 font-display text-[clamp(1.85rem,6.2vw,3.85rem)] font-extrabold leading-[1.04] tracking-[-0.035em] text-ink-strong [text-shadow:0_4px_24px_rgba(0,0,0,0.9)]"
+            >
+              <span class="block">INGÉNIEUR WEB<span class="text-electric">.</span></span>
+              <span class="mt-1.5 block text-electric-bright">
+                PROPULSÉ PAR L’IA<span class="text-ink-strong">.</span>
+              </span>
+            </h1>
+
+            <p
+              data-home-stagger
+              class="mt-5 mb-0 max-w-[460px] text-[0.95rem] leading-[1.7] text-ink [text-shadow:0_2px_16px_rgba(0,0,0,0.9)] md:text-[1.02rem]"
+            >
+              Je crée des sites et des applications simples, rapides et utiles, en combinant
+              savoir-faire technique et outils d’intelligence artificielle.
+            </p>
+
+            <div
+              data-home-stagger
+              class="mt-7 flex flex-col items-start gap-4 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-7"
+            >
+              <a
+                routerLink="/contact"
+                class="inline-flex w-full items-center justify-center gap-2 rounded-md bg-electric px-6 py-3.5 text-[0.84rem] font-bold uppercase tracking-[0.1em] text-ink-strong shadow-[0_12px_32px_-8px_rgba(229,9,20,0.65)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-electric-bright hover:shadow-[0_16px_38px_-6px_rgba(255,34,43,0.75)] sm:w-auto sm:text-[0.86rem]"
+              >
+                <span>Démarrer un projet</span>
+                <svg class="h-4 w-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3.5 12.5 12.5 3.5M6 3.5h6.5V10" />
+                </svg>
+              </a>
+
+              <a routerLink="/projets" class="ola-arrow-link text-[0.96rem]">
+                Voir les projets
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3.5 12.5 12.5 3.5M6 3.5h6.5V10" />
+                </svg>
+              </a>
+            </div>
+          </div>
         </div>
 
-        <div class="relative z-10 mx-auto w-full max-w-[1320px] px-5 sm:px-[8.9vw] md:px-14 xl:px-20">
-          <h1
-            id="home-heading"
-            data-home-stagger
-            class="m-0 max-w-[780px] font-display text-[clamp(1.85rem,7.2vw,4.1rem)] font-extrabold leading-[1.05] tracking-[-0.035em] text-ink-strong [text-shadow:0_2px_20px_rgba(0,0,0,0.75)]"
-          >
-            <span class="block">INGÉNIEUR WEB<span class="text-electric">.</span></span>
-            <span class="mt-1 block text-electric">
-              PROPULSÉ PAR L’IA<span class="text-ink-strong">.</span>
-            </span>
-          </h1>
+        <!-- Sculpted Black & Red Backlit Architectural Relief (Crisp, Unfogged Emergence) -->
+        <div
+          aria-hidden="true"
+          class="hero-mural-mask pointer-events-none relative z-[1] mt-7 aspect-[16/9] w-full overflow-hidden md:absolute md:inset-y-0 md:right-0 md:mt-0 md:aspect-auto md:h-full md:w-[62%] lg:w-[66%] xl:w-[64%]"
+        >
+          <img
+            data-home-mural
+            src="/images/Composition%20murale%20g%C3%A9om%C3%A9trique%20noire%20et%20rouge.png"
+            alt=""
+            fetchpriority="high"
+            class="h-full w-full scale-[1.06] object-cover object-[58%_center] brightness-[1.02] contrast-[1.08] saturate-[1.08] will-change-transform"
+          />
+        </div>
 
-          <p
-            data-home-stagger
-            class="mt-5 mb-0 max-w-[500px] text-[0.95rem] leading-[1.65] text-ink [text-shadow:0_1px_14px_rgba(0,0,0,0.85)] md:text-[1.02rem]"
-          >
-            Je crée des sites et des applications simples, rapides et utiles, en combinant
-            savoir-faire technique et outils d’intelligence artificielle.
-          </p>
-
-          <div data-home-stagger class="mt-7 flex flex-col items-start gap-4 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-7">
-            <a
-              routerLink="/contact"
-              class="inline-flex w-full items-center justify-center gap-2 rounded-md bg-electric px-6 py-3.5 text-[0.84rem] font-bold uppercase tracking-[0.1em] text-ink-strong transition-colors duration-200 hover:bg-electric-bright sm:w-auto sm:text-[0.86rem]"
-            >
-              <span>Démarrer un projet</span>
-              <svg class="h-4 w-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M3.5 12.5 12.5 3.5M6 3.5h6.5V10" />
-              </svg>
-            </a>
-
-            <a routerLink="/projets" class="ola-arrow-link text-[0.96rem]">
-              Voir les projets
-              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M3.5 12.5 12.5 3.5M6 3.5h6.5V10" />
-              </svg>
-            </a>
-          </div>
+        <!-- Seamless Bottom Fade + Subtle Red Scroll Hairline -->
+        <div
+          aria-hidden="true"
+          class="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-20 bg-gradient-to-t from-canvas via-canvas/60 to-transparent"
+        ></div>
+        <div
+          aria-hidden="true"
+          class="pointer-events-none hidden md:flex md:absolute md:bottom-6 md:left-1/2 md:z-20 md:-translate-x-1/2 md:flex-col md:items-center"
+        >
+          <span class="block h-8 w-px bg-gradient-to-b from-electric/80 via-electric/25 to-transparent"></span>
         </div>
       </section>
 
@@ -206,8 +239,10 @@ import { MotionService } from '../../services/motion.service';
 export class HomePageComponent implements OnDestroy {
   private readonly motion = inject(MotionService);
   private readonly rootEl = viewChild<ElementRef<HTMLElement>>('rootEl');
+  private readonly heroEl = viewChild<ElementRef<HTMLElement>>('heroEl');
   private ctx: gsap.Context | null = null;
   private revealCtx: gsap.Context | null = null;
+  private cleanupParallax: (() => void) | null = null;
 
   readonly profile = PORTFOLIO_PROFILE;
   readonly totalProjects = DECK_PROJECTS.length;
@@ -234,6 +269,53 @@ export class HomePageComponent implements OnDestroy {
               clearProps: 'transform,opacity',
             }
           );
+
+          const mural = root.querySelector<HTMLElement>('[data-home-mural]');
+          if (mural) {
+            gsap.fromTo(
+              mural,
+              { scale: 1.1, opacity: 0 },
+              {
+                scale: 1.06,
+                opacity: 1,
+                duration: 1.15,
+                ease: 'power2.out',
+                clearProps: 'opacity',
+              }
+            );
+
+            const hero = this.heroEl()?.nativeElement;
+            const supportsHover =
+              typeof window !== 'undefined' &&
+              window.matchMedia?.('(hover: hover) and (pointer: fine)')?.matches;
+
+            if (hero && supportsHover) {
+              const moveX = gsap.quickTo(mural, 'x', { duration: 0.9, ease: 'power3.out' });
+              const moveY = gsap.quickTo(mural, 'y', { duration: 0.9, ease: 'power3.out' });
+
+              const onPointerMove = (event: PointerEvent) => {
+                const rect = hero.getBoundingClientRect();
+                if (!rect.width || !rect.height) return;
+                const nx = (event.clientX - rect.left) / rect.width - 0.5;
+                const ny = (event.clientY - rect.top) / rect.height - 0.5;
+                moveX(nx * -14);
+                moveY(ny * -10);
+              };
+
+              const onPointerLeave = () => {
+                moveX(0);
+                moveY(0);
+              };
+
+              hero.addEventListener('pointermove', onPointerMove, { passive: true });
+              hero.addEventListener('pointerleave', onPointerLeave, { passive: true });
+
+              this.cleanupParallax = () => {
+                hero.removeEventListener('pointermove', onPointerMove);
+                hero.removeEventListener('pointerleave', onPointerLeave);
+              };
+            }
+          }
         }, root);
       }
 
@@ -242,6 +324,7 @@ export class HomePageComponent implements OnDestroy {
   }
 
   ngOnDestroy(): void {
+    this.cleanupParallax?.();
     this.ctx?.revert();
     this.revealCtx?.revert();
   }

@@ -96,35 +96,99 @@ body {
    Seamless Fluid Artwork Blending Masks (Zero hard box edges)
    ========================================================= */
 .art-melt {
-  -webkit-mask-image: radial-gradient(
-    ellipse 86% 86% at 50% 48%,
-    #000 54%,
-    rgba(0, 0, 0, 0.72) 74%,
-    transparent 99%
-  );
-  mask-image: radial-gradient(
-    ellipse 86% 86% at 50% 48%,
-    #000 54%,
-    rgba(0, 0, 0, 0.72) 74%,
-    transparent 99%
-  );
+  -webkit-mask-image: radial-gradient(ellipse 86% 86% at 50% 48%,
+      #000 54%,
+      rgba(0, 0, 0, 0.72) 74%,
+      transparent 99%);
+  mask-image: radial-gradient(ellipse 86% 86% at 50% 48%,
+      #000 54%,
+      rgba(0, 0, 0, 0.72) 74%,
+      transparent 99%);
 }
 
 .art-melt-left {
-  -webkit-mask-image: linear-gradient(
-    to right,
-    transparent 0%,
-    rgba(0, 0, 0, 0.78) 28%,
-    #000 62%,
-    #000 100%
-  );
-  mask-image: linear-gradient(
-    to right,
-    transparent 0%,
-    rgba(0, 0, 0, 0.78) 28%,
-    #000 62%,
-    #000 100%
-  );
+  -webkit-mask-image: linear-gradient(to right,
+      transparent 0%,
+      rgba(0, 0, 0, 0.78) 28%,
+      #000 62%,
+      #000 100%);
+  mask-image: linear-gradient(to right,
+      transparent 0%,
+      rgba(0, 0, 0, 0.78) 28%,
+      #000 62%,
+      #000 100%);
+}
+
+/* Hero backlit black-and-red architectural relief: seamless emergence from #0C0C0C obsidian */
+.hero-mural-mask {
+  -webkit-mask-image:
+    linear-gradient(to bottom,
+      transparent 0%,
+      rgba(0, 0, 0, 0.85) 16%,
+      #000 32%,
+      #000 72%,
+      rgba(0, 0, 0, 0.75) 88%,
+      transparent 100%),
+    radial-gradient(ellipse 96% 96% at 50% 50%,
+      #000 64%,
+      rgba(0, 0, 0, 0.65) 86%,
+      transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to bottom,
+      transparent 0%,
+      rgba(0, 0, 0, 0.85) 16%,
+      #000 32%,
+      #000 72%,
+      rgba(0, 0, 0, 0.75) 88%,
+      transparent 100%),
+    radial-gradient(ellipse 96% 96% at 50% 50%,
+      #000 64%,
+      rgba(0, 0, 0, 0.65) 86%,
+      transparent 100%);
+  mask-composite: intersect;
+}
+
+@media (min-width: 768px) {
+  .hero-mural-mask {
+    -webkit-mask-image:
+      linear-gradient(106deg,
+        transparent 0%,
+        transparent 10%,
+        rgba(0, 0, 0, 0.16) 22%,
+        rgba(0, 0, 0, 0.66) 36%,
+        #000 54%,
+        #000 100%),
+      radial-gradient(ellipse 90% 92% at 70% 48%,
+        #000 54%,
+        rgba(0, 0, 0, 0.76) 76%,
+        transparent 99%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+      linear-gradient(106deg,
+        transparent 0%,
+        transparent 10%,
+        rgba(0, 0, 0, 0.16) 22%,
+        rgba(0, 0, 0, 0.66) 36%,
+        #000 54%,
+        #000 100%),
+      radial-gradient(ellipse 90% 92% at 70% 48%,
+        #000 54%,
+        rgba(0, 0, 0, 0.76) 76%,
+        transparent 99%);
+    mask-composite: intersect;
+  }
+}
+
+.hero-mural-glow {
+  background:
+    radial-gradient(ellipse 46% 58% at 68% 48%,
+      rgba(229, 9, 20, 0.18),
+      rgba(229, 9, 20, 0.05) 48%,
+      transparent 74%),
+    radial-gradient(ellipse 28% 36% at 22% 48%,
+      rgba(229, 9, 20, 0.05),
+      transparent 70%);
 }
 
 /* Subtle crimson gallery ambiance */
@@ -354,6 +418,7 @@ body {
     opacity: 0;
     transform: translateY(14px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -369,6 +434,7 @@ body {
     opacity: 0.55;
     transform: scale(1);
   }
+
   60%,
   100% {
     opacity: 0;
@@ -403,6 +469,7 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   *,
   *::before,
   *::after {
