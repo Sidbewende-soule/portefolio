@@ -10,16 +10,35 @@ import { MotionService } from '../../services/motion.service';
   imports: [RouterLink],
   template: `
     <div #rootEl class="page-enter">
-      <!-- Ultra-Simple Hero: Pure Black, Clean Typography, One Sentence, Two Actions -->
+      <!-- Ultra-Simple Hero with Original Dark Stone Blocks Backdrop -->
       <section
         aria-labelledby="home-heading"
-        class="flex min-h-[50vh] items-center bg-canvas py-10 sm:py-14 md:min-h-[58vh] md:py-20"
+        class="relative -mt-4 flex min-h-[56vh] items-center overflow-hidden bg-canvas py-14 sm:py-16 md:min-h-[64vh] md:py-22"
       >
-        <div class="mx-auto w-full max-w-[1320px] px-5 sm:px-[8.9vw] md:px-14 xl:px-20">
+        <!-- Original Stone Blocks Background Image -->
+        <div class="pointer-events-none absolute inset-0 z-0" aria-hidden="true">
+          <img
+            src="/images/hero-stone-bg.jpg"
+            alt=""
+            fetchpriority="high"
+            class="h-full w-full object-cover object-center opacity-70"
+          />
+          <div
+            class="absolute inset-0 bg-gradient-to-r from-canvas/90 via-canvas/65 to-canvas/35"
+          ></div>
+          <div
+            class="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-canvas/75 to-transparent"
+          ></div>
+          <div
+            class="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-canvas via-canvas/70 to-transparent"
+          ></div>
+        </div>
+
+        <div class="relative z-10 mx-auto w-full max-w-[1320px] px-5 sm:px-[8.9vw] md:px-14 xl:px-20">
           <h1
             id="home-heading"
             data-home-stagger
-            class="m-0 max-w-[780px] font-display text-[clamp(1.85rem,7.2vw,4.1rem)] font-extrabold leading-[1.05] tracking-[-0.035em] text-ink-strong"
+            class="m-0 max-w-[780px] font-display text-[clamp(1.85rem,7.2vw,4.1rem)] font-extrabold leading-[1.05] tracking-[-0.035em] text-ink-strong [text-shadow:0_2px_20px_rgba(0,0,0,0.75)]"
           >
             <span class="block">INGÉNIEUR WEB<span class="text-electric">.</span></span>
             <span class="mt-1 block text-electric">
@@ -29,7 +48,7 @@ import { MotionService } from '../../services/motion.service';
 
           <p
             data-home-stagger
-            class="mt-5 mb-0 max-w-[500px] text-[0.95rem] leading-[1.65] text-ink md:text-[1.02rem]"
+            class="mt-5 mb-0 max-w-[500px] text-[0.95rem] leading-[1.65] text-ink [text-shadow:0_1px_14px_rgba(0,0,0,0.85)] md:text-[1.02rem]"
           >
             Je crée des sites et des applications simples, rapides et utiles, en combinant
             savoir-faire technique et outils d’intelligence artificielle.
