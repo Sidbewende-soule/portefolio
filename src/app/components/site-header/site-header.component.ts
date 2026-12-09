@@ -14,7 +14,7 @@ interface SiteNavLink {
   imports: [RouterLink, RouterLinkActive],
   template: `
     <header
-      class="relative z-[1000] mx-auto flex w-full max-w-[1760px] items-center justify-between px-[8.5vw] pt-9 pb-6 md:px-14 md:pt-11 xl:px-24"
+      class="relative z-[1000] mx-auto flex w-full max-w-[1320px] items-center justify-between px-5 pt-6 pb-4 sm:px-[8.9vw] sm:pt-8 sm:pb-5 md:px-14 md:pt-10 md:pb-6 xl:px-20"
     >
       <!-- Bespoke Bold Wordmark Logo: Pure White + Signature Red Dot -->
       <a
@@ -55,18 +55,18 @@ interface SiteNavLink {
           [attr.aria-expanded]="menuOpen()"
           aria-controls="site-corner-menu"
           [attr.aria-label]="menuOpen() ? 'Fermer le menu' : 'Ouvrir le menu de navigation'"
-          class="relative flex h-8 w-10 items-center justify-end bg-transparent text-ink-strong transition-transform duration-200 hover:text-electric-bright"
+          class="relative flex h-11 w-11 items-center justify-end bg-transparent text-ink-strong transition-transform duration-200 hover:text-electric-bright"
           [class.scale-90]="menuOpen()"
         >
           <span
-            class="absolute right-0 h-[2px] w-full bg-current transition-all duration-200 ease-out"
-            [style.top]="menuOpen() ? '15px' : '7px'"
+            class="absolute right-0 h-[2px] w-9 bg-current transition-all duration-200 ease-out"
+            [style.top]="menuOpen() ? '21px' : '14px'"
             [style.transform]="menuOpen() ? 'rotate(45deg)' : 'none'"
           ></span>
           <span
             class="absolute right-0 h-[2px] bg-current transition-all duration-200 ease-out"
-            [style.width]="menuOpen() ? '100%' : '72%'"
-            [style.top]="menuOpen() ? '15px' : '20px'"
+            [style.width]="menuOpen() ? '36px' : '26px'"
+            [style.top]="menuOpen() ? '21px' : '27px'"
             [style.transform]="menuOpen() ? 'rotate(-45deg)' : 'none'"
           ></span>
         </button>
@@ -81,12 +81,12 @@ interface SiteNavLink {
         ></div>
       }
 
-      <!-- Signature Olaolu Floating White Corner Menu Card -->
+      <!-- Signature Olaolu Floating Corner Menu Card -->
       <nav
         id="site-corner-menu"
         aria-label="Menu principal"
         [attr.aria-hidden]="!menuOpen()"
-        class="fixed inset-0 z-[999] flex flex-col justify-between bg-surface px-[9vw] py-24 text-electric transition-all duration-300 md:absolute md:inset-auto md:top-5 md:right-8 md:min-h-[27rem] md:w-[21.5rem] md:bg-transparent md:px-11 md:pt-16 md:pb-11 xl:right-16"
+        class="fixed inset-0 z-[999] flex flex-col justify-between overflow-y-auto bg-surface px-6 pt-24 pb-10 text-electric transition-all duration-300 sm:px-[9vw] md:absolute md:inset-auto md:top-5 md:right-8 md:min-h-[27rem] md:w-[22rem] md:overflow-visible md:bg-transparent md:px-10 md:pt-16 md:pb-10 xl:right-16"
         [class.pointer-events-auto]="menuOpen()"
         [class.pointer-events-none]="!menuOpen()"
         [class.opacity-100]="menuOpen()"
@@ -136,9 +136,9 @@ interface SiteNavLink {
           >
             Dites bonjour
           </span>
-          <ul class="flex flex-col gap-2 text-[1.05rem] md:text-[0.98rem]">
+          <ul class="flex flex-col gap-2.5 text-[0.98rem] sm:text-[1.02rem] md:text-[0.95rem]">
             <li>
-              <a [href]="'mailto:' + profile.email" class="ola-link text-electric">
+              <a [href]="'mailto:' + profile.email" class="ola-link break-all text-electric sm:break-normal">
                 {{ profile.email }}
               </a>
             </li>
@@ -210,7 +210,7 @@ export class SiteHeaderComponent {
   readonly navLinks: SiteNavLink[] = [
     { label: 'Accueil', path: '/', exact: true },
     { label: 'Mes Projets', path: '/projets' },
-    { label: 'À Propos', path: '/a-propos' },
+    { label: 'À propos', path: '/a-propos' },
     { label: 'Contact', path: '/contact' },
   ];
 

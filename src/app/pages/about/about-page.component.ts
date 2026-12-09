@@ -31,10 +31,10 @@ import { TechMarqueeComponent } from '../../components/hero/tech-marquee.compone
           <div class="absolute inset-0 bg-gradient-to-b from-canvas/80 via-transparent to-canvas"></div>
         </div>
 
-        <header class="relative z-10 mx-auto grid w-full max-w-[1280px] grid-cols-1 items-center gap-10 px-[8.9vw] pt-12 pb-16 md:px-14 md:pt-16 md:pb-18 lg:grid-cols-12">
+        <header class="relative z-10 mx-auto grid w-full max-w-[1320px] grid-cols-1 items-center gap-8 px-5 pt-10 pb-12 sm:px-[8.9vw] sm:gap-10 sm:pt-12 sm:pb-16 md:px-14 md:pt-16 md:pb-18 lg:grid-cols-12 xl:px-20">
           <div class="lg:col-span-7">
             <h1
-              class="m-0 text-[clamp(2.2rem,4.5vw,3.6rem)] font-extrabold tracking-[-0.04em] leading-[1.08] text-ink-strong"
+              class="m-0 font-display text-[clamp(2.1rem,4.5vw,3.5rem)] font-extrabold tracking-[-0.04em] leading-[1.08] text-ink-strong"
             >
               <span class="font-normal text-lime">/</span>à-propos<span class="text-electric">.</span>
             </h1>
@@ -64,7 +64,7 @@ import { TechMarqueeComponent } from '../../components/hero/tech-marquee.compone
 
           <!-- Dominique's Original Portrait -->
           <div class="relative justify-self-center lg:col-span-5 lg:justify-self-end">
-            <div class="relative w-full max-w-[340px]">
+            <div class="relative w-full max-w-[260px] sm:max-w-[300px] lg:max-w-[340px]">
               <div aria-hidden="true" class="pointer-events-none absolute -inset-4 rounded-2xl bg-electric/12 blur-2xl"></div>
               <figure class="relative z-10 m-0 overflow-hidden rounded-xl border border-white/15 bg-surface shadow-[0_24px_50px_-20px_rgba(0,0,0,0.75)]">
                 <img
@@ -90,16 +90,16 @@ import { TechMarqueeComponent } from '../../components/hero/tech-marquee.compone
           <div class="absolute inset-0 bg-gradient-to-r from-canvas via-canvas/90 to-canvas/75"></div>
         </div>
 
-        <div class="relative z-10 mx-auto w-full max-w-[1280px] px-[8.9vw] pt-14 pb-10 md:px-14 md:pt-18">
+        <div class="relative z-10 mx-auto w-full max-w-[1320px] px-5 pt-10 pb-10 sm:px-[8.9vw] sm:pt-14 md:px-14 md:pt-18 xl:px-20">
 
       <!-- Section 1: Expertise & Savoir-faire -->
-      <section aria-labelledby="expertise-title" class="relative mb-20 md:mb-24">
+      <section aria-labelledby="expertise-title" class="relative mb-16 sm:mb-20 md:mb-24">
         <div class="mb-8 flex items-end justify-between gap-4">
           <div>
             <p class="m-0 mb-2 font-code text-[0.74rem] uppercase tracking-[0.2em] text-muted">
               01 · Ce que je fais
             </p>
-            <h2 id="expertise-title" class="m-0 text-[1.65rem] font-bold tracking-[-0.03em] text-ink-strong md:text-[2rem]">
+            <h2 id="expertise-title" class="m-0 font-display text-[1.6rem] font-bold tracking-[-0.03em] text-ink-strong md:text-[2rem]">
               Comment je peux vous aider.
             </h2>
           </div>
@@ -111,9 +111,9 @@ import { TechMarqueeComponent } from '../../components/hero/tech-marquee.compone
 
         <div class="grid grid-cols-1 gap-6 md:grid-cols-2" data-reveal="stagger">
           @for (pillar of pillars; track pillar.id) {
-            <article class="ola-card flex flex-col justify-between border border-border/55 p-7 md:p-8">
+            <article class="ola-card flex flex-col justify-between border border-border/55 p-5 sm:p-7 md:p-8">
               <div>
-                <div class="mb-4 flex items-center justify-between">
+                <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
                   <span class="font-code text-[0.78rem] font-semibold text-electric">
                     {{ pillar.index }}
                   </span>
@@ -148,12 +148,12 @@ import { TechMarqueeComponent } from '../../components/hero/tech-marquee.compone
           <p class="m-0 mb-2 font-code text-[0.74rem] uppercase tracking-[0.2em] text-muted">
             02 · Mes outils
           </p>
-          <h2 id="stack-title" class="m-0 text-[1.65rem] font-bold tracking-[-0.03em] text-ink-strong md:text-[2rem]">
+          <h2 id="stack-title" class="m-0 font-display text-[1.6rem] font-bold tracking-[-0.03em] text-ink-strong md:text-[2rem]">
             Les technologies que j’utilise.
           </h2>
         </div>
 
-        <div class="grid grid-cols-1 gap-6 lg:grid-cols-3" data-reveal="stagger">
+        <div class="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3 lg:gap-6" data-reveal="stagger">
           @for (group of stackCategories; track group.id) {
             <div class="rounded border border-border/60 bg-surface p-6 shadow-[0_10px_22px_-16px_rgba(0,0,0,0.45)]">
               <h3 class="m-0 mb-4 font-code text-[0.76rem] font-semibold uppercase tracking-[0.16em] text-electric">
@@ -186,7 +186,7 @@ import { TechMarqueeComponent } from '../../components/hero/tech-marquee.compone
             <p class="m-0 mb-2 font-code text-[0.74rem] uppercase tracking-[0.2em] text-muted">
               03 · Ma méthode
             </p>
-            <h2 id="process-title" class="m-0 text-[1.65rem] font-bold tracking-[-0.03em] text-ink-strong md:text-[2rem]">
+            <h2 id="process-title" class="m-0 font-display text-[1.6rem] font-bold tracking-[-0.03em] text-ink-strong md:text-[2rem]">
               4 étapes simples, du premier échange à la mise en ligne.
             </h2>
           </div>
@@ -230,19 +230,19 @@ import { TechMarqueeComponent } from '../../components/hero/tech-marquee.compone
         />
         <div
           aria-hidden="true"
-          class="pointer-events-none absolute inset-0 bg-gradient-to-r from-canvas/88 via-canvas/45 to-transparent md:from-canvas/35 md:via-transparent md:to-transparent"
+          class="pointer-events-none absolute inset-0 bg-gradient-to-r from-canvas/95 via-canvas/82 to-canvas/45 sm:via-canvas/55 md:from-canvas/35 md:via-transparent md:to-transparent"
         ></div>
 
-        <div class="relative z-10 max-w-[640px] p-8 md:p-11">
-          <h2 class="m-0 text-[1.45rem] font-bold tracking-[-0.03em] text-electric-bright [text-shadow:0_2px_18px_rgba(0,0,0,0.75)] md:text-[1.75rem]">
+        <div class="relative z-10 w-full max-w-[640px] p-6 sm:p-8 md:p-11">
+          <h2 class="m-0 text-[1.3rem] font-bold tracking-[-0.03em] text-electric-bright [text-shadow:0_2px_18px_rgba(0,0,0,0.75)] sm:text-[1.45rem] md:text-[1.75rem]">
             Un site ou une application à créer ?
           </h2>
-          <p class="mt-2 mb-7 text-[0.98rem] text-ink [text-shadow:0_2px_14px_rgba(0,0,0,0.75)]">
+          <p class="mt-2 mb-6 text-[0.94rem] text-ink [text-shadow:0_2px_14px_rgba(0,0,0,0.75)] sm:mb-7 sm:text-[0.98rem]">
             Parlez-moi de votre projet — je vous réponds sous 24 heures.
           </p>
-          <a routerLink="/contact" class="ola-btn gap-5 bg-canvas/70 backdrop-blur-sm">
+          <a routerLink="/contact" class="ola-btn w-full gap-4 bg-canvas/70 backdrop-blur-sm sm:w-auto sm:gap-5">
             <span>En discuter</span>
-            <svg width="56" height="18" viewBox="0 0 72 22" fill="none" aria-hidden="true">
+            <svg class="w-9 sm:w-14" height="18" viewBox="0 0 72 22" fill="none" aria-hidden="true">
               <path
                 stroke="currentColor"
                 stroke-width="2"

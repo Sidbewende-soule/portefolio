@@ -15,17 +15,17 @@ export const routes: Routes = [
   {
     path: 'projets',
     component: ProjectsPageComponent,
-    title: 'Projets · Dominique',
+    title: 'Projets · Dominique SOULE',
   },
   {
     path: 'projets/:id',
     component: ProjectDetailPageComponent,
-    title: 'Projet · Dominique',
+    title: 'Projet · Dominique SOULE',
   },
   {
     path: 'a-propos',
     component: AboutPageComponent,
-    title: 'À propos · Dominique',
+    title: 'À propos · Dominique SOULE',
   },
   {
     path: 'outil-converter',
@@ -35,7 +35,7 @@ export const routes: Routes = [
   {
     path: 'contact',
     component: ContactPageComponent,
-    title: 'Contact · Dominique',
+    title: 'Contact · Dominique SOULE',
   },
   {
     path: '**',

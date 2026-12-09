@@ -7,7 +7,7 @@ import { PORTFOLIO_PROFILE } from '../../data/portfolio.data';
   template: `
     <section
       aria-labelledby="contact-heading"
-      class="page-enter relative overflow-hidden py-12 md:py-16"
+      class="page-enter relative overflow-hidden py-8 sm:py-12 md:py-16"
     >
       <!-- Ambient Sculpted Relief Backdrop -->
       <div class="pointer-events-none absolute inset-0 z-0" aria-hidden="true">
@@ -19,7 +19,7 @@ import { PORTFOLIO_PROFILE } from '../../data/portfolio.data';
         <div class="absolute inset-0 bg-gradient-to-b from-canvas via-canvas/80 to-canvas"></div>
       </div>
 
-      <div class="relative z-10 mx-auto grid w-full max-w-[1240px] grid-cols-1 items-center gap-12 px-[8.9vw] md:px-14 lg:grid-cols-12">
+      <div class="relative z-10 mx-auto grid w-full max-w-[1320px] grid-cols-1 items-center gap-10 px-5 sm:px-[8.9vw] md:px-14 lg:grid-cols-12 lg:gap-12 xl:px-20">
         <div class="lg:col-span-7">
           <header class="mb-10 max-w-[720px] md:mb-12">
             <p class="m-0 mb-3 font-code text-[0.74rem] uppercase tracking-[0.26em] text-lime-alt">
@@ -27,9 +27,9 @@ import { PORTFOLIO_PROFILE } from '../../data/portfolio.data';
             </p>
             <h1
               id="contact-heading"
-              class="m-0 text-[clamp(2.1rem,4.6vw,3.35rem)] font-bold leading-[1.12] tracking-[-0.03em] text-electric"
+              class="m-0 font-display text-[clamp(2.1rem,4.5vw,3.5rem)] font-extrabold leading-[1.08] tracking-[-0.04em] text-ink-strong"
             >
-              Parlons de votre projet.
+              Parlons de votre projet<span class="text-electric">.</span>
             </h1>
             <p class="mt-4 mb-0 max-w-[600px] text-[1.06rem] leading-[1.55] text-ink md:text-[1.18rem]">
               Un site à créer, une application à lancer ou une refonte à faire ? Contactez-moi
@@ -100,7 +100,7 @@ import { PORTFOLIO_PROFILE } from '../../data/portfolio.data';
                 <button
                   type="button"
                   (click)="copyEmail()"
-                  class="rounded-md border border-border bg-canvas px-4 py-2 font-code text-[0.76rem] text-muted transition-colors hover:border-electric hover:text-ink-strong"
+                  class="rounded-md border border-border bg-canvas px-4 py-2.5 font-code text-[0.76rem] text-muted transition-colors hover:border-electric hover:text-ink-strong"
                 >
                   {{ copied() ? 'Adresse copiée ✓' : 'Copier l’adresse email' }}
                 </button>
@@ -118,8 +118,8 @@ import { PORTFOLIO_PROFILE } from '../../data/portfolio.data';
         </div>
 
         <!-- Right Red African Vessels Sculptural Artwork -->
-        <aside class="hidden lg:col-span-5 lg:flex lg:justify-center">
-          <div class="relative w-full max-w-[400px]">
+        <aside class="flex justify-center lg:col-span-5">
+          <div class="relative w-full max-w-[230px] sm:max-w-[280px] lg:max-w-[400px]">
             <div aria-hidden="true" class="pointer-events-none absolute -inset-6 rounded-full bg-electric/16 blur-3xl"></div>
             <img
               src="/images/gallery/footer-vases-red.png"

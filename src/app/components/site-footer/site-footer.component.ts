@@ -8,7 +8,7 @@ import { PORTFOLIO_PROFILE } from '../../data/portfolio.data';
   imports: [RouterLink],
   template: `
     <footer
-      class="relative mt-28 border-t border-border/60 bg-purple text-ink"
+      class="relative mt-16 border-t border-border/60 bg-purple text-ink md:mt-24 lg:mt-28"
     >
       <!-- Inner Clipped Ambient Glow (keeps upward vase overflow unclipped) -->
       <div
@@ -25,11 +25,11 @@ import { PORTFOLIO_PROFILE } from '../../data/portfolio.data';
 
       <!-- Clean Open Footer Layout + Red-Sun Sculpted Statue Slightly Overflowing Top Border -->
       <div
-        class="relative z-10 mx-auto flex w-full max-w-[1360px] flex-col items-start justify-between gap-10 px-[8.9vw] pt-16 pb-0 md:px-14 md:pt-16 lg:flex-row lg:items-end xl:px-20"
+        class="relative z-10 mx-auto flex w-full max-w-[1320px] flex-col items-start justify-between gap-8 px-5 pt-12 pb-0 sm:px-[8.9vw] md:px-14 md:pt-16 lg:flex-row lg:items-end lg:gap-10 xl:px-20"
       >
-        <div class="w-full max-w-[700px] flex-1 pb-12 md:pb-16">
+        <div class="w-full max-w-[700px] flex-1 pb-8 md:pb-16">
           <!-- Top Columns -->
-          <div class="mb-14 flex flex-col gap-10 sm:flex-row sm:gap-[10vw] md:mb-16">
+          <div class="mb-10 flex flex-col gap-8 sm:mb-14 sm:flex-row sm:gap-[10vw] md:mb-16">
             <!-- Say Hello -->
             <div>
               <span
@@ -37,9 +37,9 @@ import { PORTFOLIO_PROFILE } from '../../data/portfolio.data';
               >
                 Dites bonjour
               </span>
-              <ul class="flex flex-col gap-2.5 text-[1.02rem] md:text-[1.08rem]">
+              <ul class="flex flex-col gap-2.5 text-[0.95rem] sm:text-[1.02rem] md:text-[1.08rem]">
                 <li>
-                  <a [href]="'mailto:' + profile.email" class="ola-link text-electric-bright">
+                  <a [href]="'mailto:' + profile.email" class="ola-link break-all text-electric-bright sm:break-normal">
                     {{ profile.email }}
                   </a>
                 </li>
@@ -98,7 +98,7 @@ import { PORTFOLIO_PROFILE } from '../../data/portfolio.data';
                     rel="noopener noreferrer"
                     [attr.aria-label]="social.label"
                     [title]="social.label"
-                    class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-border/80 bg-canvas/80 text-ink-strong transition-all duration-200 hover:-translate-y-0.5 hover:border-electric hover:text-electric-bright"
+                    class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border/80 bg-canvas/80 text-ink-strong transition-all duration-200 hover:-translate-y-0.5 hover:border-electric hover:text-electric-bright"
                   >
                     @switch (social.key) {
                       @case ('github') {
@@ -138,7 +138,7 @@ import { PORTFOLIO_PROFILE } from '../../data/portfolio.data';
             src="/images/gallery/footer-statue-red.png"
             alt=""
             loading="lazy"
-            class="block h-72 w-auto object-contain object-bottom drop-shadow-[0_24px_38px_rgba(0,0,0,0.85)] sm:h-80 lg:h-[385px] xl:h-[415px]"
+            class="block h-56 w-auto object-contain object-bottom drop-shadow-[0_24px_38px_rgba(0,0,0,0.85)] sm:h-72 lg:h-[385px] xl:h-[415px]"
           />
         </div>
       </div>

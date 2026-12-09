@@ -10,7 +10,7 @@ import { DECK_PROJECTS } from '../../data/portfolio.data';
   imports: [RouterLink],
   template: `
     <article
-      class="page-enter mx-auto w-full max-w-[1160px] px-[8.9vw] pt-6 pb-12 md:px-14 md:pt-10"
+      class="page-enter mx-auto w-full max-w-[1160px] px-5 pt-4 pb-10 sm:px-[8.9vw] sm:pt-6 sm:pb-12 md:px-14 md:pt-10"
     >
       <!-- Back Breadcrumb -->
       <div class="mb-8">
@@ -30,9 +30,9 @@ import { DECK_PROJECTS } from '../../data/portfolio.data';
             {{ item.category }} · {{ item.year }}
           </p>
           <h1
-            class="m-0 text-[clamp(2rem,4.2vw,3.3rem)] font-extrabold tracking-[-0.04em] leading-[1.1] text-electric"
+            class="m-0 font-display text-[clamp(2rem,4.2vw,3.3rem)] font-extrabold tracking-[-0.04em] leading-[1.08] text-ink-strong"
           >
-            {{ item.title }}
+            {{ item.title }}<span class="text-electric">.</span>
           </h1>
           <p class="mt-4 mb-0 text-[1.08rem] leading-[1.6] text-ink md:text-[1.2rem]">
             {{ item.summary }}
@@ -53,17 +53,29 @@ import { DECK_PROJECTS } from '../../data/portfolio.data';
             <div>
               <dt class="font-code text-[0.7rem] uppercase tracking-[0.16em] text-muted">Lien</dt>
               <dd class="m-0 mt-1">
-                <a
-                  [href]="item.url"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="ola-arrow-link text-[0.9rem]"
-                >
-                  {{ item.domain }}
-                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M3.5 12.5 12.5 3.5M6 3.5h6.5V10" />
-                  </svg>
-                </a>
+                @if (item.url.startsWith('/')) {
+                  <a
+                    [routerLink]="item.url"
+                    class="ola-arrow-link max-w-full text-[0.88rem] sm:text-[0.9rem]"
+                  >
+                    {{ item.domain }}
+                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M3.5 12.5 12.5 3.5M6 3.5h6.5V10" />
+                    </svg>
+                  </a>
+                } @else {
+                  <a
+                    [href]="item.url"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="ola-arrow-link max-w-full break-all text-[0.88rem] sm:break-normal sm:text-[0.9rem]"
+                  >
+                    {{ item.domain }}
+                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M3.5 12.5 12.5 3.5M6 3.5h6.5V10" />
+                    </svg>
+                  </a>
+                }
               </dd>
             </div>
           </dl>
@@ -121,9 +133,9 @@ import { DECK_PROJECTS } from '../../data/portfolio.data';
               </a>
             </div>
 
-            <a routerLink="/contact" class="ola-btn gap-5">
+            <a routerLink="/contact" class="ola-btn w-full gap-4 sm:w-auto sm:gap-5">
               <span>Un projet similaire ?</span>
-              <svg width="52" height="16" viewBox="0 0 72 22" fill="none" aria-hidden="true">
+              <svg class="w-9 sm:w-13" height="16" viewBox="0 0 72 22" fill="none" aria-hidden="true">
                 <path
                   stroke="currentColor"
                   stroke-width="2"

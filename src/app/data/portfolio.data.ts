@@ -209,7 +209,7 @@ export const DECK_PROJECTS: DeckProject[] = [
   {
     id: 'erp-factures',
     title: 'FacturERP — Gestion de Factures',
-    domain: 'erp-factures.app',
+    domain: 'Demander une démo',
     category: 'Logiciel de facturation',
     filterGroup: 'Logiciels & Apps',
     year: '2026',
@@ -218,7 +218,7 @@ export const DECK_PROJECTS: DeckProject[] = [
     image: '/projects/erp-factures.jpg',
     stack: ['Angular', 'TypeScript', 'Laravel', 'PostgreSQL'],
     glowColor: 'rgba(214, 40, 40, 0.36)',
-    url: '#contact',
+    url: '/contact',
     caseStudy: {
       role: 'Développement web & serveur (en équipe)',
       duration: '8 semaines',

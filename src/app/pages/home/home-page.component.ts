@@ -10,99 +10,48 @@ import { MotionService } from '../../services/motion.service';
   imports: [RouterLink],
   template: `
     <div #rootEl class="page-enter">
-      <!-- 10/10 Pure Monumental Art Hero: Dark Bogolan Top Band + Full-Width Display Typography + Hairline Architecture -->
+      <!-- Ultra-Simple Hero: Pure Black, Clean Typography, One Sentence, Two Actions -->
       <section
         aria-labelledby="home-heading"
-        class="relative -mt-4 flex min-h-[88vh] flex-col justify-between overflow-hidden bg-canvas"
+        class="flex min-h-[50vh] items-center bg-canvas py-10 sm:py-14 md:min-h-[58vh] md:py-20"
       >
-        <!-- Dark Diagonal Black & Vivid-Red Bogolan Upper Strip (subtle, atmospheric, zero clash) -->
-        <div
-          class="pointer-events-none absolute inset-x-0 top-0 z-0 h-[360px] overflow-hidden md:h-[430px]"
-          aria-hidden="true"
-        >
-          <img
-            #heroArt
-            src="/images/hero-afro-top-strip.jpg"
-            alt=""
-            fetchpriority="high"
-            class="h-full w-full object-cover object-top opacity-95"
-          />
-          <div
-            class="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-canvas via-canvas/75 to-transparent"
-          ></div>
-        </div>
-
-        <!-- Subtle Vertical Gallery Grid Hairlines -->
-        <div
-          aria-hidden="true"
-          class="pointer-events-none absolute inset-y-0 left-[8.9vw] z-0 hidden w-px bg-white/[0.04] lg:block"
-        ></div>
-        <div
-          aria-hidden="true"
-          class="pointer-events-none absolute inset-y-0 right-[8.9vw] z-0 hidden w-px bg-white/[0.04] lg:block"
-        ></div>
-
-        <!-- Center Monumental Typographic Sculpture -->
-        <div
-          class="relative z-10 mx-auto flex w-full max-w-[1380px] flex-1 flex-col justify-end px-[8.9vw] pt-24 pb-12 md:px-14 md:pt-32 md:pb-16 xl:px-20"
-        >
-          <p
-            data-home-stagger
-            class="m-0 mb-6 font-code text-[0.74rem] uppercase tracking-[0.34em] text-ink/75"
-          >
-            {{ profile.firstName }} · Ouagadougou · Web &amp; IA
-          </p>
-
+        <div class="mx-auto w-full max-w-[1320px] px-5 sm:px-[8.9vw] md:px-14 xl:px-20">
           <h1
             id="home-heading"
-            class="m-0 font-display text-[clamp(2.9rem,8.4vw,7.4rem)] font-extrabold leading-[0.95] tracking-[-0.045em] text-ink-strong"
+            data-home-stagger
+            class="m-0 max-w-[780px] font-display text-[clamp(1.85rem,7.2vw,4.1rem)] font-extrabold leading-[1.05] tracking-[-0.035em] text-ink-strong"
           >
-            <span class="split-mask block">
-              <span data-home-stagger class="block">
-                INGÉNIEUR WEB<span class="text-electric">.</span>
-              </span>
-            </span>
-            <span class="split-mask mt-1 flex flex-wrap items-center gap-x-5 md:mt-2">
-              <span
-                data-home-stagger
-                aria-hidden="true"
-                class="hidden h-[0.07em] w-[1.15em] shrink-0 bg-electric md:inline-block"
-              ></span>
-              <span data-home-stagger class="block text-electric">
-                PROPULSÉ PAR L’IA<span class="text-ink-strong">.</span>
-              </span>
+            <span class="block">INGÉNIEUR WEB<span class="text-electric">.</span></span>
+            <span class="mt-1 block text-electric">
+              PROPULSÉ PAR L’IA<span class="text-ink-strong">.</span>
             </span>
           </h1>
 
-          <!-- Architectural Bottom Bar (Pure Editorial Restraint) -->
-          <div
+          <p
             data-home-stagger
-            class="mt-12 grid grid-cols-1 items-end gap-8 border-t border-white/15 pt-8 md:mt-16 md:grid-cols-12"
+            class="mt-5 mb-0 max-w-[500px] text-[0.95rem] leading-[1.65] text-ink md:text-[1.02rem]"
           >
-            <p class="m-0 max-w-[480px] text-[1rem] leading-[1.6] text-ink md:col-span-6">
-              Je crée des sites et des applications simples, rapides et utiles. Je combine mon
-              savoir-faire technique et plusieurs outils d’intelligence artificielle pour livrer
-              vite et bien.
-            </p>
+            Je crée des sites et des applications simples, rapides et utiles, en combinant
+            savoir-faire technique et outils d’intelligence artificielle.
+          </p>
 
-            <div class="flex flex-wrap items-center gap-x-8 gap-y-4 md:col-span-6 md:justify-end">
-              <a routerLink="/projets" class="ola-arrow-link text-[0.98rem]">
-                Voir les projets
-                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M3.5 12.5 12.5 3.5M6 3.5h6.5V10" />
-                </svg>
-              </a>
+          <div data-home-stagger class="mt-7 flex flex-col items-start gap-4 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-7">
+            <a
+              routerLink="/contact"
+              class="inline-flex w-full items-center justify-center gap-2 rounded-md bg-electric px-6 py-3.5 text-[0.84rem] font-bold uppercase tracking-[0.1em] text-ink-strong transition-colors duration-200 hover:bg-electric-bright sm:w-auto sm:text-[0.86rem]"
+            >
+              <span>Démarrer un projet</span>
+              <svg class="h-4 w-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3.5 12.5 12.5 3.5M6 3.5h6.5V10" />
+              </svg>
+            </a>
 
-              <a
-                routerLink="/contact"
-                class="inline-flex items-center gap-2.5 rounded-md bg-electric px-6 py-3.5 text-[0.88rem] font-bold uppercase tracking-[0.12em] text-ink-strong shadow-[0_14px_34px_-10px_rgba(229,9,20,0.65)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-electric-bright"
-              >
-                <span>Démarrer un projet</span>
-                <svg class="h-4 w-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M3.5 12.5 12.5 3.5M6 3.5h6.5V10" />
-                </svg>
-              </a>
-            </div>
+            <a routerLink="/projets" class="ola-arrow-link text-[0.96rem]">
+              Voir les projets
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3.5 12.5 12.5 3.5M6 3.5h6.5V10" />
+              </svg>
+            </a>
           </div>
         </div>
       </section>
@@ -110,7 +59,7 @@ import { MotionService } from '../../services/motion.service';
       <!-- Selected Work Preview Strip with Fluid Sculpted Tribal Relief -->
       <section
         aria-labelledby="selected-work-heading"
-        class="relative overflow-hidden py-16 md:py-22"
+        class="relative overflow-hidden py-12 sm:py-16 md:py-22"
       >
         <div class="pointer-events-none absolute inset-0 z-0" aria-hidden="true">
           <img
@@ -123,11 +72,11 @@ import { MotionService } from '../../services/motion.service';
           <div class="absolute inset-0 bg-gradient-to-b from-canvas via-canvas/75 to-canvas"></div>
         </div>
 
-        <div class="relative z-10 mx-auto w-full max-w-[1360px] px-[8.9vw] md:px-14 xl:px-20">
-          <div class="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div class="relative z-10 mx-auto w-full max-w-[1320px] px-5 sm:px-[8.9vw] md:px-14 xl:px-20">
+          <div class="mb-7 flex flex-col items-start justify-between gap-3 sm:mb-8 sm:flex-row sm:items-end sm:gap-4">
             <h2
               id="selected-work-heading"
-              class="m-0 text-[1.45rem] font-bold tracking-[-0.03em] text-ink-strong md:text-[1.65rem]"
+              class="m-0 font-display text-[1.45rem] font-bold tracking-[-0.03em] text-ink-strong md:text-[1.7rem]"
             >
               <span class="text-lime">/</span>réalisations clés.
             </h2>
@@ -140,7 +89,7 @@ import { MotionService } from '../../services/motion.service';
             </a>
           </div>
 
-          <ul class="grid grid-cols-1 gap-6 md:grid-cols-3" data-reveal="stagger">
+          <ul class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6" data-reveal="stagger">
             @for (project of featuredProjects; track project.id) {
               <li class="ola-card group relative flex flex-col overflow-hidden border border-border/60">
                 <a
@@ -175,9 +124,9 @@ import { MotionService } from '../../services/motion.service';
                       </p>
                     </div>
 
-                    <div class="mt-4 flex items-center justify-between border-t border-border/50 pt-3.5 text-[0.82rem] font-medium text-electric">
-                      <span>{{ project.domain }}</span>
-                      <span class="transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true">→</span>
+                    <div class="mt-4 flex items-center justify-between gap-3 border-t border-border/50 pt-3.5 text-[0.82rem] font-medium text-electric">
+                      <span class="min-w-0 truncate">{{ project.domain }}</span>
+                      <span class="shrink-0 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true">→</span>
                     </div>
                   </div>
                 </a>
@@ -187,7 +136,7 @@ import { MotionService } from '../../services/motion.service';
 
           <!-- True Widescreen Uncropped Mask Portrait Banner (@vyjor / @chefduvillage47) -->
           <div
-            class="relative mt-14 flex min-h-[280px] items-center overflow-hidden rounded-xl border border-border/75 bg-canvas md:mt-16 md:min-h-[340px]"
+            class="relative mt-12 flex min-h-[260px] items-center overflow-hidden rounded-xl border border-border/75 bg-canvas sm:mt-14 sm:min-h-[280px] md:mt-16 md:min-h-[340px]"
           >
             <img
               src="/images/gallery/art-mask-banner-wide.jpg"
@@ -198,27 +147,27 @@ import { MotionService } from '../../services/motion.service';
             />
             <div
               aria-hidden="true"
-              class="pointer-events-none absolute inset-0 bg-gradient-to-r from-canvas/85 via-canvas/45 to-transparent md:from-canvas/35 md:via-transparent md:to-transparent"
+              class="pointer-events-none absolute inset-0 bg-gradient-to-r from-canvas/95 via-canvas/82 to-canvas/45 sm:via-canvas/55 md:from-canvas/35 md:via-transparent md:to-transparent"
             ></div>
 
-            <div class="relative z-10 max-w-[640px] p-8 md:p-12">
+            <div class="relative z-10 w-full max-w-[640px] p-6 sm:p-8 md:p-12">
               <p class="m-0 mb-2 font-code text-[0.72rem] uppercase tracking-[0.2em] text-lime-alt">
                 Savoir-faire · Pratique · IA
               </p>
-              <h3 class="m-0 text-[1.35rem] font-bold tracking-[-0.03em] text-ink-strong [text-shadow:0_2px_18px_rgba(0,0,0,0.75)] md:text-[1.75rem]">
+              <h3 class="m-0 text-[1.25rem] font-bold tracking-[-0.03em] text-ink-strong [text-shadow:0_2px_18px_rgba(0,0,0,0.75)] sm:text-[1.45rem] md:text-[1.75rem]">
                 Ancré en Afrique, livré aux standards mondiaux.
               </h3>
 
-              <div class="mt-7 flex flex-wrap items-center gap-6">
-                <a routerLink="/a-propos" class="ola-arrow-link text-[0.96rem]">
+              <div class="mt-6 flex flex-col items-start gap-4 sm:mt-7 sm:flex-row sm:flex-wrap sm:items-center sm:gap-6">
+                <a routerLink="/a-propos" class="ola-arrow-link text-[0.94rem] sm:text-[0.96rem]">
                   Ma façon de travailler
                   <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M3.5 12.5 12.5 3.5M6 3.5h6.5V10" />
                   </svg>
                 </a>
-                <a routerLink="/contact" class="ola-btn gap-4 bg-canvas/70 backdrop-blur-sm">
+                <a routerLink="/contact" class="ola-btn w-full gap-3 bg-canvas/70 backdrop-blur-sm sm:w-auto sm:gap-4">
                   <span>Démarrer un projet</span>
-                  <svg width="44" height="14" viewBox="0 0 72 22" fill="none" aria-hidden="true">
+                  <svg class="w-8 sm:w-11" height="14" viewBox="0 0 72 22" fill="none" aria-hidden="true">
                     <path
                       stroke="currentColor"
                       stroke-width="2"
@@ -238,7 +187,6 @@ import { MotionService } from '../../services/motion.service';
 export class HomePageComponent implements OnDestroy {
   private readonly motion = inject(MotionService);
   private readonly rootEl = viewChild<ElementRef<HTMLElement>>('rootEl');
-  private readonly heroArt = viewChild<ElementRef<HTMLImageElement>>('heroArt');
   private ctx: gsap.Context | null = null;
   private revealCtx: gsap.Context | null = null;
 
@@ -257,25 +205,16 @@ export class HomePageComponent implements OnDestroy {
           const items = root.querySelectorAll('[data-home-stagger]');
           gsap.fromTo(
             items,
-            { y: 24, opacity: 0 },
+            { y: 18, opacity: 0 },
             {
               y: 0,
               opacity: 1,
-              duration: 1,
-              stagger: 0.12,
-              ease: 'power3.out',
+              duration: 0.75,
+              stagger: 0.08,
+              ease: 'power2.out',
               clearProps: 'transform,opacity',
             }
           );
-
-          const art = this.heroArt()?.nativeElement;
-          if (art) {
-            gsap.fromTo(
-              art,
-              { opacity: 0 },
-              { opacity: 1, duration: 1.1, ease: 'power3.out' }
-            );
-          }
         }, root);
       }
 

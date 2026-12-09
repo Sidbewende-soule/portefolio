@@ -24,10 +24,10 @@ import { MotionService } from '../../services/motion.service';
           <div class="absolute inset-0 bg-gradient-to-b from-canvas/80 via-transparent to-canvas"></div>
         </div>
 
-        <header class="relative z-10 mx-auto flex w-full max-w-[1280px] flex-col justify-between gap-8 px-[8.9vw] pt-12 pb-14 md:flex-row md:items-center md:px-14 md:pt-14 md:pb-16">
+        <header class="relative z-10 mx-auto flex w-full max-w-[1320px] flex-col justify-between gap-8 px-5 pt-10 pb-10 sm:px-[8.9vw] sm:pt-12 sm:pb-14 md:flex-row md:items-center md:px-14 md:pt-14 md:pb-16 xl:px-20">
           <div class="max-w-[680px]">
             <h1
-              class="m-0 text-[clamp(2.2rem,4.5vw,3.6rem)] font-extrabold tracking-[-0.04em] leading-[1.08] text-ink-strong"
+              class="m-0 font-display text-[clamp(2.1rem,4.5vw,3.5rem)] font-extrabold tracking-[-0.04em] leading-[1.08] text-ink-strong"
             >
               <span class="font-normal text-lime">/</span>projets<span class="text-electric">.</span>
             </h1>
@@ -47,20 +47,20 @@ import { MotionService } from '../../services/motion.service';
         </header>
       </div>
 
-      <div class="relative mx-auto w-full max-w-[1280px] px-[8.9vw] pt-10 pb-10 md:px-14 md:pt-12">
+      <div class="relative mx-auto w-full max-w-[1320px] px-5 pt-8 pb-10 sm:px-[8.9vw] sm:pt-10 md:px-14 md:pt-12 xl:px-20">
 
       <!-- Clean Filter Bar -->
       <div
         role="group"
         aria-label="Filtrer les projets par catégorie"
-        class="mb-10 flex flex-wrap items-center gap-2.5"
+        class="mb-8 flex flex-wrap items-center gap-2 sm:mb-10 sm:gap-2.5"
       >
         @for (filter of filters; track filter) {
           <button
             type="button"
             (click)="setFilter(filter)"
             [attr.aria-pressed]="activeFilter() === filter"
-            class="rounded border px-4 py-2 text-[0.82rem] font-semibold tracking-wide transition-all duration-200"
+            class="rounded border px-3.5 py-2 text-[0.78rem] font-semibold tracking-wide transition-all duration-200 sm:px-4 sm:text-[0.82rem]"
             [class.border-electric]="activeFilter() === filter"
             [class.bg-electric]="activeFilter() === filter"
             [class.text-ink-strong]="activeFilter() === filter"
@@ -109,29 +109,38 @@ import { MotionService } from '../../services/motion.service';
             </figure>
 
             <!-- Bottom Editorial Metadata -->
-            <div class="flex flex-1 flex-col justify-between p-6 md:p-7">
+            <div class="flex flex-1 flex-col justify-between p-5 sm:p-6 md:p-7">
               <div>
-                <h2 class="m-0 text-[1.15rem] font-bold tracking-[-0.02em] text-ink-strong transition-colors group-hover:text-electric">
+                <h2 class="m-0 text-[1.1rem] font-bold tracking-[-0.02em] text-ink-strong transition-colors group-hover:text-electric sm:text-[1.15rem]">
                   {{ project.title }}
                 </h2>
-                <p class="mt-2 mb-5 line-clamp-2 text-[0.88rem] leading-[1.58] text-muted">
+                <p class="mt-2 mb-5 line-clamp-2 text-[0.86rem] leading-[1.58] text-muted sm:text-[0.88rem]">
                   {{ project.summary }}
                 </p>
               </div>
 
               <div>
                 <!-- Live Domain Link (above card overlay z-20) -->
-                <div class="flex items-center justify-between border-t border-border/55 pt-4 text-[0.85rem]">
-                  <a
-                    [href]="project.url"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="ola-link relative z-20 font-medium text-electric"
-                    [attr.aria-label]="'Ouvrir ' + project.domain + ' dans un nouvel onglet'"
-                  >
-                    {{ project.domain }}
-                  </a>
-                  <span class="font-code text-[0.74rem] text-muted transition-transform duration-300 group-hover:translate-x-1 group-hover:text-electric">
+                <div class="flex items-center justify-between gap-3 border-t border-border/55 pt-4 text-[0.82rem] sm:text-[0.85rem]">
+                  @if (project.url.startsWith('/')) {
+                    <a
+                      [routerLink]="project.url"
+                      class="ola-link relative z-20 min-w-0 truncate font-medium text-electric"
+                    >
+                      {{ project.domain }}
+                    </a>
+                  } @else {
+                    <a
+                      [href]="project.url"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="ola-link relative z-20 min-w-0 truncate font-medium text-electric"
+                      [attr.aria-label]="'Ouvrir ' + project.domain + ' dans un nouvel onglet'"
+                    >
+                      {{ project.domain }}
+                    </a>
+                  }
+                  <span class="shrink-0 font-code text-[0.72rem] text-muted transition-transform duration-300 group-hover:translate-x-1 group-hover:text-electric sm:text-[0.74rem]">
                     Voir le projet →
                   </span>
                 </div>

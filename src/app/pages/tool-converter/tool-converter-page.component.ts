@@ -64,12 +64,12 @@ interface MaxWidthOption {
           <div class="absolute inset-0 bg-gradient-to-b from-canvas/85 via-canvas/75 to-canvas"></div>
         </div>
 
-        <header class="relative z-10 mx-auto w-full max-w-[1280px] px-[8.9vw] pt-12 pb-10 md:px-14 md:pt-16 md:pb-12">
+        <header class="relative z-10 mx-auto w-full max-w-[1320px] px-5 pt-10 pb-8 sm:px-[8.9vw] sm:pt-12 sm:pb-10 md:px-14 md:pt-16 md:pb-12 xl:px-20">
           <p class="m-0 mb-3 font-code text-[0.74rem] uppercase tracking-[0.26em] text-lime-alt">
             Outil gratuit · 100 % privé dans votre navigateur
           </p>
           <h1
-            class="m-0 text-[clamp(2.2rem,4.5vw,3.6rem)] font-extrabold tracking-[-0.04em] leading-[1.08] text-ink-strong"
+            class="m-0 font-display text-[clamp(2.1rem,4.5vw,3.5rem)] font-extrabold tracking-[-0.04em] leading-[1.08] text-ink-strong"
           >
             <span class="font-normal text-lime">/</span>outil converter<span class="text-electric">.</span>
           </h1>
@@ -81,18 +81,18 @@ interface MaxWidthOption {
       </div>
 
       <!-- Main Workspace -->
-      <div class="relative z-10 mx-auto w-full max-w-[1280px] px-[8.9vw] pt-4 pb-16 md:px-14">
+      <div class="relative z-10 mx-auto w-full max-w-[1320px] px-5 pt-4 pb-12 sm:px-[8.9vw] sm:pb-16 md:px-14 xl:px-20">
         <!-- Settings Panel -->
         <section
           aria-label="Réglages de conversion et compression"
-          class="mb-8 grid grid-cols-1 gap-6 rounded-xl border border-border/75 bg-surface p-6 md:p-7 lg:grid-cols-12"
+          class="mb-8 grid grid-cols-1 gap-6 rounded-xl border border-border/75 bg-surface p-5 sm:p-6 md:p-7 lg:grid-cols-12"
         >
           <!-- Format Selector -->
           <div class="lg:col-span-4">
             <p class="m-0 mb-3 font-code text-[0.72rem] uppercase tracking-[0.18em] text-muted">
               1 · Format de sortie
             </p>
-            <div role="group" aria-label="Format de sortie" class="grid grid-cols-3 gap-2">
+            <div role="group" aria-label="Format de sortie" class="grid grid-cols-1 gap-2 min-[380px]:grid-cols-3">
               @for (opt of formatOptions; track opt.value) {
                 <button
                   type="button"

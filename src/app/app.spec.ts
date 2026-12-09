@@ -5,7 +5,7 @@ import { routes } from './app.routes';
 import { DECK_PROJECTS, PROCESS_STEPS } from './data/portfolio.data';
 import { ImageConverterService } from './services/image-converter.service';
 
-describe('App — Portfolio Multi-Pages (Inspiration olaolu.dev)', () => {
+describe('App — Portfolio Multi-Pages Dominique SOULE', () => {
   let router: Router;
 
   beforeEach(async () => {
@@ -17,7 +17,7 @@ describe('App — Portfolio Multi-Pages (Inspiration olaolu.dev)', () => {
     router = TestBed.inject(Router);
   });
 
-  it('should render the persistent shell with skip link, corner menu header, and deep purple footer', async () => {
+  it('should render the persistent shell with skip link, corner menu header, and obsidian footer', async () => {
     const fixture = TestBed.createComponent(App);
     await router.navigateByUrl('/');
     fixture.detectChanges();
