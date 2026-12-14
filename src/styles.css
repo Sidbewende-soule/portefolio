@@ -458,6 +458,57 @@ body {
   animation: soft-ping 3.4s var(--ease-out-expo) infinite;
 }
 
+@keyframes loader-emblem-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.84) rotate(-6deg);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes loader-word-in {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes loader-bar-sweep {
+  0% {
+    transform: scaleX(0);
+  }
+
+  55% {
+    transform: scaleX(0.72);
+  }
+
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+.entry-loader-emblem {
+  animation: loader-emblem-in 0.55s var(--ease-out-expo) both;
+}
+
+.entry-loader-word {
+  animation: loader-word-in 0.45s var(--ease-out-expo) 0.12s both;
+}
+
+.entry-loader-bar {
+  transform-origin: left center;
+  animation: loader-bar-sweep 0.85s var(--ease-out-expo) 0.08s both;
+}
+
 /* Screen-reader only */
 .visually-hidden {
   position: absolute;

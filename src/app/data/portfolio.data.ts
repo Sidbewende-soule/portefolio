@@ -7,6 +7,7 @@ import {
   ProjectFilterGroup,
   ProjectNeedOption,
   ProjectTypeOption,
+  SiteCopy,
   TechStackCategory,
   TimelineOption,
 } from '../models/portfolio.models';
@@ -20,14 +21,16 @@ export const PORTFOLIO_PROFILE: PortfolioProfile = {
   wordmark: 'DOMINIQUE',
   firstName: 'Dominique',
   fullName: 'Dominique SOULE',
-  role: 'Ingénieur Logiciel · Propulsé par l’IA',
+  role: 'Ingénieur Logiciel',
   location: 'Ouagadougou · Disponible partout à distance',
   availability: 'Disponible',
   bio: 'Ingénieur logiciel (web & mobile) orienté architecture système et fervent utilisateur de l’IA : je structure des sites et applications solides, rapides et durables.',
-  email: 'souledominique257@gmail.com',
+  email: 'sidbewendesoule@gmail.com',
   whatsappNumber: '22664548355',
+  whatsappDisplay: '+226 64 54 83 55',
   whatsappUrl: 'https://wa.me/22664548355?s=p',
   copyright: '© 2026 Dominique SOULE — Ingénieur Logiciel',
+  portraitImage: '/images/dominique-portrait.jpg',
   heroWords: [
     { text: 'Architecturer' },
     { text: 'des' },
@@ -76,13 +79,44 @@ export const PORTFOLIO_PROFILE: PortfolioProfile = {
     'Claude',
     'Gemini',
     'Codex',
+    'MySQL',
   ],
   socials: [
     { key: 'github', label: 'GitHub', href: 'https://github.com/Sidbewende-soule', icon: 'github' },
-    { key: 'linkedin', label: 'LinkedIn', href: 'https://linkedin.com', icon: 'linkedin' },
-    { key: 'x', label: 'X / Twitter', href: 'https://x.com', icon: 'x' },
-    { key: 'youtube', label: 'YouTube', href: 'https://youtube.com', icon: 'youtube' },
+    {
+      key: 'linkedin',
+      label: 'LinkedIn',
+      href: 'https://www.linkedin.com/in/dominique-soule-132354345?utm_source=share_via&utm_content=profile&utm_medium=member_ios',
+      icon: 'linkedin',
+    },
   ],
+};
+
+export const DEFAULT_SITE_COPY: SiteCopy = {
+  heroTitleLine1: 'INGÉNIEUR LOGICIEL',
+  heroTitleLine2: 'PROPULSÉ PAR L’IA',
+  heroSubtitle:
+    'Je conçois des sites et applications pensés comme de vrais systèmes : solides, rapides et durables — propulsés par l’intelligence artificielle.',
+  heroCtaPrimary: 'Démarrer un projet',
+  heroCtaSecondary: 'Projets',
+  homeBannerEyebrow: 'Savoir-faire · Pratique · IA',
+  homeBannerTitle: 'Ancré en Afrique, livré aux standards mondiaux.',
+  aboutIntroHeadline: 'Je suis Dominique SOULE, ingénieur logiciel (web & mobile) à Ouagadougou.',
+  aboutIntroBody:
+    'Je pense architecture système : avant de coder, je structure les données, les échanges et la sécurité pour que votre outil reste fiable en grandissant. Fervent utilisateur de l’IA, je combine Claude, Gemini et Codex pour livrer vite et proprement.',
+  aboutBadges: [
+    '✦ Architecture système',
+    '✦ Combinaison d’outils IA',
+    '✦ De la conception à la mise en ligne',
+  ],
+  contactEyebrow: 'Réponse sous 24h',
+  contactHeading: 'Parlons de votre projet',
+  contactSubtitle: 'Écrivez-moi directement sur WhatsApp ou par email.',
+  contactWhatsappDesc:
+    'Envoyez un message vocal ou écrit directement pour échanger sur votre besoin.',
+  contactEmailDesc:
+    'Idéal si vous souhaitez joindre un cahier des charges, des maquettes ou des documents.',
+  contactAvailabilityNote: 'Réponse garantie sous 24 heures ouvrées',
 };
 
 export const NAV_ITEMS = [
@@ -113,6 +147,7 @@ export const DECK_PROJECTS: DeckProject[] = [
     stack: ['Angular', 'TypeScript', 'Tailwind CSS', 'Node.js', 'Figma'],
     glowColor: 'rgba(217, 155, 38, 0.36)',
     url: 'https://farakanlabs.com',
+    isFeatured: true,
     caseStudy: {
       role: 'Développement web (en équipe)',
       duration: '5 semaines',
@@ -120,6 +155,29 @@ export const DECK_PROJECTS: DeckProject[] = [
         'Farakan Labs avait besoin d’un site clair et moderne pour expliquer ses projets en intelligence artificielle et convaincre de nouveaux clients.',
       architecture:
         'Un site très rapide à ouvrir, avec des animations fluides qui restent confortables sur tous les écrans et des démonstrations concrètes de leurs outils IA.',
+    },
+  },
+  {
+    id: 'afri-code',
+    title: 'Afri-Code',
+    domain: 'afri-code.pages.dev',
+    category: 'Site vitrine & Agence',
+    filterGroup: 'Sites & IA',
+    year: '2026',
+    summary:
+      'Site vitrine pensé pour présenter des solutions numériques africaines aux entreprises, communautés et porteurs de projets.',
+    image: '/projects/africode.jpg',
+    stack: ['Angular', 'TypeScript', 'Tailwind CSS', 'Node.js', 'Figma'],
+    glowColor: 'rgba(214, 40, 40, 0.34)',
+    url: 'https://afri-code.pages.dev/',
+    isFeatured: true,
+    caseStudy: {
+      role: 'Design & développement web (en équipe)',
+      duration: '3 semaines',
+      context:
+        'Offrir à Afri-Code un site chaleureux, moderne et très rapide, fidèle à son identité africaine et facile à consulter partout.',
+      architecture:
+        'Design sur mesure, pages légères hébergées au plus près des visiteurs et bouton de prise de contact toujours accessible.',
     },
   },
   {
@@ -135,6 +193,7 @@ export const DECK_PROJECTS: DeckProject[] = [
     stack: ['Angular', 'TypeScript', 'Tailwind CSS'],
     glowColor: 'rgba(18, 49, 40, 0.42)',
     url: 'https://teely.net',
+    isFeatured: true,
     caseStudy: {
       role: 'Développement du site web (en équipe)',
       duration: '5 semaines',
@@ -157,6 +216,7 @@ export const DECK_PROJECTS: DeckProject[] = [
     stack: ['Angular', 'TypeScript', 'Tailwind CSS', 'Figma', 'Laravel'],
     glowColor: 'rgba(200, 85, 45, 0.36)',
     url: 'https://refonte.novasolafrique.com',
+    isFeatured: true,
     caseStudy: {
       role: 'Design & développement web (en équipe)',
       duration: '4 semaines',
@@ -186,28 +246,6 @@ export const DECK_PROJECTS: DeckProject[] = [
         'Présenter clairement PengMe à travers un site web lisible et s’assurer que la plateforme fonctionne sans accroc pour les utilisateurs au quotidien.',
       architecture:
         'Participation en équipe à la création du site web, puis intervention en tant que testeur sur la plateforme : vérification des parcours, remontée des bugs et validation des correctifs.',
-    },
-  },
-  {
-    id: 'afri-code',
-    title: 'Afri-Code',
-    domain: 'afri-code.lauteurprecis.workers.dev',
-    category: 'Site vitrine & Agence',
-    filterGroup: 'Sites & IA',
-    year: '2026',
-    summary:
-      'Site vitrine pensé pour présenter des solutions numériques africaines aux entreprises, communautés et porteurs de projets.',
-    image: '/projects/africode.jpg',
-    stack: ['Angular', 'TypeScript', 'Tailwind CSS', 'Node.js', 'Figma'],
-    glowColor: 'rgba(214, 40, 40, 0.34)',
-    url: 'https://afri-code.lauteurprecis.workers.dev/',
-    caseStudy: {
-      role: 'Design & développement web (en équipe)',
-      duration: '3 semaines',
-      context:
-        'Offrir à Afri-Code un site chaleureux, moderne et très rapide, fidèle à son identité africaine et facile à consulter partout.',
-      architecture:
-        'Design sur mesure, pages légères hébergées au plus près des visiteurs et bouton de prise de contact toujours accessible.',
     },
   },
   {
@@ -292,7 +330,7 @@ export const TECH_STACK_CATEGORIES: TechStackCategory[] = [
   {
     id: 'infra',
     label: 'IA, Bases de données & Outils',
-    items: ['Claude', 'Gemini', 'Codex', 'PostgreSQL', 'Git'],
+    items: ['Claude', 'Gemini', 'Codex', 'PostgreSQL', 'Git', 'MySQL'],
   },
 ];
 
@@ -443,7 +481,7 @@ export const PROJECT_TYPE_OPTIONS: ProjectTypeOption[] = [
     short: 'Refonte de site',
     label: 'Modernisation d’un site existant',
     previewImage: '/projects/africode.jpg',
-    previewDomain: 'afri-code.lauteurprecis.workers.dev',
+    previewDomain: 'afri-code.pages.dev',
   },
 ];
 

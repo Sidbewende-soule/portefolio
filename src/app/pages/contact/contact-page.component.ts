@@ -1,5 +1,5 @@
-import { Component, signal } from '@angular/core';
-import { PORTFOLIO_PROFILE } from '../../data/portfolio.data';
+import { Component, inject, signal } from '@angular/core';
+import { PortfolioStoreService } from '../../services/portfolio-store.service';
 
 @Component({
   selector: 'app-contact-page',
@@ -18,16 +18,16 @@ import { PORTFOLIO_PROFILE } from '../../data/portfolio.data';
         <div class="lg:col-span-7">
           <header class="mb-8 max-w-[720px] sm:mb-10 md:mb-12">
             <p class="m-0 mb-2 font-code text-[0.68rem] uppercase tracking-[0.2em] text-lime-alt sm:mb-3 sm:text-[0.74rem] sm:tracking-[0.26em]">
-              Réponse sous 24h
+              {{ siteCopy().contactEyebrow }}
             </p>
             <h1
               id="contact-heading"
               class="m-0 font-display text-[clamp(1.6rem,4.5vw,3.5rem)] font-extrabold leading-[1.08] tracking-[-0.04em] text-ink-strong"
             >
-              Parlons de votre projet<span class="text-electric">.</span>
+              {{ siteCopy().contactHeading }}<span class="text-electric">.</span>
             </h1>
             <p class="mt-3 mb-0 max-w-[540px] text-[0.95rem] leading-[1.65] text-ink sm:mt-4 sm:text-[1.06rem] md:text-[1.16rem]">
-              Écrivez-moi directement sur WhatsApp ou par email.
+              {{ siteCopy().contactSubtitle }}
             </p>
           </header>
 
@@ -43,15 +43,15 @@ import { PORTFOLIO_PROFILE } from '../../data/portfolio.data';
                   WhatsApp
                 </h2>
                 <p class="hidden sm:block mt-2 mb-0 text-[0.92rem] leading-[1.55] text-ink">
-                  Envoyez un message vocal ou écrit directement pour échanger sur votre besoin.
+                  {{ siteCopy().contactWhatsappDesc }}
                 </p>
                 <p class="mt-2 mb-0 font-code text-[0.86rem] font-semibold text-ink-strong sm:mt-4 sm:text-[0.88rem]">
-                  +226 64 54 83 55
+                  {{ profile().whatsappDisplay || '+226 64 54 83 55' }}
                 </p>
               </div>
 
               <a
-                [href]="profile.whatsappUrl"
+                [href]="profile().whatsappUrl"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-md bg-electric px-4 py-3 text-[0.78rem] font-bold uppercase tracking-[0.1em] text-ink-strong shadow-[0_14px_34px_-10px_rgba(234,88,12,0.65)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-electric-bright sm:mt-6 sm:gap-2.5 sm:px-5 sm:py-3.5 sm:text-[0.84rem] sm:tracking-[0.12em]"
@@ -73,16 +73,16 @@ import { PORTFOLIO_PROFILE } from '../../data/portfolio.data';
                   Email
                 </h2>
                 <p class="hidden sm:block mt-2 mb-0 text-[0.92rem] leading-[1.55] text-ink">
-                  Idéal si vous souhaitez joindre un cahier des charges, des maquettes ou des documents.
+                  {{ siteCopy().contactEmailDesc }}
                 </p>
                 <p class="mt-2 mb-0 break-all font-code text-[0.82rem] font-semibold text-ink-strong sm:mt-4 sm:text-[0.86rem]">
-                  {{ profile.email }}
+                  {{ profile().email }}
                 </p>
               </div>
 
               <div class="mt-5 flex flex-col gap-2 sm:mt-6 sm:gap-2.5">
                 <a
-                  [href]="'mailto:' + profile.email"
+                  [href]="'mailto:' + profile().email"
                   class="inline-flex w-full items-center justify-center gap-2 rounded-md border border-electric px-4 py-2.5 text-[0.78rem] font-bold uppercase tracking-[0.1em] text-ink-strong transition-colors hover:bg-electric sm:gap-2.5 sm:px-5 sm:py-3 sm:text-[0.84rem] sm:tracking-[0.12em]"
                 >
                   <span>Envoyer un email</span>
@@ -104,9 +104,9 @@ import { PORTFOLIO_PROFILE } from '../../data/portfolio.data';
 
           <!-- Availability Strip (Desktop/Tablet) -->
           <div class="hidden sm:flex mt-8 flex-wrap items-center justify-between gap-4 border-t border-border/70 pt-6 text-[0.88rem] text-muted">
-            <span>{{ profile.location }}</span>
+            <span>{{ profile().location }}</span>
             <span class="font-code text-[0.78rem] text-lime-alt">
-              Réponse garantie sous 24 heures ouvrées
+              {{ siteCopy().contactAvailabilityNote }}
             </span>
           </div>
         </div>
@@ -127,12 +127,14 @@ import { PORTFOLIO_PROFILE } from '../../data/portfolio.data';
   `,
 })
 export class ContactPageComponent {
-  readonly profile = PORTFOLIO_PROFILE;
+  private readonly store = inject(PortfolioStoreService);
+  readonly profile = this.store.profile;
+  readonly siteCopy = this.store.siteCopy;
   readonly copied = signal(false);
 
   copyEmail(): void {
     if (typeof navigator !== 'undefined' && navigator.clipboard) {
-      navigator.clipboard.writeText(this.profile.email).then(() => {
+      navigator.clipboard.writeText(this.profile().email).then(() => {
         this.copied.set(true);
         setTimeout(() => this.copied.set(false), 2400);
       });

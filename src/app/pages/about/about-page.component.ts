@@ -1,13 +1,7 @@
 import { afterNextRender, Component, ElementRef, inject, OnDestroy, viewChild } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import gsap from 'gsap';
-import {
-  EXPERTISE_PILLARS,
-  PORTFOLIO_PROFILE,
-  PROCESS_STEPS,
-  TECH_STACK_CATEGORIES,
-} from '../../data/portfolio.data';
 import { MotionService } from '../../services/motion.service';
+import { PortfolioStoreService } from '../../services/portfolio-store.service';
 import { AfricanMotifComponent } from '../../components/shared/african-motif.component';
 import { TechIconComponent } from '../../components/shared/tech-icon.component';
 import { TechMarqueeComponent } from '../../components/hero/tech-marquee.component';
@@ -32,25 +26,27 @@ import { TechMarqueeComponent } from '../../components/hero/tech-marquee.compone
               <span class="font-normal text-lime">/</span>à-propos<span class="text-electric">.</span>
             </h1>
             <p class="mt-4 mb-0 text-[1rem] font-semibold leading-[1.48] text-ink-strong sm:mt-5 sm:text-[1.18rem] md:text-[1.32rem]">
-              Je suis <span class="text-electric-bright">Dominique SOULE</span>, ingénieur logiciel (web &amp; mobile) à Ouagadougou.
+              {{ siteCopy().aboutIntroHeadline }}
             </p>
             <p class="mt-3 mb-0 text-[0.94rem] leading-[1.68] text-ink sm:text-[1.04rem] md:text-[1.08rem]">
-              Je pense architecture système : avant de coder, je structure les données, les échanges
-              et la sécurité pour que votre outil reste fiable en grandissant. Fervent utilisateur
-              de l’IA, je combine Claude, Gemini et Codex pour livrer vite et proprement.
+              {{ siteCopy().aboutIntroBody }}
             </p>
 
             <!-- Explicit Positioning Strip (Desktop/Tablet) -->
             <div class="hidden sm:flex mt-7 flex-wrap gap-2.5">
-              <span class="rounded border border-electric/45 bg-canvas/80 px-3 py-1.5 font-code text-[0.74rem] text-electric-bright backdrop-blur-sm">
-                ✦ Architecture système
-              </span>
-              <span class="rounded border border-lime/45 bg-canvas/80 px-3 py-1.5 font-code text-[0.74rem] text-lime-alt backdrop-blur-sm">
-                ✦ Combinaison d’outils IA
-              </span>
-              <span class="rounded border border-border bg-canvas/80 px-3 py-1.5 font-code text-[0.74rem] text-ink backdrop-blur-sm">
-                ✦ De la conception à la mise en ligne
-              </span>
+              @for (badge of siteCopy().aboutBadges; track badge; let idx = $index) {
+                <span
+                  class="rounded border bg-canvas/80 px-3 py-1.5 font-code text-[0.74rem] backdrop-blur-sm"
+                  [class.border-electric/45]="idx === 0"
+                  [class.text-electric-bright]="idx === 0"
+                  [class.border-lime/45]="idx === 1"
+                  [class.text-lime-alt]="idx === 1"
+                  [class.border-border]="idx > 1"
+                  [class.text-ink]="idx > 1"
+                >
+                  {{ badge }}
+                </span>
+              }
             </div>
           </div>
 
@@ -60,8 +56,8 @@ import { TechMarqueeComponent } from '../../components/hero/tech-marquee.compone
               <div aria-hidden="true" class="pointer-events-none absolute -inset-4 rounded-2xl bg-electric/12 blur-2xl"></div>
               <figure class="relative z-10 m-0 overflow-hidden rounded-xl border border-white/15 bg-surface shadow-[0_24px_50px_-20px_rgba(0,0,0,0.75)]">
                 <img
-                  src="/images/dominique-portrait.jpg"
-                  alt="Portrait de Dominique SOULE"
+                  [src]="profile().portraitImage || '/images/dominique-portrait.jpg'"
+                  [alt]="'Portrait de ' + profile().fullName"
                   class="aspect-[4/5] w-full object-cover object-top"
                 />
               </figure>
@@ -93,7 +89,7 @@ import { TechMarqueeComponent } from '../../components/hero/tech-marquee.compone
         </div>
 
         <div class="grid grid-cols-1 gap-5 sm:gap-6 md:grid-cols-2" data-reveal="stagger">
-          @for (pillar of pillars; track pillar.id) {
+          @for (pillar of pillars(); track pillar.id) {
             <article class="ola-card flex flex-col justify-between border border-border/55 p-5 sm:p-7 md:p-8">
               <div>
                 <div class="mb-3 flex flex-wrap items-center justify-between gap-2 sm:mb-4">
@@ -137,7 +133,7 @@ import { TechMarqueeComponent } from '../../components/hero/tech-marquee.compone
         </div>
 
         <div class="grid grid-cols-1 gap-4 sm:gap-5 md:grid-cols-2 lg:grid-cols-3 lg:gap-6" data-reveal="stagger">
-          @for (group of stackCategories; track group.id) {
+          @for (group of stackCategories(); track group.id) {
             <div class="rounded border border-border/60 bg-surface p-5 shadow-[0_10px_22px_-16px_rgba(0,0,0,0.45)] sm:p-6">
               <h3 class="m-0 mb-3 font-code text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-electric-bright sm:mb-4 sm:text-[0.76rem]">
                 {{ group.label }}
@@ -180,7 +176,7 @@ import { TechMarqueeComponent } from '../../components/hero/tech-marquee.compone
         </div>
 
         <ol class="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4" data-reveal="stagger">
-          @for (step of processSteps; track step.number) {
+          @for (step of processSteps(); track step.number) {
             <li class="flex flex-col justify-between rounded border border-border/60 bg-surface p-5 sm:p-6">
               <div>
                 <div class="mb-2.5 flex items-center justify-between sm:mb-4">
@@ -243,13 +239,15 @@ import { TechMarqueeComponent } from '../../components/hero/tech-marquee.compone
 })
 export class AboutPageComponent implements OnDestroy {
   private readonly motion = inject(MotionService);
+  private readonly store = inject(PortfolioStoreService);
   private readonly rootEl = viewChild<ElementRef<HTMLElement>>('rootEl');
   private revealCtx: gsap.Context | null = null;
 
-  readonly profile = PORTFOLIO_PROFILE;
-  readonly pillars = EXPERTISE_PILLARS;
-  readonly stackCategories = TECH_STACK_CATEGORIES;
-  readonly processSteps = PROCESS_STEPS;
+  readonly profile = this.store.profile;
+  readonly siteCopy = this.store.siteCopy;
+  readonly pillars = this.store.expertisePillars;
+  readonly stackCategories = this.store.techStackCategories;
+  readonly processSteps = this.store.processSteps;
 
   constructor() {
     afterNextRender(() => {

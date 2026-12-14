@@ -47,6 +47,12 @@ export const routes: Routes = [
     title: 'Contact · Dominique SOULE — Ingénieur Logiciel',
   },
   {
+    path: 'admin',
+    loadComponent: () =>
+      import('./pages/admin/admin-page.component').then((m) => m.AdminPageComponent),
+    title: 'Administration · Dominique SOULE',
+  },
+  {
     path: '**',
     redirectTo: '',
   },

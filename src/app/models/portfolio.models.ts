@@ -27,6 +27,7 @@ export interface ProjectCaseStudy {
 }
 
 export interface DeckProject {
+  dbId?: number;
   id: string;
   title: string;
   domain: string;
@@ -38,11 +39,15 @@ export interface DeckProject {
   stack: string[];
   glowColor: string;
   url: string;
+  sortOrder?: number;
+  isFeatured?: boolean;
+  isPublished?: boolean;
   caseStudy: ProjectCaseStudy;
 }
 
 export interface ExpertisePillar {
-  id: ProjectTypeKey;
+  dbId?: number;
+  id: string;
   index: string;
   title: string;
   tagline: string;
@@ -51,6 +56,7 @@ export interface ExpertisePillar {
   previewDomain: string;
   deliverables: string[];
   stack: string[];
+  sortOrder?: number;
 }
 
 export interface TechStackCategory {
@@ -60,12 +66,14 @@ export interface TechStackCategory {
 }
 
 export interface ProcessStep {
+  dbId?: number;
   number: string;
   title: string;
   duration: string;
   summary: string;
   deliverable: string;
   highlights: string[];
+  sortOrder?: number;
 }
 
 export interface ProjectTypeOption {
@@ -111,10 +119,55 @@ export interface PortfolioProfile {
   bio: string;
   email: string;
   whatsappNumber: string;
+  whatsappDisplay?: string;
   whatsappUrl: string;
   copyright: string;
-  heroWords: HeroWordToken[];
-  proofChips: ProofChip[];
+  portraitImage?: string;
+  heroWords?: HeroWordToken[];
+  proofChips?: ProofChip[];
   techStack: string[];
   socials: SocialLinkItem[];
+}
+
+export interface SiteCopy {
+  heroTitleLine1: string;
+  heroTitleLine2: string;
+  heroSubtitle: string;
+  heroCtaPrimary: string;
+  heroCtaSecondary: string;
+  homeBannerEyebrow: string;
+  homeBannerTitle: string;
+  aboutIntroHeadline: string;
+  aboutIntroBody: string;
+  aboutBadges: string[];
+  contactEyebrow: string;
+  contactHeading: string;
+  contactSubtitle: string;
+  contactWhatsappDesc: string;
+  contactEmailDesc: string;
+  contactAvailabilityNote: string;
+}
+
+export interface PortfolioPayload {
+  profile: PortfolioProfile;
+  siteCopy: SiteCopy;
+  techStackCategories: TechStackCategory[];
+  projects: DeckProject[];
+  expertisePillars: ExpertisePillar[];
+  processSteps: ProcessStep[];
+  projectFilters?: ProjectFilterGroup[];
+  updatedAt?: string | null;
+}
+
+export interface AdminUser {
+  id: number;
+  name: string;
+  email: string;
+  is_admin: boolean;
+}
+
+export interface AuthLoginResponse {
+  token: string;
+  expires_at: string;
+  user: AdminUser;
 }

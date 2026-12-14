@@ -1,12 +1,16 @@
 <a class="skip-link" href="#main">Aller au contenu</a>
 
-<div class="relative flex min-h-screen flex-col bg-canvas text-ink">
-  <div
-    aria-hidden="true"
-    class="blue-wave-canvas pointer-events-none fixed inset-0 z-0 opacity-[0.05] sm:opacity-[0.065]"
-  ></div>
+<app-entry-loader />
 
-  <app-site-header />
+<div class="relative flex min-h-screen flex-col bg-canvas text-ink">
+  @if (!isAdminRoute()) {
+    <div
+      aria-hidden="true"
+      class="blue-wave-canvas pointer-events-none fixed inset-0 z-0 opacity-[0.05] sm:opacity-[0.065]"
+    ></div>
+
+    <app-site-header />
+  }
 
   <main id="main" tabindex="-1" class="relative z-[1] flex-1 focus:outline-none">
     <router-outlet />
@@ -16,5 +20,7 @@
     Navigation vers : {{ currentPath() }}
   </span>
 
-  <app-site-footer class="relative z-[1]" />
+  @if (!isAdminRoute()) {
+    <app-site-footer class="relative z-[1]" />
+  }
 </div>

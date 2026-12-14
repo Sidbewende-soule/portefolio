@@ -3,6 +3,10 @@ import { DECK_PROJECTS } from './data/portfolio.data';
 
 export const serverRoutes: ServerRoute[] = [
   {
+    path: 'admin',
+    renderMode: RenderMode.Client,
+  },
+  {
     path: 'projets/:id',
     renderMode: RenderMode.Prerender,
     async getPrerenderParams() {

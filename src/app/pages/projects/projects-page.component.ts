@@ -1,9 +1,9 @@
 import { afterNextRender, Component, computed, ElementRef, inject, OnDestroy, signal, viewChild } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import gsap from 'gsap';
-import { DECK_PROJECTS, PROJECT_FILTERS } from '../../data/portfolio.data';
 import { ProjectFilterGroup } from '../../models/portfolio.models';
 import { MotionService } from '../../services/motion.service';
+import { PortfolioStoreService } from '../../services/portfolio-store.service';
 
 @Component({
   selector: 'app-projects-page',
@@ -25,7 +25,7 @@ import { MotionService } from '../../services/motion.service';
               <span class="font-normal text-lime">/</span>projets<span class="text-electric">.</span>
             </h1>
             <p class="mt-2.5 mb-0 text-[0.94rem] leading-[1.6] text-ink sm:mt-3 sm:text-[1.04rem]">
-              {{ totalProjects }} sites et applications réalisés en équipe ou en solo.
+              {{ totalProjects() }} sites et applications réalisés en équipe ou en solo.
             </p>
           </div>
 
@@ -48,7 +48,7 @@ import { MotionService } from '../../services/motion.service';
         aria-label="Filtrer les projets par catégorie"
         class="no-scrollbar mb-7 flex flex-nowrap items-center gap-2 overflow-x-auto pb-1 sm:mb-10 sm:flex-wrap sm:gap-2.5 sm:overflow-visible sm:pb-0"
       >
-        @for (filter of filters; track filter) {
+        @for (filter of filters(); track filter) {
           <button
             type="button"
             (click)="setFilter(filter)"
@@ -148,17 +148,19 @@ import { MotionService } from '../../services/motion.service';
 })
 export class ProjectsPageComponent implements OnDestroy {
   private readonly motion = inject(MotionService);
+  private readonly store = inject(PortfolioStoreService);
   private readonly rootEl = viewChild<ElementRef<HTMLElement>>('rootEl');
   private revealCtx: gsap.Context | null = null;
 
-  readonly filters = PROJECT_FILTERS;
-  readonly totalProjects = DECK_PROJECTS.length;
+  readonly filters = this.store.projectFilters;
+  readonly totalProjects = this.store.totalProjects;
   readonly activeFilter = signal<ProjectFilterGroup>('Tous');
 
   readonly filteredProjects = computed(() => {
     const current = this.activeFilter();
-    if (current === 'Tous') return DECK_PROJECTS;
-    return DECK_PROJECTS.filter((p) => p.filterGroup === current);
+    const list = this.store.projects();
+    if (current === 'Tous') return list;
+    return list.filter((p) => p.filterGroup === current);
   });
 
   constructor() {

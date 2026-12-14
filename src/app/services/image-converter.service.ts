@@ -29,11 +29,15 @@ const FORMAT_EXTENSION: Record<OutputImageFormat, string> = {
   'image/png': 'png',
 };
 
-const ALLOWED_IMAGE_EXTENSIONS = /\.(png|jpe?g|webp|gif|bmp|avif|svg)$/i;
+const ALLOWED_IMAGE_EXTENSIONS = /\.(png|jpe?g|webp|gif|bmp|avif)$/i;
 
 @Injectable({ providedIn: 'root' })
 export class ImageConverterService {
   validateFile(file: File): string | null {
+    if (file.type === 'image/svg+xml' || /\.svg$/i.test(file.name)) {
+      return `« ${file.name} » : le format SVG n’est pas autorisé (utilisez PNG, JPG, WebP, GIF ou AVIF).`;
+    }
+
     const looksLikeImage =
       file.type.startsWith('image/') || ALLOWED_IMAGE_EXTENSIONS.test(file.name);
 

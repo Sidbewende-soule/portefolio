@@ -1,3 +1,5 @@
+import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
 import { App } from './app';
@@ -11,7 +13,7 @@ describe('App — Portfolio Multi-Pages Dominique SOULE', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [App],
-      providers: [provideRouter(routes)],
+      providers: [provideRouter(routes), provideHttpClient(), provideHttpClientTesting()],
     }).compileComponents();
 
     router = TestBed.inject(Router);
@@ -36,10 +38,20 @@ describe('App — Portfolio Multi-Pages Dominique SOULE', () => {
     fixture.detectChanges();
     expect(toggle?.getAttribute('aria-expanded')).toBe('true');
 
+    const mobileMenuBg = el.querySelector<HTMLImageElement>(
+      '#site-corner-menu img[src="/images/tenue-menu-bg.jpg"]'
+    );
+    expect(mobileMenuBg).toBeTruthy();
+
     const ghLink = el.querySelector<HTMLAnchorElement>('footer a[href="https://github.com/Sidbewende-soule"]');
     expect(ghLink).toBeTruthy();
     expect(ghLink?.querySelector('svg')).toBeTruthy();
     expect(ghLink?.textContent?.trim()).toBe('');
+
+    const footerRow = el.querySelector<HTMLElement>('footer > div.relative');
+    expect(footerRow?.className).toContain('flex-row');
+    expect(footerRow?.className).toContain('items-center');
+    expect(footerRow?.className).toContain('justify-between');
   });
 
   it('should render the minimalist Home page with lead statement and featured projects', async () => {
@@ -106,7 +118,7 @@ describe('App — Portfolio Multi-Pages Dominique SOULE', () => {
     const el = fixture.nativeElement as HTMLElement;
     expect(el.querySelector('h1')?.textContent).toContain('/à-propos.');
     expect(el.querySelectorAll('app-tech-icon').length).toBeGreaterThanOrEqual(16);
-    for (const expectedTech of ['Java', 'Claude', 'Gemini', 'Codex']) {
+    for (const expectedTech of ['Java', 'MySQL', 'Claude', 'Gemini', 'Codex']) {
       expect(el.textContent).toContain(expectedTech);
     }
     for (const removed of ['Python', 'Docker', 'Redis', 'React', 'Next.js']) {
@@ -132,7 +144,7 @@ describe('App — Portfolio Multi-Pages Dominique SOULE', () => {
     expect(waLink?.getAttribute('href')).toBe('https://wa.me/22664548355?s=p');
 
     const mailLink = el.querySelector<HTMLAnchorElement>('main a[href^="mailto:"]');
-    expect(mailLink?.getAttribute('href')).toBe('mailto:souledominique257@gmail.com');
+    expect(mailLink?.getAttribute('href')).toBe('mailto:sidbewendesoule@gmail.com');
   });
 
   it('should render /outil-converter with format, compression and resize controls', async () => {
@@ -159,6 +171,10 @@ describe('App — Portfolio Multi-Pages Dominique SOULE', () => {
     expect(service.computeTargetDimensions(800, 600, 1920)).toEqual({ width: 800, height: 600 });
     expect(service.computeSavingsPercent(1000, 250)).toBe(75);
     expect(service.formatBytes(1536)).toBe('1,5 Ko');
+
+    // SVG files must be rejected by ImageConverterService
+    const svgFile = new File(['<svg></svg>'], 'vector.svg', { type: 'image/svg+xml' });
+    expect(service.validateFile(svgFile)).toContain('SVG');
   });
 
   it('should update canonical URL, Open Graph tags, and JSON-LD structured data per route', async () => {
@@ -178,5 +194,80 @@ describe('App — Portfolio Multi-Pages Dominique SOULE', () => {
     const jsonLd = document.head.querySelector<HTMLScriptElement>('script#portfolio-seo-jsonld');
     expect(jsonLd?.textContent).toContain('CreativeWork');
     expect(jsonLd?.textContent).toContain('Dominique SOULE');
+    expect(jsonLd?.textContent).not.toContain('</script>');
+  });
+
+  it('should render the private /admin login screen without public header/footer and with noindex', async () => {
+    const fixture = TestBed.createComponent(App);
+    await router.navigateByUrl('/admin');
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    const el = fixture.nativeElement as HTMLElement;
+    expect(el.querySelector('h1')?.textContent).toContain('Connexion Admin');
+    expect(el.querySelector('app-site-header')).toBeNull();
+    expect(el.querySelector('app-site-footer')).toBeNull();
+
+    // Admin email must NOT be pre-filled in public bundle, and honeypot field must be present
+    const emailInput = el.querySelector<HTMLInputElement>('input#admin-email');
+    expect(emailInput?.value ?? '').toBe('');
+    const honeypot = el.querySelector<HTMLInputElement>('input#admin-website[name="website"]');
+    expect(honeypot).toBeTruthy();
+    expect(honeypot?.getAttribute('tabindex')).toBe('-1');
+
+    const robots = document.head.querySelector<HTMLMetaElement>('meta[name="robots"]');
+    expect(robots?.getAttribute('content')).toBe('noindex, nofollow');
+    expect(el.querySelector('[data-entry-loader]')).toBeNull();
+  });
+
+  it('should display the entry loader once per browser tab/window and skip it on reload', async () => {
+    const originalMatchMedia = window.matchMedia;
+    window.sessionStorage.removeItem('portfolio_entry_loader_seen');
+    vi.useFakeTimers();
+    Object.defineProperty(window, 'matchMedia', {
+      configurable: true,
+      value: () => ({
+        matches: false,
+        media: '',
+        addEventListener: () => {},
+        removeEventListener: () => {},
+      }),
+    });
+
+    try {
+      // 1) First arrival in this tab: loader plays with Dominique SOULE
+      const fixture = TestBed.createComponent(App);
+      await router.navigateByUrl('/');
+      fixture.detectChanges();
+      fixture.detectChanges();
+
+      const el = fixture.nativeElement as HTMLElement;
+      const loader = el.querySelector('[data-entry-loader]');
+      expect(loader).toBeTruthy();
+      expect(loader?.textContent).toContain('Dominique SOULE');
+      expect(window.sessionStorage.getItem('portfolio_entry_loader_seen')).toBe('1');
+
+      vi.advanceTimersByTime(1400);
+      fixture.detectChanges();
+      expect(el.querySelector('[data-entry-loader]')).toBeNull();
+
+      // 2) Simulated page reload in the same tab (sessionStorage kept): loader must NOT replay
+      fixture.destroy();
+      const reloadedFixture = TestBed.createComponent(App);
+      await router.navigateByUrl('/');
+      reloadedFixture.detectChanges();
+      reloadedFixture.detectChanges();
+      expect(
+        (reloadedFixture.nativeElement as HTMLElement).querySelector('[data-entry-loader]')
+      ).toBeNull();
+    } finally {
+      window.sessionStorage.removeItem('portfolio_entry_loader_seen');
+      Object.defineProperty(window, 'matchMedia', {
+        configurable: true,
+        value: originalMatchMedia,
+      });
+      vi.useRealTimers();
+    }
   });
 });

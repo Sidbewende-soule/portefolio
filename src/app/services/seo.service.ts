@@ -1,7 +1,7 @@
 import { DOCUMENT } from '@angular/common';
 import { inject, Injectable } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
-import { DECK_PROJECTS, PORTFOLIO_PROFILE } from '../data/portfolio.data';
+import { PortfolioStoreService } from './portfolio-store.service';
 
 export interface SeoConfig {
   title: string;
@@ -21,16 +21,28 @@ export class SeoService {
   private readonly title = inject(Title);
   private readonly meta = inject(Meta);
   private readonly doc = inject(DOCUMENT);
+  private readonly store = inject(PortfolioStoreService);
 
   updateForPath(rawUrl: string): void {
     const cleanPath = this.normalizePath(rawUrl);
 
+    if (cleanPath.startsWith('/admin')) {
+      this.title.setTitle('Administration · Dominique SOULE');
+      this.meta.updateTag({ name: 'robots', content: 'noindex, nofollow' });
+      this.meta.updateTag({
+        name: 'description',
+        content: 'Espace d’administration privé du portfolio de Dominique SOULE.',
+      });
+      return;
+    }
+
     if (cleanPath.startsWith('/projets/')) {
       const slug = cleanPath.replace('/projets/', '');
-      const project = DECK_PROJECTS.find((item) => item.id === slug);
+      const project = this.store.projects().find((item) => item.id === slug);
       if (project) {
+        const profile = this.store.profile();
         this.apply({
-          title: `${project.title} — Étude de cas · Dominique SOULE`,
+          title: `${project.title} — Étude de cas · ${profile.fullName}`,
           description: `${project.summary} Rôle : ${project.caseStudy.role}.`,
           path: `/projets/${project.id}`,
           image: this.toAbsoluteUrl(project.image),
@@ -47,7 +59,7 @@ export class SeoService {
               datePublished: project.year,
               creator: {
                 '@type': 'Person',
-                name: PORTFOLIO_PROFILE.fullName,
+                name: profile.fullName,
                 url: SITE_URL,
               },
             },
@@ -132,7 +144,7 @@ export class SeoService {
               url: `${SITE_URL}/outil-converter/`,
               author: {
                 '@type': 'Person',
-                name: PORTFOLIO_PROFILE.fullName,
+                name: this.store.profile().fullName,
                 url: SITE_URL,
               },
             },
@@ -207,19 +219,24 @@ export class SeoService {
       head.appendChild(script);
     }
     const payload = schemas.length === 1 ? schemas[0] : { '@context': 'https://schema.org', '@graph': schemas };
-    script.textContent = JSON.stringify(payload);
+    // Escape HTML-significant characters to prevent </script> breakout in SSR HTML
+    script.textContent = JSON.stringify(payload)
+      .replace(/</g, '\\u003c')
+      .replace(/>/g, '\\u003e')
+      .replace(/&/g, '\\u0026');
   }
 
   private personSchema(): Record<string, unknown> {
+    const profile = this.store.profile();
     return {
       '@context': 'https://schema.org',
       '@type': 'Person',
-      name: PORTFOLIO_PROFILE.fullName,
+      name: profile.fullName,
       url: `${SITE_URL}/`,
-      image: `${SITE_URL}/images/dominique-portrait.jpg`,
+      image: this.toAbsoluteUrl(profile.portraitImage || '/images/dominique-portrait.jpg'),
       jobTitle: 'Ingénieur Logiciel (Web & Mobile)',
-      description: PORTFOLIO_PROFILE.bio,
-      email: `mailto:${PORTFOLIO_PROFILE.email}`,
+      description: profile.bio,
+      email: `mailto:${profile.email}`,
       address: {
         '@type': 'PostalAddress',
         addressLocality: 'Ouagadougou',
@@ -229,9 +246,9 @@ export class SeoService {
         'Architecture système',
         'Développement Web',
         'Développement Mobile',
-        ...PORTFOLIO_PROFILE.techStack,
+        ...this.store.techStack(),
       ],
-      sameAs: PORTFOLIO_PROFILE.socials.map((s) => s.href),
+      sameAs: profile.socials.map((s) => s.href),
     };
   }
 

@@ -112,6 +112,14 @@ let nextIconUid = 0;
             <circle cx="27" cy="18" r="1.4" fill="#fff" />
           </svg>
         }
+        @case ('mysql') {
+          <svg viewBox="0 0 48 48" class="h-full w-full">
+            <rect width="48" height="48" fill="#0B2239" />
+            <ellipse cx="24" cy="15.5" rx="11.5" ry="4.5" fill="none" stroke="#00A1C9" stroke-width="2.2" />
+            <path fill="none" stroke="#00A1C9" stroke-width="2.2" d="M12.5 15.5v16c0 2.5 5.1 4.5 11.5 4.5s11.5-2 11.5-4.5v-16" />
+            <path fill="none" stroke="#F29111" stroke-width="2" d="M12.5 23.5c0 2.5 5.1 4.5 11.5 4.5s11.5-2 11.5-4.5" />
+          </svg>
+        }
         @case ('redis') {
           <svg viewBox="0 0 48 48" class="h-full w-full">
             <rect width="48" height="48" fill="#251315" />
@@ -221,6 +229,7 @@ export class TechIconComponent {
     if (normalized.includes('python')) return 'python';
     if (normalized.includes('flutter')) return 'flutter';
     if (normalized.includes('postgres')) return 'postgres';
+    if (normalized.includes('mysql')) return 'mysql';
     if (normalized.includes('redis')) return 'redis';
     if (normalized.includes('docker')) return 'docker';
     if (normalized.includes('figma')) return 'figma';

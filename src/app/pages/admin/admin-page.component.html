@@ -1,0 +1,781 @@
+<div class="min-h-screen bg-canvas text-ink">
+  <!-- Toast notification -->
+  @if (toast(); as t) {
+    <div
+      role="status"
+      aria-live="polite"
+      class="fixed right-4 bottom-4 z-50 max-w-md rounded-lg border px-4 py-3 text-sm font-medium shadow-2xl backdrop-blur-md"
+      [class.border-emerald-500/50]="t.kind === 'success'"
+      [class.bg-emerald-950/90]="t.kind === 'success'"
+      [class.text-emerald-100]="t.kind === 'success'"
+      [class.border-red-500/60]="t.kind === 'error'"
+      [class.bg-red-950/95]="t.kind === 'error'"
+      [class.text-red-100]="t.kind === 'error'"
+    >
+      {{ t.text }}
+    </div>
+  }
+
+  @if (checkingSession()) {
+    <div class="flex min-h-screen items-center justify-center px-6">
+      <p class="font-code text-sm text-muted">Vérification de la session administrateur…</p>
+    </div>
+  } @else if (!isAuthenticated()) {
+    <!-- Login Screen -->
+    <div class="flex min-h-screen flex-col items-center justify-center px-6 py-12">
+      <div class="w-full max-w-md rounded-xl border border-border bg-surface p-7 shadow-2xl sm:p-8">
+        <div class="mb-6 flex items-center justify-between">
+          <div>
+            <p class="m-0 font-code text-[0.7rem] uppercase tracking-[0.2em] text-electric-bright">
+              Back-office privé
+            </p>
+            <h1 class="mt-1 mb-0 font-display text-2xl font-extrabold tracking-tight text-ink-strong">
+              Connexion Admin<span class="text-electric">.</span>
+            </h1>
+          </div>
+          <a
+            routerLink="/"
+            class="rounded border border-border px-3 py-1.5 font-code text-xs text-muted transition-colors hover:border-electric hover:text-ink-strong"
+          >
+            ← Site
+          </a>
+        </div>
+
+        @if (loginError()) {
+          <div class="mb-5 rounded-md border border-red-500/50 bg-red-950/60 px-3.5 py-2.5 text-sm text-red-100">
+            {{ loginError() }}
+          </div>
+        }
+
+        <form (ngSubmit)="onLogin()" class="space-y-4">
+          <!-- Anti-bot honeypot field (invisible to humans, traps automated bots) -->
+          <div aria-hidden="true" class="pointer-events-none absolute -left-[9999px] h-0 w-0 overflow-hidden opacity-0">
+            <label for="admin-website">Site web</label>
+            <input
+              id="admin-website"
+              name="website"
+              type="text"
+              tabindex="-1"
+              autocomplete="off"
+              [(ngModel)]="honeypotWebsite"
+            />
+          </div>
+
+          <div>
+            <label for="admin-email" class="mb-1.5 block font-code text-xs uppercase tracking-wider text-muted">
+              Email administrateur
+            </label>
+            <input
+              id="admin-email"
+              name="email"
+              type="email"
+              required
+              autocomplete="username"
+              placeholder="admin@exemple.com"
+              [(ngModel)]="loginEmail"
+              class="w-full rounded-md border border-border bg-canvas px-3.5 py-2.5 text-sm text-ink-strong focus:border-electric focus:outline-none"
+            />
+          </div>
+
+          <div>
+            <label for="admin-password" class="mb-1.5 block font-code text-xs uppercase tracking-wider text-muted">
+              Mot de passe
+            </label>
+            <input
+              id="admin-password"
+              name="password"
+              type="password"
+              required
+              autocomplete="current-password"
+              [(ngModel)]="loginPassword"
+              class="w-full rounded-md border border-border bg-canvas px-3.5 py-2.5 text-sm text-ink-strong focus:border-electric focus:outline-none"
+            />
+          </div>
+
+          @if (turnstileEnabled()) {
+            <div class="pt-1">
+              <div #turnstileHost class="flex justify-center"></div>
+            </div>
+          }
+
+          <button
+            type="submit"
+            [disabled]="saving() || (turnstileEnabled() && !turnstileToken())"
+            class="mt-2 inline-flex w-full items-center justify-center rounded-md bg-electric px-5 py-3 text-xs font-bold uppercase tracking-[0.12em] text-ink-strong transition-colors hover:bg-electric-bright disabled:opacity-60"
+          >
+            {{ saving() ? 'Connexion…' : 'Se connecter' }}
+          </button>
+        </form>
+
+        <!-- Collapsible API URL Config -->
+        <div class="mt-6 border-t border-border/70 pt-4">
+          <button
+            type="button"
+            (click)="showApiConfig.set(!showApiConfig())"
+            class="font-code text-xs text-muted transition-colors hover:text-electric-bright"
+          >
+            {{ showApiConfig() ? 'Masquer la config API' : '⚙ Configurer l’URL de l’API Laravel' }}
+          </button>
+
+          @if (showApiConfig()) {
+            <div class="mt-3 space-y-2.5">
+              <input
+                type="url"
+                name="apiUrl"
+                [(ngModel)]="apiUrlInput"
+                placeholder="http://portefolio-api.test/api/v1"
+                class="w-full rounded border border-border bg-canvas px-3 py-2 font-code text-xs text-ink-strong focus:border-electric focus:outline-none"
+              />
+              <div class="flex gap-2">
+                <button
+                  type="button"
+                  (click)="applyApiUrl()"
+                  class="rounded bg-canvas px-3 py-1.5 font-code text-xs font-semibold text-electric-bright border border-electric/50 hover:bg-electric hover:text-ink-strong"
+                >
+                  Appliquer
+                </button>
+                <button
+                  type="button"
+                  (click)="resetApiUrl()"
+                  class="rounded border border-border px-3 py-1.5 font-code text-xs text-muted hover:text-ink-strong"
+                >
+                  Par défaut
+                </button>
+              </div>
+              <p class="m-0 font-code text-[0.7rem] text-muted">
+                Active : {{ activeApiUrl() || 'Non configurée' }}
+              </p>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  } @else {
+    <!-- Authenticated Admin Dashboard -->
+    <header class="sticky top-0 z-30 border-b border-border/80 bg-canvas/95 backdrop-blur-md">
+      <div class="mx-auto flex max-w-[1320px] flex-wrap items-center justify-between gap-4 px-5 py-4 sm:px-8">
+        <div class="flex items-center gap-3">
+          <span class="font-display text-lg font-extrabold tracking-tight text-ink-strong">
+            dominique<span class="text-electric">.</span>
+          </span>
+          <span class="rounded border border-electric/45 bg-electric/10 px-2 py-0.5 font-code text-[0.68rem] uppercase tracking-wider text-electric-bright">
+            Admin
+          </span>
+          <span class="hidden font-code text-xs text-muted md:inline">
+            {{ user()?.email }}
+          </span>
+        </div>
+
+        <div class="flex items-center gap-2.5">
+          <a
+            routerLink="/"
+            class="rounded-md border border-border px-3 py-1.5 text-xs font-semibold text-ink transition-colors hover:border-electric hover:text-ink-strong"
+          >
+            Voir le site ↗
+          </a>
+          <button
+            type="button"
+            (click)="loadAdminData()"
+            [disabled]="loadingData()"
+            class="rounded-md border border-border px-3 py-1.5 text-xs font-semibold text-muted transition-colors hover:border-electric hover:text-ink-strong"
+          >
+            {{ loadingData() ? 'Chargement…' : 'Actualiser' }}
+          </button>
+          <button
+            type="button"
+            (click)="onLogout()"
+            class="rounded-md border border-red-500/40 bg-red-950/40 px-3 py-1.5 text-xs font-semibold text-red-200 transition-colors hover:bg-red-900/60"
+          >
+            Déconnexion
+          </button>
+        </div>
+      </div>
+
+      <!-- Tab Bar -->
+      <nav aria-label="Sections du back-office" class="mx-auto flex max-w-[1320px] gap-1 overflow-x-auto px-5 sm:px-8">
+        @for (tab of tabs; track tab.id) {
+          <button
+            type="button"
+            (click)="activeTab.set(tab.id)"
+            class="shrink-0 border-b-2 px-4 py-3 text-xs font-semibold uppercase tracking-wider transition-colors"
+            [class.border-electric]="activeTab() === tab.id"
+            [class.text-ink-strong]="activeTab() === tab.id"
+            [class.border-transparent]="activeTab() !== tab.id"
+            [class.text-muted]="activeTab() !== tab.id"
+          >
+            {{ tab.label }}
+          </button>
+        }
+      </nav>
+    </header>
+
+    <div class="mx-auto max-w-[1320px] px-5 py-8 sm:px-8">
+      <!-- TAB 1: PROFIL & CONTACT -->
+      @if (activeTab() === 'profile') {
+        <form (ngSubmit)="saveProfileAndContact()" class="space-y-8">
+          <section class="rounded-xl border border-border bg-surface p-6">
+            <h2 class="mt-0 mb-5 font-display text-lg font-bold text-ink-strong">Identité & Profil</h2>
+            <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+              <div>
+                <label class="mb-1 block font-code text-xs text-muted">Nom complet</label>
+                <input name="fullName" [(ngModel)]="profileForm.fullName" class="w-full rounded border border-border bg-canvas px-3 py-2 text-sm text-ink-strong focus:border-electric focus:outline-none" />
+              </div>
+              <div>
+                <label class="mb-1 block font-code text-xs text-muted">Nom logo (header)</label>
+                <input name="wordmark" [(ngModel)]="profileForm.wordmark" class="w-full rounded border border-border bg-canvas px-3 py-2 text-sm text-ink-strong focus:border-electric focus:outline-none" />
+              </div>
+              <div>
+                <label class="mb-1 block font-code text-xs text-muted">Rôle / Poste</label>
+                <input name="role" [(ngModel)]="profileForm.role" class="w-full rounded border border-border bg-canvas px-3 py-2 text-sm text-ink-strong focus:border-electric focus:outline-none" />
+              </div>
+              <div>
+                <label class="mb-1 block font-code text-xs text-muted">Localisation</label>
+                <input name="location" [(ngModel)]="profileForm.location" class="w-full rounded border border-border bg-canvas px-3 py-2 text-sm text-ink-strong focus:border-electric focus:outline-none" />
+              </div>
+              <div>
+                <label class="mb-1 block font-code text-xs text-muted">Disponibilité</label>
+                <input name="availability" [(ngModel)]="profileForm.availability" class="w-full rounded border border-border bg-canvas px-3 py-2 text-sm text-ink-strong focus:border-electric focus:outline-none" />
+              </div>
+              <div>
+                <label class="mb-1 block font-code text-xs text-muted">Copyright</label>
+                <input name="copyright" [(ngModel)]="profileForm.copyright" class="w-full rounded border border-border bg-canvas px-3 py-2 text-sm text-ink-strong focus:border-electric focus:outline-none" />
+              </div>
+              <div class="md:col-span-2">
+                <label class="mb-1 block font-code text-xs text-muted">Bio courte (SEO & profil)</label>
+                <textarea name="bio" rows="3" [(ngModel)]="profileForm.bio" class="w-full rounded border border-border bg-canvas px-3 py-2 text-sm text-ink-strong focus:border-electric focus:outline-none"></textarea>
+              </div>
+              <div class="md:col-span-2">
+                <label class="mb-1 block font-code text-xs text-muted">Photo de portrait (URL ou téléversement)</label>
+                <div class="flex flex-wrap items-center gap-3">
+                  <input name="portraitImage" [(ngModel)]="profileForm.portraitImage" class="min-w-[240px] flex-1 rounded border border-border bg-canvas px-3 py-2 text-sm text-ink-strong focus:border-electric focus:outline-none" />
+                  <label class="cursor-pointer rounded border border-electric/60 bg-canvas px-3.5 py-2 text-xs font-semibold text-electric-bright hover:bg-electric hover:text-ink-strong">
+                    {{ uploadingImage() ? 'Envoi…' : 'Téléverser une photo' }}
+                    <input type="file" accept="image/png,image/jpeg,image/webp" (change)="onUploadPortrait($event)" class="hidden" />
+                  </label>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="rounded-xl border border-border bg-surface p-6">
+            <h2 class="mt-0 mb-5 font-display text-lg font-bold text-ink-strong">Coordonnées directes</h2>
+            <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+              <div>
+                <label class="mb-1 block font-code text-xs text-muted">Email</label>
+                <input name="email" type="email" [(ngModel)]="profileForm.email" class="w-full rounded border border-border bg-canvas px-3 py-2 text-sm text-ink-strong focus:border-electric focus:outline-none" />
+              </div>
+              <div>
+                <label class="mb-1 block font-code text-xs text-muted">Numéro WhatsApp affiché</label>
+                <input name="whatsappDisplay" [(ngModel)]="profileForm.whatsappDisplay" class="w-full rounded border border-border bg-canvas px-3 py-2 text-sm text-ink-strong focus:border-electric focus:outline-none" />
+              </div>
+              <div class="md:col-span-2">
+                <label class="mb-1 block font-code text-xs text-muted">Lien WhatsApp complet</label>
+                <input name="whatsappUrl" [(ngModel)]="profileForm.whatsappUrl" class="w-full rounded border border-border bg-canvas px-3 py-2 text-sm text-ink-strong focus:border-electric focus:outline-none" />
+              </div>
+            </div>
+          </section>
+
+          <section class="rounded-xl border border-border bg-surface p-6">
+            <div class="mb-4 flex items-center justify-between">
+              <h2 class="m-0 font-display text-lg font-bold text-ink-strong">Réseaux sociaux</h2>
+              <button type="button" (click)="addSocial()" class="rounded border border-electric/50 px-3 py-1.5 text-xs font-semibold text-electric-bright hover:bg-electric hover:text-ink-strong">
+                + Ajouter un lien
+              </button>
+            </div>
+            <div class="space-y-3">
+              @for (social of profileForm.socials; track $index) {
+                <div class="grid grid-cols-1 gap-2 rounded-lg border border-border/70 bg-canvas p-3 sm:grid-cols-12">
+                  <select [name]="'sicon-' + $index" [(ngModel)]="social.icon" class="rounded border border-border bg-surface px-2.5 py-2 text-xs text-ink-strong sm:col-span-2">
+                    @for (icon of socialIcons; track icon) {
+                      <option [value]="icon">{{ icon }}</option>
+                    }
+                  </select>
+                  <input [name]="'slabel-' + $index" [(ngModel)]="social.label" placeholder="Libellé" class="rounded border border-border bg-surface px-3 py-2 text-xs text-ink-strong sm:col-span-3" />
+                  <input [name]="'shref-' + $index" [(ngModel)]="social.href" placeholder="https://..." class="rounded border border-border bg-surface px-3 py-2 text-xs text-ink-strong sm:col-span-6" />
+                  <button type="button" (click)="removeSocial($index)" class="rounded border border-red-500/40 px-2.5 py-2 text-xs text-red-300 hover:bg-red-950 sm:col-span-1">
+                    ✕
+                  </button>
+                </div>
+              }
+            </div>
+          </section>
+
+          <div class="flex justify-end">
+            <button type="submit" [disabled]="saving()" class="rounded-md bg-electric px-6 py-3 text-xs font-bold uppercase tracking-[0.12em] text-ink-strong hover:bg-electric-bright disabled:opacity-60">
+              {{ saving() ? 'Enregistrement…' : 'Enregistrer le profil' }}
+            </button>
+          </div>
+        </form>
+      }
+
+      <!-- TAB 2: TEXTES & PAGES -->
+      @if (activeTab() === 'pages') {
+        <form (ngSubmit)="saveSiteCopy()" class="space-y-8">
+          <section class="rounded-xl border border-border bg-surface p-6">
+            <h2 class="mt-0 mb-5 font-display text-lg font-bold text-ink-strong">Accueil & Hero</h2>
+            <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+              <div>
+                <label class="mb-1 block font-code text-xs text-muted">Grand titre — Ligne 1 (blanc)</label>
+                <input name="heroLine1" [(ngModel)]="siteCopyForm.heroTitleLine1" class="w-full rounded border border-border bg-canvas px-3 py-2 text-sm text-ink-strong focus:border-electric focus:outline-none" />
+              </div>
+              <div>
+                <label class="mb-1 block font-code text-xs text-muted">Grand titre — Ligne 2 (orange)</label>
+                <input name="heroLine2" [(ngModel)]="siteCopyForm.heroTitleLine2" class="w-full rounded border border-border bg-canvas px-3 py-2 text-sm text-ink-strong focus:border-electric focus:outline-none" />
+              </div>
+              <div class="md:col-span-2">
+                <label class="mb-1 block font-code text-xs text-muted">Sous-titre du Hero</label>
+                <textarea name="heroSub" rows="2" [(ngModel)]="siteCopyForm.heroSubtitle" class="w-full rounded border border-border bg-canvas px-3 py-2 text-sm text-ink-strong focus:border-electric focus:outline-none"></textarea>
+              </div>
+              <div>
+                <label class="mb-1 block font-code text-xs text-muted">Bouton principal</label>
+                <input name="cta1" [(ngModel)]="siteCopyForm.heroCtaPrimary" class="w-full rounded border border-border bg-canvas px-3 py-2 text-sm text-ink-strong focus:border-electric focus:outline-none" />
+              </div>
+              <div>
+                <label class="mb-1 block font-code text-xs text-muted">Lien secondaire</label>
+                <input name="cta2" [(ngModel)]="siteCopyForm.heroCtaSecondary" class="w-full rounded border border-border bg-canvas px-3 py-2 text-sm text-ink-strong focus:border-electric focus:outline-none" />
+              </div>
+              <div>
+                <label class="mb-1 block font-code text-xs text-muted">Bannière accueil — Sur-titre</label>
+                <input name="bannerEye" [(ngModel)]="siteCopyForm.homeBannerEyebrow" class="w-full rounded border border-border bg-canvas px-3 py-2 text-sm text-ink-strong focus:border-electric focus:outline-none" />
+              </div>
+              <div>
+                <label class="mb-1 block font-code text-xs text-muted">Bannière accueil — Titre</label>
+                <input name="bannerTitle" [(ngModel)]="siteCopyForm.homeBannerTitle" class="w-full rounded border border-border bg-canvas px-3 py-2 text-sm text-ink-strong focus:border-electric focus:outline-none" />
+              </div>
+            </div>
+          </section>
+
+          <section class="rounded-xl border border-border bg-surface p-6">
+            <h2 class="mt-0 mb-5 font-display text-lg font-bold text-ink-strong">Page À propos</h2>
+            <div class="space-y-4">
+              <div>
+                <label class="mb-1 block font-code text-xs text-muted">Phrase d’accroche</label>
+                <input name="aboutHeadline" [(ngModel)]="siteCopyForm.aboutIntroHeadline" class="w-full rounded border border-border bg-canvas px-3 py-2 text-sm text-ink-strong focus:border-electric focus:outline-none" />
+              </div>
+              <div>
+                <label class="mb-1 block font-code text-xs text-muted">Présentation détaillée</label>
+                <textarea name="aboutBody" rows="4" [(ngModel)]="siteCopyForm.aboutIntroBody" class="w-full rounded border border-border bg-canvas px-3 py-2 text-sm text-ink-strong focus:border-electric focus:outline-none"></textarea>
+              </div>
+              <div>
+                <label class="mb-1 block font-code text-xs text-muted">Badges de positionnement (1 par ligne)</label>
+                <textarea name="badgesText" rows="3" [(ngModel)]="badgesText" class="w-full rounded border border-border bg-canvas px-3 py-2 font-code text-xs text-ink-strong focus:border-electric focus:outline-none"></textarea>
+              </div>
+            </div>
+          </section>
+
+          <section class="rounded-xl border border-border bg-surface p-6">
+            <h2 class="mt-0 mb-5 font-display text-lg font-bold text-ink-strong">Page Contact</h2>
+            <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+              <div>
+                <label class="mb-1 block font-code text-xs text-muted">Sur-titre</label>
+                <input name="cEye" [(ngModel)]="siteCopyForm.contactEyebrow" class="w-full rounded border border-border bg-canvas px-3 py-2 text-sm text-ink-strong focus:border-electric focus:outline-none" />
+              </div>
+              <div>
+                <label class="mb-1 block font-code text-xs text-muted">Grand titre</label>
+                <input name="cHead" [(ngModel)]="siteCopyForm.contactHeading" class="w-full rounded border border-border bg-canvas px-3 py-2 text-sm text-ink-strong focus:border-electric focus:outline-none" />
+              </div>
+              <div class="md:col-span-2">
+                <label class="mb-1 block font-code text-xs text-muted">Sous-titre</label>
+                <input name="cSub" [(ngModel)]="siteCopyForm.contactSubtitle" class="w-full rounded border border-border bg-canvas px-3 py-2 text-sm text-ink-strong focus:border-electric focus:outline-none" />
+              </div>
+              <div>
+                <label class="mb-1 block font-code text-xs text-muted">Texte carte WhatsApp</label>
+                <textarea name="cWa" rows="2" [(ngModel)]="siteCopyForm.contactWhatsappDesc" class="w-full rounded border border-border bg-canvas px-3 py-2 text-sm text-ink-strong focus:border-electric focus:outline-none"></textarea>
+              </div>
+              <div>
+                <label class="mb-1 block font-code text-xs text-muted">Texte carte Email</label>
+                <textarea name="cMail" rows="2" [(ngModel)]="siteCopyForm.contactEmailDesc" class="w-full rounded border border-border bg-canvas px-3 py-2 text-sm text-ink-strong focus:border-electric focus:outline-none"></textarea>
+              </div>
+              <div class="md:col-span-2">
+                <label class="mb-1 block font-code text-xs text-muted">Note de disponibilité (pied de page Contact)</label>
+                <input name="cNote" [(ngModel)]="siteCopyForm.contactAvailabilityNote" class="w-full rounded border border-border bg-canvas px-3 py-2 text-sm text-ink-strong focus:border-electric focus:outline-none" />
+              </div>
+            </div>
+          </section>
+
+          <div class="flex justify-end">
+            <button type="submit" [disabled]="saving()" class="rounded-md bg-electric px-6 py-3 text-xs font-bold uppercase tracking-[0.12em] text-ink-strong hover:bg-electric-bright disabled:opacity-60">
+              {{ saving() ? 'Enregistrement…' : 'Enregistrer les textes' }}
+            </button>
+          </div>
+        </form>
+      }
+
+      <!-- TAB 3: PROJETS -->
+      @if (activeTab() === 'projects') {
+        <div class="space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <h2 class="m-0 font-display text-xl font-bold text-ink-strong">
+                Projets ({{ projects().length }})
+              </h2>
+              <p class="mt-1 mb-0 text-xs text-muted">
+                Ajoute, modifie, masque ou réordonne tes réalisations. Les 3 premiers projets marqués « En vedette » s’affichent sur l’accueil.
+              </p>
+            </div>
+            <button type="button" (click)="startNewProject()" class="rounded-md bg-electric px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-ink-strong hover:bg-electric-bright">
+              + Nouveau projet
+            </button>
+          </div>
+
+          <!-- Project Editor Form -->
+          @if (editingProject(); as form) {
+            <form (ngSubmit)="saveProject()" class="rounded-xl border border-electric/50 bg-surface p-6 space-y-5">
+              <div class="flex items-center justify-between">
+                <h3 class="m-0 font-display text-lg font-bold text-ink-strong">
+                  {{ form.dbId ? 'Modifier : ' + form.title : 'Créer un nouveau projet' }}
+                </h3>
+                <button type="button" (click)="editingProject.set(null)" class="text-xs text-muted hover:text-ink-strong">
+                  Annuler ✕
+                </button>
+              </div>
+
+              <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+                <div>
+                  <label class="mb-1 block font-code text-xs text-muted">Titre *</label>
+                  <input name="pTitle" required [(ngModel)]="form.title" class="w-full rounded border border-border bg-canvas px-3 py-2 text-sm text-ink-strong" />
+                </div>
+                <div>
+                  <label class="mb-1 block font-code text-xs text-muted">Slug URL (optionnel, généré auto)</label>
+                  <input name="pSlug" [(ngModel)]="form.slug" placeholder="ex: mon-projet" class="w-full rounded border border-border bg-canvas px-3 py-2 font-code text-sm text-ink-strong" />
+                </div>
+                <div>
+                  <label class="mb-1 block font-code text-xs text-muted">Domaine affiché *</label>
+                  <input name="pDomain" required [(ngModel)]="form.domain" placeholder="ex: monsite.com" class="w-full rounded border border-border bg-canvas px-3 py-2 text-sm text-ink-strong" />
+                </div>
+                <div>
+                  <label class="mb-1 block font-code text-xs text-muted">Lien URL (https://... ou /route) *</label>
+                  <input name="pUrl" required [(ngModel)]="form.url" class="w-full rounded border border-border bg-canvas px-3 py-2 text-sm text-ink-strong" />
+                </div>
+                <div>
+                  <label class="mb-1 block font-code text-xs text-muted">Catégorie affichée *</label>
+                  <input name="pCategory" required [(ngModel)]="form.category" class="w-full rounded border border-border bg-canvas px-3 py-2 text-sm text-ink-strong" />
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                  <div>
+                    <label class="mb-1 block font-code text-xs text-muted">Filtre *</label>
+                    <select name="pFilter" [(ngModel)]="form.filterGroup" class="w-full rounded border border-border bg-canvas px-3 py-2 text-sm text-ink-strong">
+                      @for (fg of filterGroupOptions; track fg) {
+                        <option [value]="fg">{{ fg }}</option>
+                      }
+                    </select>
+                  </div>
+                  <div>
+                    <label class="mb-1 block font-code text-xs text-muted">Année *</label>
+                    <input name="pYear" required [(ngModel)]="form.year" class="w-full rounded border border-border bg-canvas px-3 py-2 text-sm text-ink-strong" />
+                  </div>
+                </div>
+                <div class="md:col-span-2">
+                  <label class="mb-1 block font-code text-xs text-muted">Résumé court *</label>
+                  <textarea name="pSummary" required rows="2" [(ngModel)]="form.summary" class="w-full rounded border border-border bg-canvas px-3 py-2 text-sm text-ink-strong"></textarea>
+                </div>
+                <div class="md:col-span-2">
+                  <label class="mb-1 block font-code text-xs text-muted">Image d’aperçu (URL ou téléversement) *</label>
+                  <div class="flex flex-wrap items-center gap-3">
+                    <input name="pImage" required [(ngModel)]="form.image" class="min-w-[240px] flex-1 rounded border border-border bg-canvas px-3 py-2 text-sm text-ink-strong" />
+                    <label class="cursor-pointer rounded border border-electric/60 bg-canvas px-3.5 py-2 text-xs font-semibold text-electric-bright hover:bg-electric hover:text-ink-strong">
+                      {{ uploadingImage() ? 'Envoi…' : 'Téléverser une image' }}
+                      <input type="file" accept="image/png,image/jpeg,image/webp" (change)="onUploadProjectImage($event)" class="hidden" />
+                    </label>
+                  </div>
+                </div>
+                <div>
+                  <label class="mb-1 block font-code text-xs text-muted">Rôle (étude de cas) *</label>
+                  <input name="pRole" required [(ngModel)]="form.role" class="w-full rounded border border-border bg-canvas px-3 py-2 text-sm text-ink-strong" />
+                </div>
+                <div>
+                  <label class="mb-1 block font-code text-xs text-muted">Durée *</label>
+                  <input name="pDuration" required [(ngModel)]="form.duration" class="w-full rounded border border-border bg-canvas px-3 py-2 text-sm text-ink-strong" />
+                </div>
+                <div class="md:col-span-2">
+                  <label class="mb-1 block font-code text-xs text-muted">Le besoin au départ *</label>
+                  <textarea name="pContext" required rows="3" [(ngModel)]="form.context" class="w-full rounded border border-border bg-canvas px-3 py-2 text-sm text-ink-strong"></textarea>
+                </div>
+                <div class="md:col-span-2">
+                  <label class="mb-1 block font-code text-xs text-muted">La solution mise en place *</label>
+                  <textarea name="pArch" required rows="3" [(ngModel)]="form.architecture" class="w-full rounded border border-border bg-canvas px-3 py-2 text-sm text-ink-strong"></textarea>
+                </div>
+                <div class="flex flex-wrap gap-6 md:col-span-2">
+                  <label class="inline-flex items-center gap-2 text-sm text-ink-strong">
+                    <input type="checkbox" name="pFeatured" [(ngModel)]="form.isFeatured" class="accent-electric" />
+                    Afficher en vedette sur l’accueil
+                  </label>
+                  <label class="inline-flex items-center gap-2 text-sm text-ink-strong">
+                    <input type="checkbox" name="pPublished" [(ngModel)]="form.isPublished" class="accent-electric" />
+                    Publié sur le portfolio public
+                  </label>
+                </div>
+              </div>
+
+              <div class="flex justify-end gap-3">
+                <button type="button" (click)="editingProject.set(null)" class="rounded-md border border-border px-4 py-2 text-xs font-semibold text-muted">
+                  Annuler
+                </button>
+                <button type="submit" [disabled]="saving()" class="rounded-md bg-electric px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-ink-strong hover:bg-electric-bright disabled:opacity-60">
+                  {{ saving() ? 'Enregistrement…' : 'Enregistrer le projet' }}
+                </button>
+              </div>
+            </form>
+          }
+
+          <!-- Projects List -->
+          <div class="space-y-3">
+            @for (project of projects(); track project.id; let idx = $index) {
+              <div class="flex flex-col gap-4 rounded-xl border border-border bg-surface p-4 sm:flex-row sm:items-center sm:justify-between">
+                <div class="flex items-center gap-4">
+                  <img [src]="project.image" [alt]="project.title" class="h-14 w-24 shrink-0 rounded object-cover border border-border/70 bg-canvas" />
+                  <div class="min-w-0">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <h3 class="m-0 text-sm font-bold text-ink-strong">{{ project.title }}</h3>
+                      @if (project.isFeatured) {
+                        <span class="rounded bg-electric/20 px-2 py-0.5 font-code text-[0.65rem] text-electric-bright">Vedette</span>
+                      }
+                      @if (project.isPublished === false) {
+                        <span class="rounded bg-zinc-800 px-2 py-0.5 font-code text-[0.65rem] text-muted">Brouillon</span>
+                      }
+                    </div>
+                    <p class="mt-1 mb-0 font-code text-xs text-muted">
+                      {{ project.category }} · {{ project.year }} · {{ project.domain }}
+                    </p>
+                  </div>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2">
+                  <button type="button" (click)="moveProject(idx, -1)" [disabled]="idx === 0 || saving()" title="Monter" class="rounded border border-border px-2.5 py-1.5 text-xs text-muted hover:border-electric hover:text-ink-strong disabled:opacity-35">↑</button>
+                  <button type="button" (click)="moveProject(idx, 1)" [disabled]="idx === projects().length - 1 || saving()" title="Descendre" class="rounded border border-border px-2.5 py-1.5 text-xs text-muted hover:border-electric hover:text-ink-strong disabled:opacity-35">↓</button>
+                  <button type="button" (click)="editProject(project)" class="rounded border border-electric/50 px-3 py-1.5 text-xs font-semibold text-electric-bright hover:bg-electric hover:text-ink-strong">Modifier</button>
+                  <button type="button" (click)="deleteProject(project)" class="rounded border border-red-500/40 px-3 py-1.5 text-xs text-red-300 hover:bg-red-950">Supprimer</button>
+                </div>
+              </div>
+            }
+          </div>
+        </div>
+      }
+
+      <!-- TAB 4: SERVICES & MÉTHODE -->
+      @if (activeTab() === 'services') {
+        <div class="space-y-10">
+          <!-- Expertise Pillars -->
+          <section class="space-y-4">
+            <div class="flex items-center justify-between">
+              <h2 class="m-0 font-display text-xl font-bold text-ink-strong">Services (« Ce que je crée »)</h2>
+              <button type="button" (click)="startNewPillar()" class="rounded-md bg-electric px-4 py-2 text-xs font-bold uppercase tracking-wider text-ink-strong hover:bg-electric-bright">
+                + Ajouter un service
+              </button>
+            </div>
+
+            @if (editingPillar(); as pf) {
+              <form (ngSubmit)="savePillar()" class="rounded-xl border border-electric/50 bg-surface p-6 space-y-4">
+                <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
+                  <div>
+                    <label class="mb-1 block font-code text-xs text-muted">Numéro (ex: 01)</label>
+                    <input name="exIdx" required [(ngModel)]="pf.index" class="w-full rounded border border-border bg-canvas px-3 py-2 text-sm text-ink-strong" />
+                  </div>
+                  <div>
+                    <label class="mb-1 block font-code text-xs text-muted">Titre</label>
+                    <input name="exTitle" required [(ngModel)]="pf.title" class="w-full rounded border border-border bg-canvas px-3 py-2 text-sm text-ink-strong" />
+                  </div>
+                  <div>
+                    <label class="mb-1 block font-code text-xs text-muted">Tagline</label>
+                    <input name="exTag" required [(ngModel)]="pf.tagline" class="w-full rounded border border-border bg-canvas px-3 py-2 text-sm text-ink-strong" />
+                  </div>
+                  <div class="md:col-span-3">
+                    <label class="mb-1 block font-code text-xs text-muted">Description</label>
+                    <textarea name="exDesc" required rows="2" [(ngModel)]="pf.description" class="w-full rounded border border-border bg-canvas px-3 py-2 text-sm text-ink-strong"></textarea>
+                  </div>
+                  <div class="md:col-span-3">
+                    <label class="mb-1 block font-code text-xs text-muted">Points clés / Livrables (1 par ligne)</label>
+                    <textarea name="exDel" required rows="3" [(ngModel)]="pf.deliverablesText" class="w-full rounded border border-border bg-canvas px-3 py-2 text-sm text-ink-strong"></textarea>
+                  </div>
+                </div>
+                <div class="flex justify-end gap-2">
+                  <button type="button" (click)="editingPillar.set(null)" class="rounded border border-border px-4 py-2 text-xs text-muted">Annuler</button>
+                  <button type="submit" [disabled]="saving()" class="rounded bg-electric px-5 py-2 text-xs font-bold uppercase text-ink-strong">Enregistrer</button>
+                </div>
+              </form>
+            }
+
+            <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+              @for (pillar of pillars(); track pillar.id) {
+                <div class="flex flex-col justify-between rounded-xl border border-border bg-surface p-5">
+                  <div>
+                    <p class="m-0 font-code text-xs text-electric-bright">{{ pillar.index }} · {{ pillar.tagline }}</p>
+                    <h3 class="mt-1 mb-2 text-base font-bold text-ink-strong">{{ pillar.title }}</h3>
+                    <p class="m-0 text-xs leading-relaxed text-muted">{{ pillar.description }}</p>
+                  </div>
+                  <div class="mt-4 flex gap-2">
+                    <button type="button" (click)="editPillar(pillar)" class="rounded border border-electric/50 px-3 py-1.5 text-xs font-semibold text-electric-bright">Modifier</button>
+                    <button type="button" (click)="deletePillar(pillar)" class="rounded border border-red-500/40 px-3 py-1.5 text-xs text-red-300">Supprimer</button>
+                  </div>
+                </div>
+              }
+            </div>
+          </section>
+
+          <!-- Process Steps -->
+          <section class="space-y-4">
+            <div class="flex items-center justify-between">
+              <h2 class="m-0 font-display text-xl font-bold text-ink-strong">Méthode (Étapes)</h2>
+              <button type="button" (click)="startNewProcess()" class="rounded-md bg-electric px-4 py-2 text-xs font-bold uppercase tracking-wider text-ink-strong hover:bg-electric-bright">
+                + Ajouter une étape
+              </button>
+            </div>
+
+            @if (editingProcess(); as sf) {
+              <form (ngSubmit)="saveProcess()" class="rounded-xl border border-electric/50 bg-surface p-6 space-y-4">
+                <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
+                  <div>
+                    <label class="mb-1 block font-code text-xs text-muted">Numéro</label>
+                    <input name="stNum" required [(ngModel)]="sf.number" class="w-full rounded border border-border bg-canvas px-3 py-2 text-sm text-ink-strong" />
+                  </div>
+                  <div>
+                    <label class="mb-1 block font-code text-xs text-muted">Titre</label>
+                    <input name="stTitle" required [(ngModel)]="sf.title" class="w-full rounded border border-border bg-canvas px-3 py-2 text-sm text-ink-strong" />
+                  </div>
+                  <div>
+                    <label class="mb-1 block font-code text-xs text-muted">Durée</label>
+                    <input name="stDur" required [(ngModel)]="sf.duration" class="w-full rounded border border-border bg-canvas px-3 py-2 text-sm text-ink-strong" />
+                  </div>
+                  <div class="md:col-span-3">
+                    <label class="mb-1 block font-code text-xs text-muted">Résumé</label>
+                    <textarea name="stSum" required rows="2" [(ngModel)]="sf.summary" class="w-full rounded border border-border bg-canvas px-3 py-2 text-sm text-ink-strong"></textarea>
+                  </div>
+                  <div class="md:col-span-3">
+                    <label class="mb-1 block font-code text-xs text-muted">Livrable</label>
+                    <input name="stDel" required [(ngModel)]="sf.deliverable" class="w-full rounded border border-border bg-canvas px-3 py-2 text-sm text-ink-strong" />
+                  </div>
+                </div>
+                <div class="flex justify-end gap-2">
+                  <button type="button" (click)="editingProcess.set(null)" class="rounded border border-border px-4 py-2 text-xs text-muted">Annuler</button>
+                  <button type="submit" [disabled]="saving()" class="rounded bg-electric px-5 py-2 text-xs font-bold uppercase text-ink-strong">Enregistrer</button>
+                </div>
+              </form>
+            }
+
+            <div class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
+              @for (step of processSteps(); track step.number) {
+                <div class="flex flex-col justify-between rounded-xl border border-border bg-surface p-5">
+                  <div>
+                    <p class="m-0 font-code text-xs text-electric-bright">{{ step.number }} · {{ step.duration }}</p>
+                    <h3 class="mt-1 mb-2 text-sm font-bold text-ink-strong">{{ step.title }}</h3>
+                    <p class="m-0 text-xs leading-relaxed text-muted">{{ step.summary }}</p>
+                  </div>
+                  <div class="mt-4 flex gap-2">
+                    <button type="button" (click)="editProcess(step)" class="rounded border border-electric/50 px-3 py-1.5 text-xs font-semibold text-electric-bright">Modifier</button>
+                    <button type="button" (click)="deleteProcess(step)" class="rounded border border-red-500/40 px-3 py-1.5 text-xs text-red-300">Supprimer</button>
+                  </div>
+                </div>
+              }
+            </div>
+          </section>
+        </div>
+      }
+
+      <!-- TAB 5: TECHNOLOGIES -->
+      @if (activeTab() === 'tech') {
+        <div class="space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <h2 class="m-0 font-display text-xl font-bold text-ink-strong">Technologies & Outils</h2>
+            <div class="flex gap-2">
+              <input
+                type="text"
+                name="newCat"
+                [(ngModel)]="newCategoryLabel"
+                placeholder="Nouvelle catégorie…"
+                class="rounded border border-border bg-surface px-3 py-2 text-xs text-ink-strong focus:border-electric focus:outline-none"
+              />
+              <button type="button" (click)="addTechCategory()" class="rounded border border-electric/60 px-3 py-2 text-xs font-semibold text-electric-bright hover:bg-electric hover:text-ink-strong">
+                + Catégorie
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 gap-5 md:grid-cols-3">
+            @for (cat of techCategoriesForm; track cat.id) {
+              <div class="rounded-xl border border-border bg-surface p-5">
+                <div class="mb-3 flex items-center justify-between gap-2">
+                  <input [name]="'catLabel-' + cat.id" [(ngModel)]="cat.label" class="w-full rounded border border-border/60 bg-canvas px-2.5 py-1.5 font-code text-xs font-semibold text-electric-bright" />
+                  <button type="button" (click)="removeTechCategory(cat.id)" title="Supprimer catégorie" class="rounded border border-red-500/40 px-2 py-1 text-xs text-red-300">✕</button>
+                </div>
+
+                <div class="mb-4 flex flex-wrap gap-2">
+                  @for (tech of cat.items; track tech) {
+                    <span class="inline-flex items-center gap-1.5 rounded border border-border bg-canvas px-2.5 py-1 text-xs text-ink-strong">
+                      <app-tech-icon [tech]="tech" class="h-3.5 w-3.5 shrink-0" />
+                      <span>{{ tech }}</span>
+                      <button type="button" (click)="removeTechFromCategory(cat.id, tech)" class="ml-1 text-muted hover:text-red-400">×</button>
+                    </span>
+                  }
+                </div>
+
+                <div class="flex gap-2">
+                  <input
+                    type="text"
+                    [name]="'addTech-' + cat.id"
+                    [(ngModel)]="newTechInputs[cat.id]"
+                    (keyup.enter)="addTechToCategory(cat.id)"
+                    placeholder="Ajouter (ex: Spring Boot)"
+                    class="w-full rounded border border-border bg-canvas px-2.5 py-1.5 text-xs text-ink-strong focus:border-electric focus:outline-none"
+                  />
+                  <button type="button" (click)="addTechToCategory(cat.id)" class="rounded bg-canvas border border-electric/50 px-3 py-1.5 text-xs font-semibold text-electric-bright hover:bg-electric hover:text-ink-strong">
+                    +
+                  </button>
+                </div>
+              </div>
+            }
+          </div>
+
+          <div class="flex justify-end">
+            <button type="button" (click)="saveTechStack()" [disabled]="saving()" class="rounded-md bg-electric px-6 py-3 text-xs font-bold uppercase tracking-[0.12em] text-ink-strong hover:bg-electric-bright disabled:opacity-60">
+              {{ saving() ? 'Enregistrement…' : 'Enregistrer les technologies' }}
+            </button>
+          </div>
+        </div>
+      }
+
+      <!-- TAB 6: COMPTE & API -->
+      @if (activeTab() === 'account') {
+        <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
+          <form (ngSubmit)="onUpdatePassword()" class="rounded-xl border border-border bg-surface p-6 space-y-4">
+            <h2 class="mt-0 mb-2 font-display text-lg font-bold text-ink-strong">Changer le mot de passe</h2>
+            <p class="m-0 text-xs text-muted">Minimum 10 caractères. Les autres sessions ouvertes seront automatiquement déconnectées.</p>
+            <div>
+              <label class="mb-1 block font-code text-xs text-muted">Mot de passe actuel</label>
+              <input type="password" name="curPwd" required [(ngModel)]="currentPassword" class="w-full rounded border border-border bg-canvas px-3 py-2 text-sm text-ink-strong" />
+            </div>
+            <div>
+              <label class="mb-1 block font-code text-xs text-muted">Nouveau mot de passe</label>
+              <input type="password" name="newPwd" required [(ngModel)]="newPassword" class="w-full rounded border border-border bg-canvas px-3 py-2 text-sm text-ink-strong" />
+            </div>
+            <div>
+              <label class="mb-1 block font-code text-xs text-muted">Confirmer le nouveau mot de passe</label>
+              <input type="password" name="confirmPwd" required [(ngModel)]="newPasswordConfirm" class="w-full rounded border border-border bg-canvas px-3 py-2 text-sm text-ink-strong" />
+            </div>
+            <button type="submit" [disabled]="saving()" class="rounded-md bg-electric px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-ink-strong hover:bg-electric-bright disabled:opacity-60">
+              Mettre à jour le mot de passe
+            </button>
+          </form>
+
+          <section class="rounded-xl border border-border bg-surface p-6 space-y-4">
+            <h2 class="mt-0 mb-2 font-display text-lg font-bold text-ink-strong">Connexion Backend Laravel</h2>
+            <p class="m-0 text-xs text-muted">
+              URL actuellement utilisée : <span class="font-code text-electric-bright">{{ activeApiUrl() || 'Non configurée' }}</span>
+            </p>
+            <div>
+              <label class="mb-1 block font-code text-xs text-muted">Surcharger l’URL API (local / production)</label>
+              <input type="url" name="overrideApi" [(ngModel)]="apiUrlInput" class="w-full rounded border border-border bg-canvas px-3 py-2 font-code text-xs text-ink-strong" />
+            </div>
+            <div class="flex gap-2">
+              <button type="button" (click)="applyApiUrl()" class="rounded border border-electric/60 px-4 py-2 text-xs font-semibold text-electric-bright hover:bg-electric hover:text-ink-strong">
+                Appliquer
+              </button>
+              <button type="button" (click)="resetApiUrl()" class="rounded border border-border px-4 py-2 text-xs text-muted hover:text-ink-strong">
+                Réinitialiser
+              </button>
+            </div>
+          </section>
+        </div>
+      }
+    </div>
+  }
+</div>

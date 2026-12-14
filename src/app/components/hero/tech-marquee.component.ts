@@ -1,7 +1,7 @@
 import { AfterViewInit, Component, ElementRef, inject, OnDestroy, viewChild } from '@angular/core';
 import gsap from 'gsap';
-import { PORTFOLIO_PROFILE } from '../../data/portfolio.data';
 import { MotionService } from '../../services/motion.service';
+import { PortfolioStoreService } from '../../services/portfolio-store.service';
 import { TechIconComponent } from '../shared/tech-icon.component';
 
 @Component({
@@ -21,7 +21,7 @@ import { TechIconComponent } from '../shared/tech-icon.component';
             class="flex shrink-0 items-center"
             [attr.aria-hidden]="copy === 1 ? 'true' : null"
           >
-            @for (tech of items; track tech) {
+            @for (tech of items(); track tech) {
               <span
                 class="mx-[calc(var(--s)*0.45)] block h-[var(--s)] w-[var(--s)] shrink-0 transition-transform duration-300 ease-[var(--ease-out-expo)] hover:scale-110"
               >
@@ -32,15 +32,16 @@ import { TechIconComponent } from '../shared/tech-icon.component';
         }
       </div>
 
-      <p class="sr-only">{{ items.join(', ') }}</p>
+      <p class="sr-only">{{ items().join(', ') }}</p>
     </div>
   `,
 })
 export class TechMarqueeComponent implements AfterViewInit, OnDestroy {
   private readonly motion = inject(MotionService);
+  private readonly store = inject(PortfolioStoreService);
   private readonly trackRef = viewChild<ElementRef<HTMLElement>>('track');
 
-  protected readonly items = PORTFOLIO_PROFILE.techStack;
+  protected readonly items = this.store.techStack;
   protected paused = false;
 
   private tickerFn: ((time: number, delta: number) => void) | null = null;

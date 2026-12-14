@@ -1,8 +1,8 @@
-import { afterNextRender, Component, ElementRef, inject, OnDestroy, viewChild } from '@angular/core';
+import { afterNextRender, Component, computed, ElementRef, inject, OnDestroy, viewChild } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import gsap from 'gsap';
-import { DECK_PROJECTS, PORTFOLIO_PROFILE } from '../../data/portfolio.data';
 import { MotionService } from '../../services/motion.service';
+import { PortfolioStoreService } from '../../services/portfolio-store.service';
 
 @Component({
   selector: 'app-home-page',
@@ -26,10 +26,10 @@ import { MotionService } from '../../services/motion.service';
           aria-hidden="true"
         ></div>
 
-        <!-- Side-by-Side Sculpted Rail: Bold Stacked Title Left + Larger Symbol Right on Mobile; Full 2-Column on Desktop -->
-        <div class="relative z-10 mx-auto grid w-full max-w-[1320px] grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3.5 gap-y-8 px-6 sm:gap-x-8 sm:gap-y-9 sm:px-[8.9vw] md:grid-cols-12 md:gap-x-10 md:gap-y-0 md:px-14 lg:gap-x-14 xl:px-20">
+        <!-- Side-by-Side Sculpted Rail: Airy Stacked Title Left + Symbol Right on Mobile; Full 2-Column on Desktop -->
+        <div class="relative z-10 mx-auto grid w-full max-w-[1320px] grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-8 px-6 sm:gap-x-8 sm:gap-y-9 sm:px-[8.9vw] md:grid-cols-12 md:gap-x-10 md:gap-y-0 md:px-14 lg:gap-x-12 xl:px-20">
           <!-- Title Block (Left beside Symbol on Mobile; Top-Left on Desktop) -->
-          <div class="min-w-0 md:col-span-7 md:self-end">
+          <div class="min-w-0 md:col-span-8 md:self-end">
             <div
               data-home-stagger
               class="mb-5 flex items-center gap-2.5 sm:gap-3"
@@ -42,18 +42,20 @@ import { MotionService } from '../../services/motion.service';
             <h1
               id="home-heading"
               data-home-stagger
-              class="m-0 font-display text-[clamp(1.45rem,6.7vw,2.55rem)] font-extrabold leading-[1.04] tracking-[-0.035em] text-ink-strong md:text-[clamp(2.35rem,4.3vw,3.75rem)] md:leading-[1.06]"
+              class="m-0 font-display text-[clamp(1.42rem,6.4vw,2.45rem)] font-extrabold leading-[1.22] tracking-[0.005em] text-ink-strong md:text-[clamp(2.1rem,3.5vw,3.3rem)] md:leading-[1.2] md:tracking-[-0.005em]"
             >
-              <span class="block">INGÉNIEUR<br class="md:hidden" /> LOGICIEL<span class="text-electric">.</span></span>
-              <span class="mt-2.5 block text-electric md:mt-1.5">
-                PROPULSÉ<br class="md:hidden" /> PAR L’IA<span class="text-ink-strong">.</span>
+              <span class="block">
+                {{ heroLine1Parts().first }}@if (heroLine1Parts().rest) {<br class="md:hidden" /> {{ heroLine1Parts().rest }}}<span class="text-electric">.</span>
+              </span>
+              <span class="mt-3.5 block text-electric md:mt-3">
+                {{ heroLine2Parts().first }}@if (heroLine2Parts().rest) {<br class="md:hidden" /> {{ heroLine2Parts().rest }}}<span class="text-ink-strong">.</span>
               </span>
             </h1>
           </div>
 
           <!-- Sculpted Orange Symbol (Balanced Right beside Title on Mobile; Centered Right Column on Desktop) -->
-          <div class="flex translate-x-2.5 -translate-y-10 items-center justify-end sm:translate-x-3 sm:-translate-y-12 md:col-span-5 md:row-span-2 md:translate-x-0 md:translate-y-0 md:self-center" aria-hidden="true">
-            <div class="relative w-[clamp(96px,27.5vw,160px)] md:w-[255px] lg:w-[330px] xl:w-[370px]">
+          <div class="flex translate-x-2.5 -translate-y-10 items-center justify-end sm:translate-x-3 sm:-translate-y-12 md:col-span-4 md:row-span-2 md:translate-x-0 md:translate-y-0 md:self-center" aria-hidden="true">
+            <div class="relative w-[clamp(96px,27.5vw,160px)] md:w-[230px] lg:w-[295px] xl:w-[335px]">
               <div
                 class="pointer-events-none absolute -inset-5 rounded-full bg-electric/26 blur-2xl sm:-inset-6 md:-inset-8 md:bg-electric/18 md:blur-3xl"
               ></div>
@@ -70,13 +72,12 @@ import { MotionService } from '../../services/motion.service';
           </div>
 
           <!-- Subtitle & Actions (Full Width Left-Aligned below Title+Symbol on Mobile; Directly below Title on Desktop) -->
-          <div class="col-span-2 md:col-span-7 md:self-start">
+          <div class="col-span-2 md:col-span-8 md:self-start">
             <p
               data-home-stagger
               class="m-0 max-w-[36ch] text-[1rem] leading-[1.72] text-ink sm:max-w-[460px] sm:text-[1.04rem] md:mt-5 md:max-w-[500px] md:text-[1.06rem] md:leading-[1.72]"
             >
-              Je conçois des sites et applications pensés comme de vrais systèmes : solides, rapides
-              et durables — propulsés par l’intelligence artificielle.
+              {{ siteCopy().heroSubtitle }}
             </p>
 
             <div
@@ -87,14 +88,14 @@ import { MotionService } from '../../services/motion.service';
                 routerLink="/contact"
                 class="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-md bg-electric px-6 py-3.5 text-[0.82rem] font-bold uppercase tracking-[0.1em] text-ink-strong shadow-[0_12px_32px_-8px_rgba(234,88,12,0.65)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-electric-bright hover:shadow-[0_16px_38px_-6px_rgba(249,115,22,0.75)] sm:text-[0.84rem] md:min-h-0 md:text-[0.86rem]"
               >
-                <span>Démarrer un projet</span>
+                <span>{{ siteCopy().heroCtaPrimary }}</span>
                 <svg class="h-4 w-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M3.5 12.5 12.5 3.5M6 3.5h6.5V10" />
                 </svg>
               </a>
 
               <a routerLink="/projets" class="ola-arrow-link text-[0.92rem] sm:text-[0.95rem] md:text-[0.96rem]">
-                Projets
+                {{ siteCopy().heroCtaSecondary }}
                 <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M3.5 12.5 12.5 3.5M6 3.5h6.5V10" />
                 </svg>
@@ -147,7 +148,7 @@ import { MotionService } from '../../services/motion.service';
 
             <a routerLink="/projets" class="ola-arrow-link shrink-0 text-[0.84rem] sm:text-[0.94rem]">
               <span class="sm:hidden">Tout voir</span>
-              <span class="hidden sm:inline">Voir les {{ totalProjects }} projets</span>
+              <span class="hidden sm:inline">Voir les {{ totalProjects() }} projets</span>
               <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M3.5 12.5 12.5 3.5M6 3.5h6.5V10" />
               </svg>
@@ -155,7 +156,7 @@ import { MotionService } from '../../services/motion.service';
           </div>
 
           <ul class="grid grid-cols-1 gap-6 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 lg:gap-6" data-reveal="stagger">
-            @for (project of featuredProjects; track project.id) {
+            @for (project of featuredProjects(); track project.id) {
               <li class="ola-card group relative flex flex-col overflow-hidden border border-border/60">
                 <a
                   [routerLink]="['/projets', project.id]"
@@ -217,10 +218,10 @@ import { MotionService } from '../../services/motion.service';
 
             <div class="relative z-10 w-full max-w-[640px] p-6 sm:p-8 md:p-12">
               <p class="hidden sm:block m-0 mb-2 font-code text-[0.72rem] uppercase tracking-[0.2em] text-lime-alt">
-                Savoir-faire · Pratique · IA
+                {{ siteCopy().homeBannerEyebrow }}
               </p>
               <h3 class="m-0 text-[1.1rem] font-bold tracking-[-0.03em] text-ink-strong [text-shadow:0_2px_18px_rgba(0,0,0,0.75)] sm:text-[1.45rem] md:text-[1.75rem]">
-                Ancré en Afrique, livré aux standards mondiaux.
+                {{ siteCopy().homeBannerTitle }}
               </h3>
 
               <div class="mt-5 flex flex-wrap items-center gap-4 sm:mt-7 sm:gap-6">
@@ -251,15 +252,32 @@ import { MotionService } from '../../services/motion.service';
 })
 export class HomePageComponent implements OnDestroy {
   private readonly motion = inject(MotionService);
+  private readonly store = inject(PortfolioStoreService);
   private readonly rootEl = viewChild<ElementRef<HTMLElement>>('rootEl');
   private readonly heroEl = viewChild<ElementRef<HTMLElement>>('heroEl');
   private ctx: gsap.Context | null = null;
   private revealCtx: gsap.Context | null = null;
   private cleanupParallax: (() => void) | null = null;
 
-  readonly profile = PORTFOLIO_PROFILE;
-  readonly totalProjects = DECK_PROJECTS.length;
-  readonly featuredProjects = DECK_PROJECTS.slice(0, 3);
+  readonly profile = this.store.profile;
+  readonly siteCopy = this.store.siteCopy;
+  readonly totalProjects = this.store.totalProjects;
+  readonly featuredProjects = this.store.featuredProjects;
+
+  readonly heroLine1Parts = computed(() => this.splitForMobile(this.siteCopy().heroTitleLine1));
+  readonly heroLine2Parts = computed(() => this.splitForMobile(this.siteCopy().heroTitleLine2));
+
+  private splitForMobile(text: string): { first: string; rest: string } {
+    const clean = text.trim();
+    const spaceIndex = clean.indexOf(' ');
+    if (spaceIndex === -1) {
+      return { first: clean, rest: '' };
+    }
+    return {
+      first: clean.slice(0, spaceIndex),
+      rest: clean.slice(spaceIndex + 1),
+    };
+  }
 
   constructor() {
     afterNextRender(() => {

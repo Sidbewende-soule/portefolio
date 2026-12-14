@@ -1,6 +1,6 @@
 import { Component, HostListener, inject, signal } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
-import { PORTFOLIO_PROFILE } from '../../data/portfolio.data';
+import { PortfolioStoreService } from '../../services/portfolio-store.service';
 
 interface SiteNavLink {
   label: string;
@@ -26,7 +26,7 @@ interface SiteNavLink {
         <span
           class="font-display text-[1.35rem] font-extrabold tracking-[-0.055em] leading-none sm:text-[1.75rem]"
         >
-          dominique
+          {{ profile().wordmark.toLowerCase() }}
         </span>
         <span
           class="inline-block h-1.5 w-1.5 rounded-full bg-electric transition-transform duration-300 group-hover:scale-125 sm:h-2 sm:w-2"
@@ -86,7 +86,7 @@ interface SiteNavLink {
         id="site-corner-menu"
         aria-label="Menu principal"
         [attr.aria-hidden]="!menuOpen()"
-        class="fixed inset-0 z-[999] flex flex-col justify-between overflow-y-auto bg-surface px-6 pt-24 pb-10 text-electric transition-all duration-300 sm:px-[9vw] md:absolute md:inset-auto md:top-5 md:right-8 md:min-h-[27rem] md:w-[22rem] md:overflow-visible md:bg-transparent md:px-10 md:pt-16 md:pb-10 xl:right-16"
+        class="fixed inset-0 z-[999] flex flex-col justify-between overflow-y-auto bg-[#090807] px-6 pt-24 pb-10 text-electric transition-all duration-300 sm:px-[9vw] md:absolute md:inset-auto md:top-5 md:right-8 md:min-h-[27rem] md:w-[22rem] md:overflow-visible md:bg-transparent md:px-10 md:pt-16 md:pb-10 xl:right-16"
         [class.pointer-events-auto]="menuOpen()"
         [class.pointer-events-none]="!menuOpen()"
         [class.opacity-100]="menuOpen()"
@@ -94,6 +94,27 @@ interface SiteNavLink {
         [class.visible]="menuOpen()"
         [class.invisible]="!menuOpen()"
       >
+        <!-- Mobile Editorial Background Artwork (tenue.jpeg dark-studio integration) -->
+        <div
+          aria-hidden="true"
+          class="pointer-events-none fixed inset-0 z-0 overflow-hidden md:hidden"
+        >
+          <img
+            src="/images/tenue-menu-bg.jpg"
+            alt=""
+            loading="lazy"
+            class="h-full w-full object-cover object-center opacity-90 transition-transform duration-500 ease-[cubic-bezier(0.23,1,0.32,1)]"
+            [class.scale-100]="menuOpen()"
+            [class.scale-105]="!menuOpen()"
+          />
+          <div
+            class="absolute inset-0 bg-gradient-to-r from-[#090807]/72 via-[#090807]/28 to-transparent"
+          ></div>
+          <div
+            class="absolute inset-0 bg-gradient-to-b from-[#090807]/55 via-transparent to-[#090807]/65"
+          ></div>
+        </div>
+
         <!-- Expanding Dark Architectural Surface (Desktop Corner Scale Effect) -->
         <div
           aria-hidden="true"
@@ -104,7 +125,7 @@ interface SiteNavLink {
 
         <!-- Staggered Navigation List -->
         <ul
-          class="relative z-10 flex flex-col gap-3.5 text-[1.45rem] font-medium leading-snug transition-all duration-300 md:gap-2.5 md:text-[1.08rem]"
+          class="relative z-10 flex flex-col gap-4 text-[1.5rem] font-semibold leading-snug transition-all duration-300 md:gap-2.5 md:text-[1.08rem] md:font-medium"
           [style.opacity]="menuOpen() ? '1' : '0'"
           [style.transform]="menuOpen() ? 'translateY(0)' : 'translateY(28px)'"
           [style.transition-delay]="menuOpen() ? '140ms' : '0ms'"
@@ -113,10 +134,10 @@ interface SiteNavLink {
             <li>
               <a
                 [routerLink]="item.path"
-                routerLinkActive="font-bold text-electric-bright"
+                routerLinkActive="font-extrabold text-white underline decoration-electric decoration-2 underline-offset-8 md:no-underline md:font-bold md:text-electric-bright"
                 [routerLinkActiveOptions]="{ exact: !!item.exact }"
                 (click)="closeMenu()"
-                class="ola-link py-1 text-ink-strong hover:text-electric-bright"
+                class="ola-link py-1 text-white [text-shadow:0_2px_18px_rgba(0,0,0,0.95)] hover:text-electric-bright md:text-ink-strong md:[text-shadow:none]"
               >
                 {{ item.label }}
               </a>
@@ -132,24 +153,27 @@ interface SiteNavLink {
           [style.transition-delay]="menuOpen() ? '240ms' : '0ms'"
         >
           <span
-            class="mb-3 block font-code text-[0.72rem] uppercase tracking-[0.25em] text-lavender"
+            class="mb-3 block font-code text-[0.74rem] font-semibold uppercase tracking-[0.25em] text-white/90 [text-shadow:0_2px_12px_rgba(0,0,0,0.95)] md:text-[0.72rem] md:font-normal md:text-lavender md:[text-shadow:none]"
           >
             Dites bonjour
           </span>
-          <ul class="flex flex-col gap-2.5 text-[0.98rem] sm:text-[1.02rem] md:text-[0.95rem]">
+          <ul class="flex flex-col gap-3 text-[1rem] sm:text-[1.04rem] md:gap-2.5 md:text-[0.95rem]">
             <li>
-              <a [href]="'mailto:' + profile.email" class="ola-link break-all text-electric-bright sm:break-normal">
-                {{ profile.email }}
+              <a
+                [href]="'mailto:' + profile().email"
+                class="ola-link break-all font-semibold text-white [text-shadow:0_2px_14px_rgba(0,0,0,0.95)] sm:break-normal md:font-normal md:text-electric-bright md:[text-shadow:none]"
+              >
+                {{ profile().email }}
               </a>
             </li>
             <li>
               <a
-                [href]="whatsappUrl"
+                [href]="profile().whatsappUrl"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="ola-link text-electric-bright"
+                class="ola-link font-semibold text-white [text-shadow:0_2px_14px_rgba(0,0,0,0.95)] md:font-normal md:text-electric-bright md:[text-shadow:none]"
               >
-                WhatsApp · +226 64 54 83 55
+                WhatsApp · {{ profile().whatsappDisplay || '+226 64 54 83 55' }}
               </a>
             </li>
           </ul>
@@ -157,12 +181,12 @@ interface SiteNavLink {
 
         <!-- Official Social SVG Icons -->
         <ul
-          class="relative z-10 mt-10 flex items-center gap-5 text-electric transition-all duration-300 md:mt-9"
+          class="relative z-10 mt-10 flex items-center gap-4 text-white transition-all duration-300 md:mt-9 md:gap-5 md:text-electric"
           [style.opacity]="menuOpen() ? '1' : '0'"
           [style.transform]="menuOpen() ? 'translateY(0)' : 'translateY(20px)'"
           [style.transition-delay]="menuOpen() ? '320ms' : '0ms'"
         >
-          @for (social of socials; track social.key) {
+          @for (social of profile().socials; track social.key) {
             <li>
               <a
                 [href]="social.href"
@@ -170,9 +194,9 @@ interface SiteNavLink {
                 rel="noopener noreferrer"
                 [attr.aria-label]="social.label"
                 [title]="social.label"
-                class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-border/80 bg-canvas/80 text-ink-strong transition-all duration-200 hover:-translate-y-0.5 hover:border-electric hover:text-electric-bright"
+                class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/30 bg-[#090807]/85 text-white shadow-lg transition-all duration-200 hover:-translate-y-0.5 hover:border-electric hover:text-electric-bright md:h-9 md:w-9 md:border-border/80 md:bg-canvas/80 md:text-ink-strong md:shadow-none"
               >
-                @switch (social.key) {
+                @switch (social.icon || social.key) {
                   @case ('github') {
                     <svg class="h-4.5 w-4.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                       <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
@@ -204,7 +228,8 @@ interface SiteNavLink {
 })
 export class SiteHeaderComponent {
   private readonly router = inject(Router);
-  readonly profile = PORTFOLIO_PROFILE;
+  private readonly store = inject(PortfolioStoreService);
+  readonly profile = this.store.profile;
   readonly menuOpen = signal(false);
 
   readonly navLinks: SiteNavLink[] = [
@@ -213,10 +238,6 @@ export class SiteHeaderComponent {
     { label: 'À propos', path: '/a-propos' },
     { label: 'Contact', path: '/contact' },
   ];
-
-  readonly whatsappUrl = this.profile.whatsappUrl;
-
-  readonly socials = this.profile.socials;
 
   constructor() {
     this.router.events.subscribe(() => {

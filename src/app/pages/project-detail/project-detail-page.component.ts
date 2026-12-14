@@ -2,7 +2,7 @@ import { Component, computed, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { map } from 'rxjs';
-import { DECK_PROJECTS } from '../../data/portfolio.data';
+import { PortfolioStoreService } from '../../services/portfolio-store.service';
 
 @Component({
   selector: 'app-project-detail-page',
@@ -158,6 +158,7 @@ import { DECK_PROJECTS } from '../../data/portfolio.data';
 })
 export class ProjectDetailPageComponent {
   private readonly route = inject(ActivatedRoute);
+  private readonly store = inject(PortfolioStoreService);
 
   private readonly projectId = toSignal(
     this.route.paramMap.pipe(map((params) => params.get('id') ?? '')),
@@ -165,12 +166,13 @@ export class ProjectDetailPageComponent {
   );
 
   readonly project = computed(
-    () => DECK_PROJECTS.find((p) => p.id === this.projectId()) ?? null
+    () => this.store.projects().find((p) => p.id === this.projectId()) ?? null
   );
 
   readonly nextProject = computed(() => {
+    const list = this.store.projects();
     const currentId = this.projectId();
-    const index = DECK_PROJECTS.findIndex((p) => p.id === currentId);
-    return DECK_PROJECTS[(index + 1) % DECK_PROJECTS.length];
+    const index = list.findIndex((p) => p.id === currentId);
+    return list[(index + 1) % list.length];
   });
 }
