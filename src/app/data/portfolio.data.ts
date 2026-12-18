@@ -175,6 +175,78 @@ export const DECK_PROJECTS: DeckProject[] = [
     },
   },
   {
+    id: 'pengme',
+    title: 'PengMe',
+    domain: 'pengme.net',
+    category: 'Fintech · Avance sur salaire',
+    filterGroup: 'Paiement & Fintech',
+    year: '2026',
+    summary:
+      'Création du site vitrine PengMe (services financiers d’urgence et avance sur salaire par Mobile Money) et participation à la consolidation de la version web ainsi que de l’application mobile.',
+    image: '/projects/pengme.webp',
+    stack: [],
+    glowColor: 'rgba(217, 155, 38, 0.34)',
+    url: 'https://pengme.net',
+    isFeatured: true,
+    caseStudy: {
+      role: 'Site web, consolidation web & mobile (en équipe)',
+      duration: '10 semaines',
+      context:
+        'PengMe permet aux salariés d’entreprises partenaires d’accéder simplement et discrètement à une avance sur salaire par Mobile Money, sans alourdir la gestion RH ni mobiliser la trésorerie de l’employeur.',
+      problem:
+        'Présenter clairement la promesse aux deux audiences (Entreprises et Salariés) sur le site vitrine tout en consolidant la fiabilité des parcours sur la version web et l’application mobile.',
+      architecture:
+        'Intervention complète en équipe sur 10 semaines : réalisation du site vitrine (parcours Entreprises, expérience Salarié, preuves de réassurance), puis contribution active à la consolidation de la version web du projet et de l’application mobile à travers la vérification des parcours clés et la validation des correctifs.',
+      features: [
+        'Création du site vitrine avec parcours distincts « Équiper mon entreprise » et « Découvrir l’expérience salarié »',
+        'Mise en avant des éléments de confiance : service encadré, versement Mobile Money sans compte bancaire, application disponible sur Google Play',
+        'Participation à la consolidation de la version web du produit : fiabilisation des écrans et des parcours utilisateurs',
+        'Participation à la consolidation de l’application mobile : vérification des fonctionnalités clés, remontée des anomalies et contrôle de non-régression',
+      ],
+      outcomes: [
+        'Site publié sur pengme.net et version web comme application mobile consolidées avant diffusion élargie',
+        'Expérience plus fluide et plus fiable sur l’ensemble des points de contact (site vitrine, web et mobile)',
+        'Enseignement clé : intervenir à la fois sur la vitrine et sur la consolidation web/mobile garantit une vraie cohérence entre la promesse affichée et l’usage réel',
+      ],
+    },
+  },
+  {
+    id: 'teely',
+    title: 'Teely',
+    domain: 'teely.net',
+    category: 'Site produit · Épargne & Tontines',
+    filterGroup: 'Paiement & Fintech',
+    year: '2026',
+    summary:
+      'Site produit de l’application d’épargne Teely (coffres d’épargne, tontines entre proches et cagnottes solidaires via Mobile Money dès 500 F) et participation aux tests des fonctionnalités de l’application mobile.',
+    image: '/projects/teely.jpg',
+    stack: [],
+    glowColor: 'rgba(18, 49, 40, 0.42)',
+    url: 'https://teely.net',
+    isFeatured: true,
+    caseStudy: {
+      role: 'Site web & testeur application mobile (en équipe)',
+      duration: '5 semaines',
+      context:
+        'Teely propose d’épargner sans stress et de vivre sans dette grâce aux coffres d’épargne, tontines entre proches et cagnottes solidaires depuis Mobile Money. Le projet demandait à la fois une vitrine claire et des tests approfondis des parcours sur mobile.',
+      problem:
+        'Expliquer simplement les différents usages (coffres, tontines, cagnottes dès 500 F) pour encourager le téléchargement, tout en vérifiant la bonne tenue des différentes fonctionnalités directement dans l’application mobile.',
+      architecture:
+        'Double contribution en équipe : développement du site produit pensé d’abord pour le mobile (Avantages, FAQ, téléchargement Android & iOS) et participation en tant que testeur sur les différentes fonctionnalités de l’application mobile pour vérifier les parcours utilisateurs et remonter les points d’amélioration.',
+      features: [
+        'Présentation claire des trois usages clés : coffres d’épargne, tontines entre proches et cagnottes solidaires via Mobile Money',
+        'Sections Avantages et FAQ conçues pour lever les questions courantes avant inscription',
+        'Appels à l’action directs pour rejoindre une tontine ou télécharger l’application sur mobile',
+        'Campagne de tests sur les différentes fonctionnalités de l’application mobile pour fiabiliser l’expérience utilisateur',
+      ],
+      outcomes: [
+        'Site produit déployé sur teely.net avec un parcours lisible sur smartphone et ordinateur',
+        'Parcours mobiles vérifiés et consolidés grâce aux retours de tests sur les fonctionnalités clés',
+        'Enseignement clé : tester soi-même l’application mobile permet de concevoir un site produit beaucoup plus juste et rassurant pour les futurs utilisateurs',
+      ],
+    },
+  },
+  {
     id: 'farakanlabs',
     title: 'Farakan Labs',
     domain: 'farakanlabs.com',
@@ -223,7 +295,7 @@ export const DECK_PROJECTS: DeckProject[] = [
     stack: [],
     glowColor: 'rgba(214, 40, 40, 0.34)',
     url: 'https://afri-code.pages.dev/',
-    isFeatured: true,
+    isFeatured: false,
     caseStudy: {
       role: 'Design & développement web (en équipe)',
       duration: '3 semaines',
@@ -243,42 +315,6 @@ export const DECK_PROJECTS: DeckProject[] = [
         'Livraison complète en 3 semaines, aujourd’hui en ligne sur afri-code.pages.dev',
         'Image de marque distincte, humaine et immédiatement différenciante face aux sites génériques',
         'Enseignement clé : la clarté du contraste et la retenue graphique renforcent l’aspect haut de gamme',
-      ],
-    },
-  },
-  {
-    id: 'teely',
-    title: 'Teely',
-    domain: 'teely.net',
-    category: 'Site produit · Épargne & Tontines',
-    filterGroup: 'Paiement & Fintech',
-    year: '2026',
-    summary:
-      'Site produit de l’application d’épargne Teely : coffres d’épargne, tontines entre proches et cagnottes solidaires accessibles via Mobile Money dès 500 F.',
-    image: '/projects/teely.jpg',
-    stack: [],
-    glowColor: 'rgba(18, 49, 40, 0.42)',
-    url: 'https://teely.net',
-    isFeatured: true,
-    caseStudy: {
-      role: 'Développement du site web (en équipe)',
-      duration: '5 semaines',
-      context:
-        'Teely propose d’épargner sans stress et de vivre sans dette grâce aux coffres d’épargne, tontines entre proches et cagnottes solidaires depuis Mobile Money. Le site devait rendre cette promesse limpide dès la première visite.',
-      problem:
-        'Expliquer simplement les différents usages (coffres, tontines, cagnottes dès 500 F), rassurer un public jeune et connecté, et orienter naturellement vers le téléchargement de l’application mobile.',
-      architecture:
-        'Développement web en équipe pensé d’abord pour le mobile : univers visuel dynamique, parcours structuré autour des avantages et de la FAQ, et boutons de téléchargement (Android & iOS) mis en évidence.',
-      features: [
-        'Présentation claire des trois usages clés : coffres d’épargne, tontines entre proches et cagnottes solidaires via Mobile Money',
-        'Sections Avantages et FAQ conçues pour lever les questions courantes avant inscription',
-        'Appels à l’action directs pour rejoindre une tontine ou télécharger l’application sur mobile',
-        'Structure éditoriale claire permettant de faire évoluer facilement les contenus',
-      ],
-      outcomes: [
-        'Site produit déployé sur teely.net avec un parcours lisible sur smartphone et ordinateur',
-        'Proposition de valeur immédiatement compréhensible dès le premier écran',
-        'Enseignement clé : dans la fintech grand public, parler concret (usages réels, accessibilité dès 500 F) rassure bien plus qu’un discours abstrait',
       ],
     },
   },
@@ -314,40 +350,6 @@ export const DECK_PROJECTS: DeckProject[] = [
       outcomes: [
         'Livraison complète en autonomie de la conception à la mise en ligne sur justagrogroup.com',
         'Parcours clarifié pour deux audiences aux attentes différentes sans alourdir la navigation',
-      ],
-    },
-  },
-  {
-    id: 'pengme',
-    title: 'PengMe',
-    domain: 'pengme.net',
-    category: 'Fintech · Avance sur salaire',
-    filterGroup: 'Paiement & Fintech',
-    year: '2026',
-    summary:
-      'Site produit et fiabilisation de la plateforme PengMe, dédiée aux services financiers d’urgence et à l’avance sur salaire versée par Mobile Money pour les salariés d’entreprises partenaires.',
-    image: '/projects/pengme.webp',
-    stack: [],
-    glowColor: 'rgba(217, 155, 38, 0.34)',
-    url: 'https://pengme.net',
-    isFeatured: false,
-    caseStudy: {
-      role: 'Site web & tests plateforme (en équipe)',
-      duration: '10 semaines',
-      context:
-        'PengMe permet aux salariés d’entreprises partenaires d’accéder simplement et discrètement à une avance sur salaire par Mobile Money, sans alourdir la gestion RH ni mobiliser la trésorerie de l’employeur.',
-      problem:
-        'S’adresser clairement aux deux cibles (Entreprises et Salariés) sur le site vitrine tout en fiabilisant les parcours utilisateurs critiques de la plateforme avant son déploiement élargi.',
-      architecture:
-        'Double intervention sur 10 semaines : participation en équipe à la réalisation du site vitrine (parcours Entreprises, expérience Salarié, preuves de réassurance), puis campagne de tests fonctionnels sur la plateforme pour repérer et valider la correction des anomalies.',
-      features: [
-        'Parcours distincts « Équiper mon entreprise » et « Découvrir l’expérience salarié » dès le premier écran',
-        'Mise en avant des éléments de confiance : service encadré, versement Mobile Money sans compte bancaire, application Google Play',
-        'Vérification systématique des parcours utilisateurs critiques, remontée structurée et contrôle de non-régression',
-      ],
-      outcomes: [
-        'Site publié sur pengme.net et parcours plateforme stabilisés avant diffusion élargie',
-        'Enseignement clé : intervenir côté QA renforce directement la rigueur de conception et la clarté des parcours utilisateurs',
       ],
     },
   },
