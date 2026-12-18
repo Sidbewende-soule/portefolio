@@ -45,9 +45,9 @@ import { PortfolioStoreService } from '../../services/portfolio-store.service';
               class="m-0 font-display text-[clamp(1.42rem,6.4vw,2.45rem)] font-extrabold leading-[1.22] tracking-[0.005em] text-ink-strong md:text-[clamp(2.1rem,3.5vw,3.3rem)] md:leading-[1.2] md:tracking-[-0.005em]"
             >
               <span class="block">
-                {{ heroLine1Parts().first }}@if (heroLine1Parts().rest) {<br class="md:hidden" /> {{ heroLine1Parts().rest }}}<span class="text-electric">.</span>
+                {{ heroLine1Parts().first }}@if (heroLine1Parts().rest) {<br class="md:hidden" /> {{ heroLine1Parts().rest }}}<span class="text-electric-bright">.</span>
               </span>
-              <span class="mt-3.5 block text-electric md:mt-3">
+              <span class="mt-3.5 block text-electric-bright md:mt-3">
                 {{ heroLine2Parts().first }}@if (heroLine2Parts().rest) {<br class="md:hidden" /> {{ heroLine2Parts().rest }}}<span class="text-ink-strong">.</span>
               </span>
             </h1>
