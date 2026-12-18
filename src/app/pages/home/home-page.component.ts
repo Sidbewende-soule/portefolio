@@ -166,12 +166,12 @@ import { PortfolioStoreService } from '../../services/portfolio-store.service';
                   class="flex h-full flex-col focus-visible:outline-none"
                   [attr.aria-label]="'Voir l’étude de cas ' + project.title"
                 >
-                  <div class="relative aspect-[16/10] w-full overflow-hidden bg-canvas-soft">
+                  <div class="relative aspect-[16/10] w-full overflow-hidden bg-[#0a0a0c]">
                     <img
                       [src]="project.image"
                       [alt]="'Aperçu de ' + project.title"
                       loading="lazy"
-                      class="h-full w-full object-cover object-top"
+                      class="h-full w-full object-contain transition-transform duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:scale-[1.02]"
                     />
                     <span
                       class="hidden sm:inline-block absolute top-3 right-3 rounded bg-canvas/85 px-2.5 py-1 font-code text-[0.68rem] font-medium text-electric-bright backdrop-blur-sm"

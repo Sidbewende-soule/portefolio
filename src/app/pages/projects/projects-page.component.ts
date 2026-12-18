@@ -100,13 +100,13 @@ import { PortfolioStoreService } from '../../services/portfolio-store.service';
                     [attr.aria-label]="'Lire l’étude de cas ' + project.title"
                   ></a>
 
-                  <figure class="relative m-0 aspect-[16/10] w-full overflow-hidden bg-canvas-soft">
+                  <figure class="relative m-0 aspect-[16/10] w-full overflow-hidden bg-[#0a0a0c]">
                     <img
                       [src]="project.image"
                       [alt]="'Aperçu de ' + project.title"
                       loading="lazy"
                       decoding="async"
-                      class="h-full w-full object-cover object-top transition-transform duration-700 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:scale-[1.03]"
+                      class="h-full w-full object-contain transition-transform duration-700 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:scale-[1.02]"
                     />
                     <div class="pointer-events-none hidden sm:flex absolute top-3 left-3 items-center gap-2">
                       <span class="rounded bg-canvas/88 px-2.5 py-0.5 font-code text-[0.68rem] font-semibold text-ink-strong backdrop-blur-sm">
@@ -199,13 +199,13 @@ import { PortfolioStoreService } from '../../services/portfolio-store.service';
                     [attr.aria-label]="'Voir la fiche ' + project.title"
                   ></a>
 
-                  <figure class="relative m-0 aspect-[16/10] w-full shrink-0 overflow-hidden bg-canvas-soft sm:aspect-auto sm:w-[38%]">
+                  <figure class="relative m-0 aspect-[16/10] w-full shrink-0 overflow-hidden bg-[#0a0a0c] sm:aspect-auto sm:w-[38%]">
                     <img
                       [src]="project.image"
                       [alt]="'Aperçu de ' + project.title"
                       loading="lazy"
                       decoding="async"
-                      class="h-full w-full object-cover object-top transition-transform duration-700 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:scale-[1.04]"
+                      class="h-full w-full object-contain transition-transform duration-700 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:scale-[1.03]"
                     />
                   </figure>
 

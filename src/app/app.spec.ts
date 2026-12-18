@@ -111,7 +111,7 @@ describe('App — Portfolio Multi-Pages Dominique SOULE', () => {
     await fixture.whenStable();
 
     const el = fixture.nativeElement as HTMLElement;
-    expect(el.querySelector('h1')?.textContent).toContain('FacturERP');
+    expect(el.querySelector('h1')?.textContent).toContain('Système de Gestion de Factures');
     expect(el.querySelector('img[src="/projects/erp-factures.jpg"]')).toBeTruthy();
     expect(el.textContent).toContain('01 — Le contexte');
     expect(el.textContent).toContain('02 — Le problème');

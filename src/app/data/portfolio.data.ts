@@ -138,7 +138,7 @@ export const PROJECT_FILTERS: ProjectFilterGroup[] = [
 export const DECK_PROJECTS: DeckProject[] = [
   {
     id: 'erp-factures',
-    title: 'FacturERP — Gestion des Ventes & Facturation',
+    title: 'Système de Gestion de Factures',
     domain: 'Demander une démo',
     category: 'Logiciel métier · Gestion commerciale',
     filterGroup: 'Logiciels & Apps',
