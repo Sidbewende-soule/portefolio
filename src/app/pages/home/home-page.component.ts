@@ -83,26 +83,6 @@ import { PortfolioStoreService } from '../../services/portfolio-store.service';
               {{ siteCopy().heroSubtitle }}
             </p>
 
-            <!-- Factual Proof Strip (Verifiable Credibility without Invented Metrics) -->
-            <ul
-              data-home-stagger
-              aria-label="Repères professionnels"
-              class="mt-5 hidden flex-wrap items-center gap-x-5 gap-y-2 font-code text-[0.74rem] text-muted sm:flex"
-            >
-              <li class="inline-flex items-center gap-2">
-                <span class="h-1.5 w-1.5 rounded-full bg-electric" aria-hidden="true"></span>
-                <span><strong class="font-semibold text-ink-strong">{{ totalProjects() }} réalisations</strong> (solo &amp; équipe)</span>
-              </li>
-              <li class="inline-flex items-center gap-2">
-                <span class="h-1.5 w-1.5 rounded-full bg-lime-alt" aria-hidden="true"></span>
-                <span>Web, Mobile &amp; Systèmes métier</span>
-              </li>
-              <li class="inline-flex items-center gap-2">
-                <span class="h-1.5 w-1.5 rounded-full bg-border" aria-hidden="true"></span>
-                <span>Ouagadougou · Remote</span>
-              </li>
-            </ul>
-
             <div
               data-home-stagger
               class="mt-7 flex flex-wrap items-center gap-x-6 gap-y-4 sm:mt-8 md:gap-x-7"
