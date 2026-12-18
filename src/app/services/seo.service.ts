@@ -93,9 +93,9 @@ export class SeoService {
 
       case '/a-propos':
         this.apply({
-          title: 'À propos · Dominique SOULE — Ingénieur Logiciel & Architecture Système',
+          title: 'À propos · Dominique SOULE — Ingénieur Logiciel & Architecte de solutions',
           description:
-            'Dominique SOULE, ingénieur logiciel (web & mobile) à Ouagadougou. Architecture système, Angular, Laravel, Java, Flutter et combinaison d’outils IA (Claude, Gemini, Codex).',
+            'Dominique SOULE, ingénieur logiciel et architecte de solutions numériques à Ouagadougou. Angular, Laravel, PostgreSQL, Flutter et intégration IA.',
           path: '/a-propos',
           type: 'profile',
           jsonLd: [this.personSchema()],
@@ -154,9 +154,9 @@ export class SeoService {
 
       default:
         this.apply({
-          title: 'Dominique SOULE — Ingénieur Logiciel (Web, Mobile & IA)',
+          title: 'Dominique SOULE — Ingénieur Logiciel & Architecte de solutions numériques',
           description:
-            'Portfolio de Dominique SOULE, ingénieur logiciel (web & mobile) à Ouagadougou. Architecture système, sites, applications durables et outils IA (Claude, Gemini, Codex).',
+            'Portfolio de Dominique SOULE, ingénieur logiciel et architecte de solutions numériques à Ouagadougou. Applications web & mobile, logiciels métier, paiements et automatisation IA.',
           path: '/',
           type: 'website',
           jsonLd: [this.personSchema(), this.websiteSchema()],
@@ -234,7 +234,7 @@ export class SeoService {
       name: profile.fullName,
       url: `${SITE_URL}/`,
       image: this.toAbsoluteUrl(profile.portraitImage || '/images/dominique-portrait.jpg'),
-      jobTitle: 'Ingénieur Logiciel (Web & Mobile)',
+      jobTitle: 'Ingénieur Logiciel & Architecte de solutions numériques',
       description: profile.bio,
       email: `mailto:${profile.email}`,
       address: {

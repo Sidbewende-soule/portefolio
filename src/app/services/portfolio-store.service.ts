@@ -115,7 +115,22 @@ export class PortfolioStoreService {
       this.techStackCategories.set(payload.techStackCategories);
     }
     if (Array.isArray(payload.projects)) {
-      this.projects.set(payload.projects.filter((p) => p.isPublished !== false));
+      const fallbackById = new Map(DECK_PROJECTS.map((item) => [item.id, item]));
+      this.projects.set(
+        payload.projects
+          .filter((p) => p.isPublished !== false)
+          .map((project) => {
+            const fallback = fallbackById.get(project.id);
+            if (!fallback) return project;
+            return {
+              ...project,
+              caseStudy: {
+                ...fallback.caseStudy,
+                ...project.caseStudy,
+              },
+            };
+          })
+      );
     }
     if (Array.isArray(payload.expertisePillars)) {
       this.expertisePillars.set(payload.expertisePillars);

@@ -125,7 +125,7 @@ import { TechMarqueeComponent } from '../../components/hero/tech-marquee.compone
       <section aria-labelledby="stack-title" class="relative mb-16 sm:mb-20 md:mb-24">
         <div class="mb-7 sm:mb-8">
           <p class="m-0 mb-1.5 font-code text-[0.68rem] uppercase tracking-[0.2em] text-muted sm:mb-2 sm:text-[0.74rem]">
-            02 · Outils
+            02 · Stack &amp; niveaux de maîtrise
           </p>
           <h2 id="stack-title" class="m-0 font-display text-[1.25rem] font-bold tracking-[-0.03em] text-ink-strong sm:text-[1.6rem] md:text-[2rem]">
             Technologies.
@@ -135,10 +135,15 @@ import { TechMarqueeComponent } from '../../components/hero/tech-marquee.compone
         <div class="grid grid-cols-1 gap-4 sm:gap-5 md:grid-cols-2 lg:grid-cols-3 lg:gap-6" data-reveal="stagger">
           @for (group of stackCategories(); track group.id) {
             <div class="rounded border border-border/60 bg-surface p-5 shadow-[0_10px_22px_-16px_rgba(0,0,0,0.45)] sm:p-6">
-              <h3 class="m-0 mb-3 font-code text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-electric-bright sm:mb-4 sm:text-[0.76rem]">
+              <h3 class="m-0 font-code text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-electric-bright sm:text-[0.76rem]">
                 {{ group.label }}
               </h3>
-              <ul class="flex flex-wrap gap-2 sm:gap-2.5">
+              @if (group.description) {
+                <p class="mt-2 mb-0 text-[0.82rem] leading-[1.55] text-muted">
+                  {{ group.description }}
+                </p>
+              }
+              <ul class="mt-4 flex flex-wrap gap-2 sm:gap-2.5">
                 @for (tech of group.items; track tech) {
                   <li
                     class="inline-flex items-center gap-1.5 rounded border border-border/70 bg-canvas px-2.5 py-1 text-[0.78rem] font-medium text-ink-strong transition-colors hover:border-electric/60 hover:bg-surface sm:gap-2 sm:px-3 sm:py-1.5 sm:text-[0.84rem]"
@@ -152,9 +157,9 @@ import { TechMarqueeComponent } from '../../components/hero/tech-marquee.compone
           }
         </div>
 
-        <!-- Smooth Velocity-Reactive Marquee (Desktop/Tablet) -->
+        <!-- Smooth Velocity-Reactive Decorative Marquee (aria-hidden to avoid duplicate DOM text) -->
         <div class="hidden sm:block mt-8 overflow-hidden rounded border border-border/60 bg-surface py-4">
-          <app-tech-marquee />
+          <app-tech-marquee [decorative]="true" />
         </div>
       </section>
 

@@ -21,9 +21,13 @@ export interface ProofChip {
 
 export interface ProjectCaseStudy {
   context: string;
+  problem?: string;
   architecture: string;
+  features?: string[];
+  outcomes?: string[];
   role: string;
   duration: string;
+  statusNote?: string;
 }
 
 export interface DeckProject {
@@ -62,6 +66,7 @@ export interface ExpertisePillar {
 export interface TechStackCategory {
   id: string;
   label: string;
+  description?: string;
   items: string[];
 }
 

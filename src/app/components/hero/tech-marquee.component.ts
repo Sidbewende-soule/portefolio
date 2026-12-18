@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, ElementRef, inject, OnDestroy, viewChild } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, inject, input, OnDestroy, viewChild } from '@angular/core';
 import gsap from 'gsap';
 import { MotionService } from '../../services/motion.service';
 import { PortfolioStoreService } from '../../services/portfolio-store.service';
@@ -9,8 +9,9 @@ import { TechIconComponent } from '../shared/tech-icon.component';
   imports: [TechIconComponent],
   template: `
     <div
-      role="marquee"
-      aria-label="Technologies maîtrisées"
+      [attr.role]="decorative() ? null : 'marquee'"
+      [attr.aria-label]="decorative() ? null : 'Technologies maîtrisées'"
+      [attr.aria-hidden]="decorative() ? 'true' : null"
       (pointerenter)="paused = true"
       (pointerleave)="paused = false"
       class="relative overflow-hidden bg-surface py-3 [--s:32px] [mask-image:linear-gradient(90deg,transparent,#000_8%,#000_92%,transparent)] md:py-4 md:[--s:38px]"
@@ -19,7 +20,7 @@ import { TechIconComponent } from '../shared/tech-icon.component';
         @for (copy of [0, 1]; track copy) {
           <div
             class="flex shrink-0 items-center"
-            [attr.aria-hidden]="copy === 1 ? 'true' : null"
+            [attr.aria-hidden]="copy === 1 || decorative() ? 'true' : null"
           >
             @for (tech of items(); track tech) {
               <span
@@ -32,7 +33,9 @@ import { TechIconComponent } from '../shared/tech-icon.component';
         }
       </div>
 
-      <p class="sr-only">{{ items().join(', ') }}</p>
+      @if (!decorative()) {
+        <p class="sr-only">{{ items().join(', ') }}</p>
+      }
     </div>
   `,
 })
@@ -41,6 +44,7 @@ export class TechMarqueeComponent implements AfterViewInit, OnDestroy {
   private readonly store = inject(PortfolioStoreService);
   private readonly trackRef = viewChild<ElementRef<HTMLElement>>('track');
 
+  readonly decorative = input(false);
   protected readonly items = this.store.techStack;
   protected paused = false;
 

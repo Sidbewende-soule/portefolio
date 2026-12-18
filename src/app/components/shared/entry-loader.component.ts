@@ -28,8 +28,10 @@ export const ENTRY_LOADER_SESSION_KEY = 'portfolio_entry_loader_seen';
           <!-- Sculpted Orange Geometric Emblem -->
           <div class="entry-loader-emblem relative h-[clamp(3.25rem,14vw,4.25rem)] w-[clamp(3.25rem,14vw,4.25rem)]">
             <img
-              src="/images/hero-geometric-orange-nobg.png"
+              src="/images/hero-geometric-orange-nobg.webp"
               alt=""
+              width="900"
+              height="900"
               fetchpriority="high"
               decoding="sync"
               class="h-full w-full object-contain drop-shadow-[0_10px_24px_rgba(217,74,6,0.5)]"

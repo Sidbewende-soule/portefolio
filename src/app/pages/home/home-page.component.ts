@@ -62,9 +62,12 @@ import { PortfolioStoreService } from '../../services/portfolio-store.service';
               <div class="relative aspect-square w-full">
                 <img
                   data-home-mural
-                  src="/images/hero-geometric-orange-nobg.png"
+                  src="/images/hero-geometric-orange-nobg.webp"
                   alt=""
+                  width="900"
+                  height="900"
                   fetchpriority="high"
+                  decoding="async"
                   class="h-full w-full object-contain drop-shadow-[0_14px_28px_rgba(234,88,12,0.44)] md:drop-shadow-[0_18px_36px_rgba(234,88,12,0.34)] will-change-transform"
                 />
               </div>
@@ -75,14 +78,34 @@ import { PortfolioStoreService } from '../../services/portfolio-store.service';
           <div class="col-span-2 md:col-span-8 md:self-start">
             <p
               data-home-stagger
-              class="m-0 max-w-[36ch] text-[1rem] leading-[1.72] text-ink sm:max-w-[460px] sm:text-[1.04rem] md:mt-5 md:max-w-[500px] md:text-[1.06rem] md:leading-[1.72]"
+              class="m-0 max-w-[36ch] text-[1rem] leading-[1.72] text-ink sm:max-w-[490px] sm:text-[1.04rem] md:mt-5 md:max-w-[540px] md:text-[1.06rem] md:leading-[1.72]"
             >
               {{ siteCopy().heroSubtitle }}
             </p>
 
+            <!-- Factual Proof Strip (Verifiable Credibility without Invented Metrics) -->
+            <ul
+              data-home-stagger
+              aria-label="Repères professionnels"
+              class="mt-5 hidden flex-wrap items-center gap-x-5 gap-y-2 font-code text-[0.74rem] text-muted sm:flex"
+            >
+              <li class="inline-flex items-center gap-2">
+                <span class="h-1.5 w-1.5 rounded-full bg-electric" aria-hidden="true"></span>
+                <span><strong class="font-semibold text-ink-strong">{{ totalProjects() }} réalisations</strong> (solo &amp; équipe)</span>
+              </li>
+              <li class="inline-flex items-center gap-2">
+                <span class="h-1.5 w-1.5 rounded-full bg-lime-alt" aria-hidden="true"></span>
+                <span>Web, Mobile &amp; Systèmes métier</span>
+              </li>
+              <li class="inline-flex items-center gap-2">
+                <span class="h-1.5 w-1.5 rounded-full bg-border" aria-hidden="true"></span>
+                <span>Ouagadougou · Remote</span>
+              </li>
+            </ul>
+
             <div
               data-home-stagger
-              class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4 md:gap-x-7"
+              class="mt-7 flex flex-wrap items-center gap-x-6 gap-y-4 sm:mt-8 md:gap-x-7"
             >
               <a
                 routerLink="/contact"
@@ -188,10 +211,17 @@ import { PortfolioStoreService } from '../../services/portfolio-store.service';
                       <p class="hidden sm:block mt-2 mb-0 line-clamp-2 text-[0.9rem] leading-[1.6] text-muted">
                         {{ project.summary }}
                       </p>
+                      <div class="hidden sm:flex mt-3 flex-wrap gap-1.5">
+                        @for (tech of project.stack.slice(0, 3); track tech) {
+                          <span class="rounded border border-border/65 bg-canvas px-2 py-0.5 font-code text-[0.66rem] text-muted">
+                            {{ tech }}
+                          </span>
+                        }
+                      </div>
                     </div>
 
                     <div class="mt-3 flex items-center justify-between gap-3 border-t border-border/55 pt-3 text-[0.84rem] font-semibold text-electric-bright sm:mt-4 sm:pt-3.5 sm:text-[0.86rem]">
-                      <span class="min-w-0 truncate">{{ project.domain }}</span>
+                      <span class="min-w-0 truncate">Lire l’étude de cas</span>
                       <span class="shrink-0 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true">→</span>
                     </div>
                   </div>

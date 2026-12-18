@@ -63,8 +63,10 @@ describe('App — Portfolio Multi-Pages Dominique SOULE', () => {
     const el = fixture.nativeElement as HTMLElement;
     const h1 = el.querySelector('h1');
     expect(h1?.textContent?.toUpperCase()).toContain('INGÉNIEUR LOGICIEL.');
-    expect(h1?.textContent?.toUpperCase()).toContain('PROPULSÉ PAR L’IA.');
-    expect(el.textContent).toContain('intelligence artificielle');
+    expect(h1?.textContent?.toUpperCase()).toContain('ARCHITECTE');
+    expect(h1?.textContent?.toUpperCase()).toContain('SOLUTIONS.');
+    expect(el.textContent).toContain('systèmes');
+    expect(el.querySelector('img[src="/images/hero-geometric-orange-nobg.webp"]')).toBeTruthy();
     expect(el.querySelectorAll('section ul li.ola-card').length).toBe(3);
   });
 
@@ -76,11 +78,15 @@ describe('App — Portfolio Multi-Pages Dominique SOULE', () => {
 
     const el = fixture.nativeElement as HTMLElement;
     expect(el.querySelector('h1')?.textContent).toContain('/projets.');
+    expect(el.textContent).toContain('Études de cas approfondies');
+    expect(el.textContent).toContain('Autres réalisations');
     expect(el.textContent).toContain('Outil Converter');
     expect(el.textContent).toContain('Just Agro Group');
-    expect(el.querySelectorAll('ul[aria-label="Liste des projets"] > li').length).toBe(
-      DECK_PROJECTS.length
-    );
+
+    const featuredCount = el.querySelectorAll('ul[aria-label="Études de cas approfondies"] > li').length;
+    const secondaryCount = el.querySelectorAll('ul[aria-label="Autres réalisations et outils"] > li').length;
+    expect(featuredCount).toBe(4);
+    expect(secondaryCount).toBe(DECK_PROJECTS.length - 4);
 
     const filterButtons = Array.from(
       el.querySelectorAll<HTMLButtonElement>('[role="group"] button')
@@ -91,25 +97,32 @@ describe('App — Portfolio Multi-Pages Dominique SOULE', () => {
     fintechBtn?.click();
     fixture.detectChanges();
 
-    const filteredCount = el.querySelectorAll('ul[aria-label="Liste des projets"] > li').length;
-    expect(filteredCount).toBeLessThan(DECK_PROJECTS.length);
-    expect(filteredCount).toBeGreaterThan(0);
+    const filteredTotal =
+      el.querySelectorAll('ul[aria-label="Études de cas approfondies"] > li').length +
+      el.querySelectorAll('ul[aria-label="Autres réalisations et outils"] > li').length;
+    expect(filteredTotal).toBeLessThan(DECK_PROJECTS.length);
+    expect(filteredTotal).toBeGreaterThan(0);
   });
 
-  it('should render the Case Study detail page on /projets/farakanlabs', async () => {
+  it('should render the 5-section Case Study detail page with stack and demo disclosure on /projets/erp-factures', async () => {
     const fixture = TestBed.createComponent(App);
-    await router.navigateByUrl('/projets/farakanlabs');
+    await router.navigateByUrl('/projets/erp-factures');
     fixture.detectChanges();
     await fixture.whenStable();
 
     const el = fixture.nativeElement as HTMLElement;
-    expect(el.querySelector('h1')?.textContent).toContain('Farakan Labs');
-    expect(el.querySelector('img[src="/projects/farakanlabs.jpg"]')).toBeTruthy();
-    expect(el.textContent).toContain('Le besoin au départ');
-    expect(el.textContent).not.toContain('Résultats mesurés');
+    expect(el.querySelector('h1')?.textContent).toContain('FacturERP');
+    expect(el.querySelector('img[src="/projects/erp-factures.jpg"]')).toBeTruthy();
+    expect(el.textContent).toContain('01 — Le contexte');
+    expect(el.textContent).toContain('02 — Le problème');
+    expect(el.textContent).toContain('03 — Mon intervention');
+    expect(el.textContent).toContain('04 — La réalisation');
+    expect(el.textContent).toContain('05 — Résultats & enseignements');
+    expect(el.textContent).toContain('données de démonstration');
+    expect(el.textContent).toContain('PostgreSQL');
   });
 
-  it('should render /a-propos with stack logos and process steps without testimonials', async () => {
+  it('should render /a-propos with 3-tier tech mastery, decorative marquee without sr-only duplicate, and realistic SEO copy', async () => {
     const fixture = TestBed.createComponent(App);
     await router.navigateByUrl('/a-propos');
     fixture.detectChanges();
@@ -117,6 +130,11 @@ describe('App — Portfolio Multi-Pages Dominique SOULE', () => {
 
     const el = fixture.nativeElement as HTMLElement;
     expect(el.querySelector('h1')?.textContent).toContain('/à-propos.');
+    expect(el.textContent).toContain('Maîtrise principale');
+    expect(el.textContent).toContain('Technologies complémentaires');
+    expect(el.textContent).toContain('Outils & accélérateurs IA');
+    expect(el.textContent).not.toContain('Bonne visibilité sur Google dès la mise en ligne');
+    expect(el.querySelector('app-tech-marquee p.sr-only')).toBeNull();
     expect(el.querySelectorAll('app-tech-icon').length).toBeGreaterThanOrEqual(16);
     for (const expectedTech of ['Java', 'MySQL', 'Claude', 'Gemini', 'Codex']) {
       expect(el.textContent).toContain(expectedTech);
@@ -130,7 +148,7 @@ describe('App — Portfolio Multi-Pages Dominique SOULE', () => {
     expect(el.querySelector('section[aria-labelledby="testimonials-title"]')).toBeNull();
   });
 
-  it('should render direct WhatsApp and Email contact channels on /contact without a form', async () => {
+  it('should render direct WhatsApp (prefilled) and Email contact channels on /contact without a form', async () => {
     const fixture = TestBed.createComponent(App);
     await router.navigateByUrl('/contact');
     fixture.detectChanges();
@@ -140,11 +158,20 @@ describe('App — Portfolio Multi-Pages Dominique SOULE', () => {
     expect(el.querySelector('h1')?.textContent).toContain('Parlons de votre projet');
     expect(el.querySelector('form')).toBeNull();
 
-    const waLink = el.querySelector<HTMLAnchorElement>('main a[href^="https://wa.me/"]');
-    expect(waLink?.getAttribute('href')).toBe('https://wa.me/22664548355?s=p');
+    const waLink = el.querySelector<HTMLAnchorElement>('main a[href^="https://wa.me/22664548355?text="]');
+    expect(waLink).toBeTruthy();
 
-    const mailLink = el.querySelector<HTMLAnchorElement>('main a[href^="mailto:"]');
-    expect(mailLink?.getAttribute('href')).toBe('mailto:sidbewendesoule@gmail.com');
+    const scopeBtn = Array.from(el.querySelectorAll<HTMLButtonElement>('[role="group"] button')).find(
+      (b) => b.textContent?.includes('Logiciel métier')
+    );
+    expect(scopeBtn).toBeTruthy();
+    scopeBtn?.click();
+    fixture.detectChanges();
+    expect(waLink?.getAttribute('href')).toContain('logiciel%20m%C3%A9tier');
+
+    const mailLink = el.querySelector<HTMLAnchorElement>('main a[href^="mailto:sidbewendesoule@gmail.com"]');
+    expect(mailLink).toBeTruthy();
+    expect(mailLink?.getAttribute('href')).toContain('subject=');
   });
 
   it('should render /outil-converter with format, compression and resize controls', async () => {
