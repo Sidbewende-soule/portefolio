@@ -211,13 +211,6 @@ import { PortfolioStoreService } from '../../services/portfolio-store.service';
                       <p class="hidden sm:block mt-2 mb-0 line-clamp-2 text-[0.9rem] leading-[1.6] text-muted">
                         {{ project.summary }}
                       </p>
-                      <div class="hidden sm:flex mt-3 flex-wrap gap-1.5">
-                        @for (tech of project.stack.slice(0, 3); track tech) {
-                          <span class="rounded border border-border/65 bg-canvas px-2 py-0.5 font-code text-[0.66rem] text-muted">
-                            {{ tech }}
-                          </span>
-                        }
-                      </div>
                     </div>
 
                     <div class="mt-3 flex items-center justify-between gap-3 border-t border-border/55 pt-3 text-[0.84rem] font-semibold text-electric-bright sm:mt-4 sm:pt-3.5 sm:text-[0.86rem]">

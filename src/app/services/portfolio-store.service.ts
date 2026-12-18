@@ -121,9 +121,13 @@ export class PortfolioStoreService {
           .filter((p) => p.isPublished !== false)
           .map((project) => {
             const fallback = fallbackById.get(project.id);
-            if (!fallback) return project;
-            return {
+            const sanitizedProject = {
               ...project,
+              stack: [],
+            };
+            if (!fallback) return sanitizedProject;
+            return {
+              ...sanitizedProject,
               caseStudy: {
                 ...fallback.caseStudy,
                 ...project.caseStudy,

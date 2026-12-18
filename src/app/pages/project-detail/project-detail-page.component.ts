@@ -2,13 +2,12 @@ import { Component, computed, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { map } from 'rxjs';
-import { TechIconComponent } from '../../components/shared/tech-icon.component';
 import { PortfolioStoreService } from '../../services/portfolio-store.service';
 
 @Component({
   selector: 'app-project-detail-page',
   standalone: true,
-  imports: [RouterLink, TechIconComponent],
+  imports: [RouterLink],
   template: `
     <article
       class="page-enter mx-auto w-full max-w-[1160px] px-5 pt-4 pb-12 sm:px-[8.9vw] sm:pt-6 sm:pb-14 md:px-14 md:pt-10"
@@ -126,7 +125,7 @@ import { PortfolioStoreService } from '../../services/portfolio-store.service';
                   02 — Le problème
                 </p>
                 <h2 class="m-0 mt-1.5 mb-3 text-[1.06rem] font-bold tracking-[-0.02em] text-ink-strong sm:text-[1.18rem]">
-                  Enjeu métier &amp; technique
+                  Enjeu métier &amp; fonctionnel
                 </h2>
                 <p class="m-0 text-[0.9rem] leading-[1.68] text-ink sm:text-[0.95rem]">
                   {{ item.caseStudy.problem }}
@@ -135,30 +134,30 @@ import { PortfolioStoreService } from '../../services/portfolio-store.service';
             }
           </div>
 
-          <!-- 03: Architecture & Intervention -->
+          <!-- 03: Approach & Intervention -->
           <section class="rounded-lg border border-border/60 bg-surface p-5 sm:p-7">
             <p class="m-0 font-code text-[0.68rem] uppercase tracking-[0.18em] text-electric-bright">
               03 — Mon intervention
             </p>
             <h2 class="m-0 mt-1.5 mb-3 text-[1.08rem] font-bold tracking-[-0.02em] text-ink-strong sm:text-[1.22rem]">
-              Architecture &amp; choix techniques
+              Approche &amp; solution mise en place
             </h2>
             <p class="m-0 text-[0.92rem] leading-[1.7] text-ink sm:text-[0.98rem]">
               {{ item.caseStudy.architecture }}
             </p>
           </section>
 
-          <!-- 04: Realization, Features & Technical Stack -->
+          <!-- 04: Realization & Delivered Features -->
           <section class="rounded-lg border border-border/60 bg-surface p-5 sm:p-7">
             <p class="m-0 font-code text-[0.68rem] uppercase tracking-[0.18em] text-electric-bright">
               04 — La réalisation
             </p>
             <h2 class="m-0 mt-1.5 mb-4 text-[1.08rem] font-bold tracking-[-0.02em] text-ink-strong sm:text-[1.22rem]">
-              Fonctionnalités livrées &amp; stack
+              Fonctionnalités livrées
             </h2>
 
             @if (item.caseStudy.features?.length) {
-              <ul class="m-0 mb-6 list-none space-y-2.5 p-0 text-[0.9rem] leading-[1.6] text-ink sm:text-[0.95rem]">
+              <ul class="m-0 list-none space-y-2.5 p-0 text-[0.9rem] leading-[1.6] text-ink sm:text-[0.95rem]">
                 @for (feature of item.caseStudy.features; track feature) {
                   <li class="flex items-start gap-2.5">
                     <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-electric" aria-hidden="true"></span>
@@ -166,24 +165,6 @@ import { PortfolioStoreService } from '../../services/portfolio-store.service';
                   </li>
                 }
               </ul>
-            }
-
-            @if (item.stack.length > 0) {
-              <div class="border-t border-border/60 pt-4">
-                <p class="m-0 mb-3 font-code text-[0.68rem] uppercase tracking-[0.16em] text-muted">
-                  Technologies utilisées
-                </p>
-                <ul class="m-0 flex list-none flex-wrap gap-2 p-0">
-                  @for (tech of item.stack; track tech) {
-                    <li
-                      class="inline-flex items-center gap-1.5 rounded border border-border/75 bg-canvas px-3 py-1.5 text-[0.8rem] font-medium text-ink-strong"
-                    >
-                      <app-tech-icon [tech]="tech" class="h-3.5 w-3.5 shrink-0" />
-                      <span>{{ tech }}</span>
-                    </li>
-                  }
-                </ul>
-              </div>
             }
           </section>
 

@@ -83,7 +83,7 @@ import { PortfolioStoreService } from '../../services/portfolio-store.service';
                 </h2>
               </div>
               <p class="m-0 text-[0.84rem] text-muted">
-                Contexte, architecture, contribution exacte et enseignements.
+                Contexte, démarche, réalisation et enseignements.
               </p>
             </div>
 
@@ -134,14 +134,6 @@ import { PortfolioStoreService } from '../../services/portfolio-store.service';
                       <p class="mt-2.5 mb-0 text-[0.9rem] leading-[1.62] text-muted sm:text-[0.94rem]">
                         {{ project.summary }}
                       </p>
-
-                      <div class="mt-4 flex flex-wrap gap-1.5">
-                        @for (tech of project.stack.slice(0, 4); track tech) {
-                          <span class="rounded border border-border/70 bg-canvas px-2.5 py-0.5 font-code text-[0.68rem] text-ink">
-                            {{ tech }}
-                          </span>
-                        }
-                      </div>
                     </div>
 
                     <div class="mt-5 flex items-center justify-between gap-3 border-t border-border/55 pt-4 text-[0.84rem] sm:text-[0.88rem]">

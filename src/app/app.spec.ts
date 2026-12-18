@@ -104,7 +104,7 @@ describe('App — Portfolio Multi-Pages Dominique SOULE', () => {
     expect(filteredTotal).toBeGreaterThan(0);
   });
 
-  it('should render the 5-section Case Study detail page with stack and demo disclosure on /projets/erp-factures', async () => {
+  it('should render the 5-section Case Study detail page without exposing sensitive technical stack details on /projets/erp-factures', async () => {
     const fixture = TestBed.createComponent(App);
     await router.navigateByUrl('/projets/erp-factures');
     fixture.detectChanges();
@@ -119,7 +119,37 @@ describe('App — Portfolio Multi-Pages Dominique SOULE', () => {
     expect(el.textContent).toContain('04 — La réalisation');
     expect(el.textContent).toContain('05 — Résultats & enseignements');
     expect(el.textContent).toContain('données de démonstration');
-    expect(el.textContent).toContain('PostgreSQL');
+
+    // Security: no per-project technical stack or infrastructure disclosure
+    for (const forbidden of [
+      'PostgreSQL',
+      'Laravel',
+      'Angular',
+      'TypeScript',
+      'API REST',
+      'Technologies utilisées',
+    ]) {
+      expect(el.textContent).not.toContain(forbidden);
+    }
+  });
+
+  it('should not expose technical stack or infrastructure details in any project definition', () => {
+    const forbiddenPattern =
+      /\b(Angular|Laravel|PostgreSQL|MySQL|Node\.js|NestJS|TypeScript|Tailwind|Cloudflare|API REST|Canvas|Blob|MIME|SVG)\b/i;
+
+    for (const project of DECK_PROJECTS) {
+      expect(project.stack).toEqual([]);
+      const combinedText = [
+        project.summary,
+        project.caseStudy.role,
+        project.caseStudy.context,
+        project.caseStudy.problem ?? '',
+        project.caseStudy.architecture,
+        ...(project.caseStudy.features ?? []),
+        ...(project.caseStudy.outcomes ?? []),
+      ].join(' ');
+      expect(combinedText).not.toMatch(forbiddenPattern);
+    }
   });
 
   it('should render /a-propos with 3-tier tech mastery, decorative marquee without sr-only duplicate, and realistic SEO copy', async () => {

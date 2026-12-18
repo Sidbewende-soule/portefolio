@@ -492,7 +492,7 @@ export class AdminPageComponent implements OnInit, OnDestroy {
       year: String(new Date().getFullYear()),
       summary: '',
       image: '/projects/farakanlabs.jpg',
-      stackText: 'Angular, Laravel',
+      stackText: '',
       glowColor: 'rgba(234, 88, 12, 0.36)',
       url: 'https://',
       isFeatured: false,
@@ -541,10 +541,7 @@ export class AdminPageComponent implements OnInit, OnDestroy {
       year: form.year.trim(),
       summary: form.summary.trim(),
       image: form.image.trim(),
-      stack: form.stackText
-        .split(',')
-        .map((s) => s.trim())
-        .filter(Boolean),
+      stack: [],
       glowColor: form.glowColor.trim() || 'rgba(234, 88, 12, 0.36)',
       url: form.url.trim(),
       isFeatured: form.isFeatured,
@@ -654,10 +651,7 @@ export class AdminPageComponent implements OnInit, OnDestroy {
         .split('\n')
         .map((l) => l.trim())
         .filter(Boolean),
-      stack: form.stackText
-        .split(',')
-        .map((s) => s.trim())
-        .filter(Boolean),
+      stack: [],
     };
 
     this.saving.set(true);
