@@ -42,9 +42,9 @@ export const PORTFOLIO_PROFILE: PortfolioProfile = {
   proofChips: [
     {
       key: 'projets',
-      value: '8',
+      value: '9',
       label: 'projets livrés (solo & équipe)',
-      short: '8 projets livrés',
+      short: '9 projets livrés',
       target: '/projets',
     },
     {
@@ -418,6 +418,44 @@ export const DECK_PROJECTS: DeckProject[] = [
       outcomes: [
         'Outil directement testable sur ce portfolio (/outil-converter)',
         'Démonstration concrète d’un utilitaire rapide, ergonomique et respectueux de la confidentialité des fichiers',
+      ],
+    },
+  },
+  {
+    id: 'cahier-de-texte',
+    title: 'Gestion de Cahiers de Texte',
+    domain: 'Demander une démo',
+    category: 'Logiciel scolaire · Suivi pédagogique',
+    filterGroup: 'Logiciels & Apps',
+    year: '2026',
+    summary:
+      'Application de gestion informatisée des cahiers de texte scolaires permettant aux enseignants de saisir leurs séances et à la direction de suivre l’avancement pédagogique en temps réel.',
+    image: '/projects/cahier-de-texte.jpg',
+    stack: [],
+    glowColor: 'rgba(234, 88, 12, 0.36)',
+    url: '/contact',
+    isFeatured: false,
+    caseStudy: {
+      role: 'Conception & développement (solo)',
+      duration: '6 semaines',
+      statusNote:
+        'Produit métier & démonstration — les séances et indicateurs visibles sur l’aperçu reposent sur des données de démonstration.',
+      context:
+        'Dans de nombreux établissements scolaires, les cahiers de texte papier se perdent, s’abîment ou restent difficiles à contrôler régulièrement, ce qui complique le suivi de l’avancement des programmes par la direction.',
+      problem:
+        'Digitaliser simplement la tenue des cahiers de texte par classe et par matière, tout en offrant à l’administration un tableau de bord clair pour suivre le taux de remplissage, consulter les dernières séances saisies et valider les cahiers.',
+      architecture:
+        'Conception en autonomie d’une interface claire et structurée autour du quotidien scolaire : navigation directe (Cahiers de texte, Classes & Matières, Enseignants, Emploi du temps, Rapports & Validation), filtrage par année scolaire et indicateurs immédiats sur les séances enregistrées et les cahiers à vérifier.',
+      features: [
+        'Saisie rapide des séances de cours par classe, matière et enseignant avec historique consultable à tout moment',
+        'Tableau de bord de suivi pédagogique : séances enregistrées, taux de remplissage et cahiers en attente de validation',
+        'Gestion centralisée des classes, matières, enseignants et emplois du temps par année scolaire',
+        'Circuit de validation par la direction et génération de rapports de suivi pédagogique',
+      ],
+      outcomes: [
+        'Solution complète conçue en solo pour remplacer durablement les cahiers de texte papier dans les écoles',
+        'Visibilité instantanée pour l’administration sur l’avancement des cours et les validations à effectuer',
+        'Enseignement clé : rendre la saisie d’une séance aussi rapide que sur papier est indispensable pour l’adhésion quotidienne des enseignants',
       ],
     },
   },
