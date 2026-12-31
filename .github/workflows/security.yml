@@ -1,0 +1,38 @@
+name: Security checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: '0 6 * * 1' # chaque lundi 06:00 UTC
+
+# Jeton en lecture seule par défaut (anticipe une compromission du pipeline).
+permissions:
+  contents: read
+
+jobs:
+  dependency-audit:
+    name: npm audit (dépendances vulnérables)
+    runs-on: ubuntu-latest
+    steps:
+      # Conseil durcissement : épingler ces actions par SHA au lieu du tag @v4.
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Auditer les dépendances de production (échoue si high/critical)
+        run: npm audit --omit=dev --audit-level=high
+
+  secret-scan:
+    name: gitleaks (secrets dans le code/historique)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # historique complet pour scanner tous les commits
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

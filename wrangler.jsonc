@@ -2,9 +2,22 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "portefolio",
   "compatibility_date": "2026-04-01",
+  // Worker de déception (honeypot) placé DEVANT les assets statiques.
+  // Il sert le vrai site via le binding ASSETS pour tout chemin légitime
+  // (fail-open) et n'intercepte que les chemins-pièges. Kill-switch : HONEYPOT_DISABLED=1.
+  "main": "worker/index.ts",
+  "observability": { "enabled": true },
+  // Auto-blocage d'IP (OPTIONNEL). Tant que ce bloc est commenté, le Worker
+  // fonctionne sans blocage (pièges + alertes restent actifs). Pour l'activer :
+  //   1) npx wrangler kv namespace create HONEYPOT_KV
+  //   2) colle l'"id" retourné ci-dessous, puis décommente le bloc.
+  // "kv_namespaces": [
+  //   { "binding": "HONEYPOT_KV", "id": "<COLLE_L_ID_KV_ICI>" }
+  // ],
   "assets": {
     "directory": "./dist/portefolio/browser",
     "html_handling": "auto-trailing-slash",
-    "not_found_handling": "single-page-application"
+    "not_found_handling": "single-page-application",
+    "binding": "ASSETS"
   }
 }

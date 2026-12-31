@@ -1,4 +1,12 @@
 User-agent: *
 Allow: /
 
+# Chemins "interdits" = appâts honeypot. Aucun contenu réel : ils piègent les
+# scanners qui lisent robots.txt. Un accès = alerte + tarpit cote Worker.
+Disallow: /admin-legacy/
+Disallow: /old-site/
+Disallow: /backup/
+Disallow: /.git/
+Disallow: /api/internal/
+
 Sitemap: https://dominiquesoule.pages.dev/sitemap.xml

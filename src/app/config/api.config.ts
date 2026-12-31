@@ -9,6 +9,18 @@ export const DEFAULT_PRODUCTION_API_URL = '';
 
 export const LOCAL_LERD_API_URL = 'http://portefolio-api.test/api/v1';
 
+/**
+ * Allow-list des hôtes d'API autorisés EN PRODUCTION pour l'override localStorage.
+ * Défense contre l'exfiltration d'identifiants (audit F2) : même si la valeur
+ * `portfolio_api_base_url` du localStorage est détournée (XSS, ingénierie sociale),
+ * elle ne peut plus rediriger l'email/mot de passe admin vers un domaine arbitraire.
+ * Ajoute ici l'hôte de ton API Laravel quand tu la déploies, ex. 'api.dominiquesoule.com'.
+ * L'hôte de DEFAULT_PRODUCTION_API_URL est autorisé automatiquement.
+ */
+export const ALLOWED_PROD_API_HOSTS: readonly string[] = [
+  // 'api.dominiquesoule.com',
+];
+
 export function isLocalDevHost(): boolean {
   if (typeof window === 'undefined') return false;
   const host = window.location.hostname;
@@ -16,11 +28,30 @@ export function isLocalDevHost(): boolean {
 }
 
 function isAllowedApiUrl(url: string): boolean {
-  if (isLocalDevHost()) {
-    return /^https?:\/\//i.test(url);
+  let parsed: URL;
+  try {
+    parsed = new URL(url);
+  } catch {
+    return false;
   }
-  // In production, strictly require HTTPS to protect admin credentials & tokens in transit
-  return /^https:\/\//i.test(url);
+
+  if (isLocalDevHost()) {
+    // Local dev (Lerd/Laragon) : http ou https vers n'importe quel hôte, pour le confort.
+    return parsed.protocol === 'http:' || parsed.protocol === 'https:';
+  }
+
+  // Production : HTTPS obligatoire ET hôte explicitement autorisé (deny-by-default).
+  if (parsed.protocol !== 'https:') return false;
+
+  const allowed = new Set<string>(ALLOWED_PROD_API_HOSTS);
+  try {
+    if (DEFAULT_PRODUCTION_API_URL) {
+      allowed.add(new URL(DEFAULT_PRODUCTION_API_URL).host);
+    }
+  } catch {
+    // DEFAULT_PRODUCTION_API_URL mal formée : on l'ignore, l'allow-list reste la référence.
+  }
+  return allowed.has(parsed.host);
 }
 
 export function resolveApiBaseUrl(): string {
