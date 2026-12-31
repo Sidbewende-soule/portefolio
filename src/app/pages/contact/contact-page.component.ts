@@ -26,26 +26,17 @@ import { PortfolioStoreService } from '../../services/portfolio-store.service';
             >
               {{ siteCopy().contactHeading }}<span class="text-electric">.</span>
             </h1>
-            <p class="mt-3 mb-0 max-w-[560px] text-[0.95rem] leading-[1.65] text-ink sm:mt-4 sm:text-[1.06rem] md:text-[1.12rem]">
-              {{ siteCopy().contactSubtitle }}
-            </p>
           </header>
 
-          <!-- Direct Contact Cards (Simple & Frictionless, No Form) -->
+          <!-- Direct Contact Cards (Straight to the point) -->
           <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
             <!-- WhatsApp Card (Primary) -->
             <div class="flex flex-col justify-between rounded-xl border border-electric/50 bg-surface p-5 sm:p-6 md:p-7">
               <div>
-                <p class="hidden sm:block m-0 font-code text-[0.72rem] uppercase tracking-[0.2em] text-electric-bright">
-                  01 · Le plus rapide
-                </p>
-                <h2 class="m-0 text-[1.12rem] font-bold tracking-[-0.02em] text-ink-strong sm:mt-2 sm:text-[1.35rem]">
+                <h2 class="m-0 text-[1.12rem] font-bold tracking-[-0.02em] text-ink-strong sm:text-[1.3rem]">
                   WhatsApp
                 </h2>
-                <p class="hidden sm:block mt-2 mb-0 text-[0.92rem] leading-[1.55] text-ink">
-                  {{ siteCopy().contactWhatsappDesc }}
-                </p>
-                <p class="mt-2 mb-0 font-code text-[0.86rem] font-semibold text-ink-strong sm:mt-4 sm:text-[0.88rem]">
+                <p class="mt-2 mb-0 font-code text-[0.86rem] font-semibold text-muted sm:mt-3 sm:text-[0.88rem]">
                   {{ profile().whatsappDisplay || '+226 64 54 83 55' }}
                 </p>
               </div>
@@ -54,7 +45,7 @@ import { PortfolioStoreService } from '../../services/portfolio-store.service';
                 [href]="whatsappHref()"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-md bg-electric px-4 py-3 text-[0.78rem] font-bold uppercase tracking-[0.1em] text-ink-strong shadow-[0_14px_34px_-10px_rgba(234,88,12,0.65)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-electric-bright sm:mt-6 sm:gap-2.5 sm:px-5 sm:py-3.5 sm:text-[0.84rem] sm:tracking-[0.12em]"
+                class="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-md bg-electric px-4 py-3 text-[0.78rem] font-bold uppercase tracking-[0.1em] text-ink-strong shadow-[0_14px_34px_-10px_rgba(234,88,12,0.65)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-electric-bright sm:gap-2.5 sm:px-5 sm:py-3.5 sm:text-[0.84rem] sm:tracking-[0.12em]"
               >
                 <span>Écrire sur WhatsApp</span>
                 <svg class="h-3.5 w-3.5 sm:h-4 sm:w-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -66,21 +57,15 @@ import { PortfolioStoreService } from '../../services/portfolio-store.service';
             <!-- Email Card -->
             <div class="flex flex-col justify-between rounded-xl border border-border/80 bg-surface p-5 sm:p-6 md:p-7">
               <div>
-                <p class="hidden sm:block m-0 font-code text-[0.72rem] uppercase tracking-[0.2em] text-muted">
-                  02 · Email direct
-                </p>
-                <h2 class="m-0 text-[1.12rem] font-bold tracking-[-0.02em] text-ink-strong sm:mt-2 sm:text-[1.35rem]">
+                <h2 class="m-0 text-[1.12rem] font-bold tracking-[-0.02em] text-ink-strong sm:text-[1.3rem]">
                   Email
                 </h2>
-                <p class="hidden sm:block mt-2 mb-0 text-[0.92rem] leading-[1.55] text-ink">
-                  {{ siteCopy().contactEmailDesc }}
-                </p>
-                <p class="mt-2 mb-0 break-all font-code text-[0.82rem] font-semibold text-ink-strong sm:mt-4 sm:text-[0.86rem]">
+                <p class="mt-2 mb-0 break-all font-code text-[0.82rem] font-semibold text-muted sm:mt-3 sm:text-[0.86rem]">
                   {{ profile().email }}
                 </p>
               </div>
 
-              <div class="mt-5 flex flex-col gap-2 sm:mt-6 sm:gap-2.5">
+              <div class="mt-6 flex flex-col gap-2 sm:gap-2.5">
                 <a
                   [href]="mailtoHref()"
                   class="inline-flex w-full items-center justify-center gap-2 rounded-md border border-electric px-4 py-2.5 text-[0.78rem] font-bold uppercase tracking-[0.1em] text-ink-strong transition-colors hover:bg-electric sm:gap-2.5 sm:px-5 sm:py-3 sm:text-[0.84rem] sm:tracking-[0.12em]"
@@ -100,14 +85,6 @@ import { PortfolioStoreService } from '../../services/portfolio-store.service';
                 </button>
               </div>
             </div>
-          </div>
-
-          <!-- Availability Strip (Desktop/Tablet) -->
-          <div class="hidden sm:flex mt-8 flex-wrap items-center justify-between gap-4 border-t border-border/70 pt-6 text-[0.88rem] text-muted">
-            <span>{{ profile().location }}</span>
-            <span class="font-code text-[0.78rem] text-lime-alt">
-              {{ siteCopy().contactAvailabilityNote }}
-            </span>
           </div>
         </div>
 
