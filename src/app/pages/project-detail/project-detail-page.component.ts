@@ -10,7 +10,7 @@ import { PortfolioStoreService } from '../../services/portfolio-store.service';
   imports: [RouterLink],
   template: `
     <article
-      class="page-enter mx-auto w-full max-w-[1160px] px-5 pt-4 pb-12 sm:px-[8.9vw] sm:pt-6 sm:pb-14 md:px-14 md:pt-10"
+      class="page-enter mx-auto w-full max-w-[1160px] px-6 pt-5 pb-14 sm:px-[8.9vw] sm:pt-6 sm:pb-14 md:px-14 md:pt-10"
     >
       <!-- Back Breadcrumb -->
       <div class="mb-8">
@@ -104,10 +104,10 @@ import { PortfolioStoreService } from '../../services/portfolio-store.service';
         </figure>
 
         <!-- 5-Section Structured Engineering Case Study -->
-        <div class="mx-auto max-w-[920px] space-y-8 sm:space-y-11">
+        <div class="mx-auto max-w-[920px] space-y-7 sm:space-y-11">
           <!-- 01 & 02: Context + Problem -->
-          <div class="grid grid-cols-1 gap-6 sm:gap-8 md:grid-cols-2">
-            <section class="rounded-lg border border-border/60 bg-surface p-5 sm:p-7">
+          <div class="grid grid-cols-1 gap-7 sm:gap-8 md:grid-cols-2">
+            <section class="rounded-lg border border-border/60 bg-surface p-6 sm:p-7">
               <p class="m-0 font-code text-[0.68rem] uppercase tracking-[0.18em] text-electric-bright">
                 01 — Le contexte
               </p>
@@ -120,7 +120,7 @@ import { PortfolioStoreService } from '../../services/portfolio-store.service';
             </section>
 
             @if (item.caseStudy.problem) {
-              <section class="rounded-lg border border-border/60 bg-surface p-5 sm:p-7">
+              <section class="rounded-lg border border-border/60 bg-surface p-6 sm:p-7">
                 <p class="m-0 font-code text-[0.68rem] uppercase tracking-[0.18em] text-electric-bright">
                   02 — Le problème
                 </p>
@@ -135,7 +135,7 @@ import { PortfolioStoreService } from '../../services/portfolio-store.service';
           </div>
 
           <!-- 03: Approach & Intervention -->
-          <section class="rounded-lg border border-border/60 bg-surface p-5 sm:p-7">
+          <section class="rounded-lg border border-border/60 bg-surface p-6 sm:p-7">
             <p class="m-0 font-code text-[0.68rem] uppercase tracking-[0.18em] text-electric-bright">
               03 — Mon intervention
             </p>
@@ -148,7 +148,7 @@ import { PortfolioStoreService } from '../../services/portfolio-store.service';
           </section>
 
           <!-- 04: Realization & Delivered Features -->
-          <section class="rounded-lg border border-border/60 bg-surface p-5 sm:p-7">
+          <section class="rounded-lg border border-border/60 bg-surface p-6 sm:p-7">
             <p class="m-0 font-code text-[0.68rem] uppercase tracking-[0.18em] text-electric-bright">
               04 — La réalisation
             </p>
@@ -170,7 +170,7 @@ import { PortfolioStoreService } from '../../services/portfolio-store.service';
 
           <!-- 05: Outcomes & Key Lessons -->
           @if (item.caseStudy.outcomes?.length) {
-            <section class="rounded-lg border border-electric/30 bg-surface p-5 sm:p-7">
+            <section class="rounded-lg border border-electric/30 bg-surface p-6 sm:p-7">
               <p class="m-0 font-code text-[0.68rem] uppercase tracking-[0.18em] text-lime-alt">
                 05 — Résultats &amp; enseignements
               </p>

@@ -23,7 +23,7 @@ import { PortfolioStoreService } from '../../services/portfolio-store.service';
             >
               <span class="font-normal text-lime">/</span>projets<span class="text-electric">.</span>
             </h1>
-            <p class="mt-2.5 mb-0 text-[0.94rem] leading-[1.65] text-ink sm:mt-3 sm:text-[1.04rem]">
+            <p class="mt-2.5 mb-0 hidden text-[0.94rem] leading-[1.65] text-ink sm:block sm:mt-3 sm:text-[1.04rem]">
               {{ featuredCount() }} études de cas approfondies et {{ secondaryCount() }} réalisations complémentaires, conçues en solo ou en équipe.
             </p>
           </div>
@@ -82,14 +82,14 @@ import { PortfolioStoreService } from '../../services/portfolio-store.service';
                   Études de cas approfondies.
                 </h2>
               </div>
-              <p class="m-0 text-[0.84rem] text-muted">
+              <p class="hidden sm:block m-0 text-[0.84rem] text-muted">
                 Contexte, démarche, réalisation et enseignements.
               </p>
             </div>
 
             <ul
               aria-label="Études de cas approfondies"
-              class="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-7"
+              class="grid grid-cols-1 gap-7 lg:grid-cols-2"
               data-reveal="stagger"
             >
               @for (project of featuredFiltered(); track project.id) {
@@ -125,13 +125,13 @@ import { PortfolioStoreService } from '../../services/portfolio-store.service';
 
                   <div class="flex flex-1 flex-col justify-between p-5 sm:p-6 md:p-7">
                     <div>
-                      <p class="m-0 mb-1.5 font-code text-[0.68rem] uppercase tracking-[0.14em] text-muted">
+                      <p class="hidden sm:block m-0 mb-1.5 font-code text-[0.68rem] uppercase tracking-[0.14em] text-muted">
                         {{ project.caseStudy.role }} · {{ project.caseStudy.duration }}
                       </p>
                       <h3 class="m-0 text-[1.06rem] font-bold tracking-[-0.02em] text-ink-strong transition-colors group-hover:text-electric-bright sm:text-[1.22rem]">
                         {{ project.title }}
                       </h3>
-                      <p class="mt-2.5 mb-0 text-[0.9rem] leading-[1.62] text-muted sm:text-[0.94rem]">
+                      <p class="mt-2 mb-0 line-clamp-2 text-[0.88rem] leading-[1.62] text-muted sm:mt-2.5 sm:line-clamp-none sm:text-[0.94rem]">
                         {{ project.summary }}
                       </p>
                     </div>
@@ -181,14 +181,14 @@ import { PortfolioStoreService } from '../../services/portfolio-store.service';
                   Autres réalisations &amp; outils.
                 </h2>
               </div>
-              <p class="m-0 text-[0.84rem] text-muted">
+              <p class="hidden sm:block m-0 text-[0.84rem] text-muted">
                 Missions solo, QA plateforme, refontes et utilitaires web.
               </p>
             </div>
 
             <ul
               aria-label="Autres réalisations et outils"
-              class="grid grid-cols-1 gap-5 sm:grid-cols-2"
+              class="grid grid-cols-1 gap-6 sm:grid-cols-2 sm:gap-5"
               data-reveal="stagger"
             >
               @for (project of secondaryFiltered(); track project.id) {
@@ -209,7 +209,7 @@ import { PortfolioStoreService } from '../../services/portfolio-store.service';
                     />
                   </figure>
 
-                  <div class="flex flex-1 flex-col justify-between p-4 sm:p-5">
+                  <div class="flex flex-1 flex-col justify-between p-5">
                     <div>
                       <div class="mb-1 flex items-center justify-between gap-2 font-code text-[0.66rem] uppercase tracking-[0.12em] text-muted">
                         <span class="truncate">{{ project.category }}</span>

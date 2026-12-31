@@ -25,10 +25,10 @@ import { TechMarqueeComponent } from '../../components/hero/tech-marquee.compone
             >
               <span class="font-normal text-lime">/</span>à-propos<span class="text-electric">.</span>
             </h1>
-            <p class="mt-4 mb-0 text-[1rem] font-semibold leading-[1.48] text-ink-strong sm:mt-5 sm:text-[1.18rem] md:text-[1.32rem]">
+            <p class="mt-4 mb-0 text-[1rem] font-semibold leading-[1.52] text-ink-strong sm:mt-5 sm:text-[1.18rem] md:text-[1.32rem]">
               {{ siteCopy().aboutIntroHeadline }}
             </p>
-            <p class="mt-3 mb-0 text-[0.94rem] leading-[1.68] text-ink sm:text-[1.04rem] md:text-[1.08rem]">
+            <p class="mt-3.5 mb-0 line-clamp-4 text-[0.92rem] leading-[1.72] text-muted sm:line-clamp-none sm:text-[1.04rem] sm:text-ink md:text-[1.08rem]">
               {{ siteCopy().aboutIntroBody }}
             </p>
           </div>
@@ -71,9 +71,9 @@ import { TechMarqueeComponent } from '../../components/hero/tech-marquee.compone
           />
         </div>
 
-        <div class="grid grid-cols-1 gap-5 sm:gap-6 md:grid-cols-2" data-reveal="stagger">
+        <div class="grid grid-cols-1 gap-6 md:grid-cols-2" data-reveal="stagger">
           @for (pillar of pillars(); track pillar.id) {
-            <article class="ola-card flex flex-col justify-between border border-border/55 p-5 sm:p-7 md:p-8">
+            <article class="ola-card flex flex-col justify-between border border-border/55 p-6 sm:p-7 md:p-8">
               <div>
                 <div class="mb-3 flex flex-wrap items-center justify-between gap-2 sm:mb-4">
                   <span class="font-code text-[0.74rem] font-semibold text-electric-bright sm:text-[0.78rem]">
@@ -86,7 +86,7 @@ import { TechMarqueeComponent } from '../../components/hero/tech-marquee.compone
                 <h3 class="m-0 text-[1.05rem] font-bold tracking-[-0.025em] text-ink-strong sm:text-[1.28rem]">
                   {{ pillar.title }}
                 </h3>
-                <p class="mt-2 mb-0 text-[0.92rem] leading-[1.65] text-ink sm:mt-3 sm:mb-5 sm:text-[0.96rem]">
+                <p class="mt-2.5 mb-0 line-clamp-3 text-[0.9rem] leading-[1.68] text-muted sm:mt-3 sm:mb-5 sm:line-clamp-none sm:text-[0.96rem] sm:text-ink">
                   {{ pillar.description }}
                 </p>
               </div>
@@ -115,14 +115,14 @@ import { TechMarqueeComponent } from '../../components/hero/tech-marquee.compone
           </h2>
         </div>
 
-        <div class="grid grid-cols-1 gap-4 sm:gap-5 md:grid-cols-2 lg:grid-cols-3 lg:gap-6" data-reveal="stagger">
+        <div class="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3 lg:gap-6" data-reveal="stagger">
           @for (group of stackCategories(); track group.id) {
-            <div class="rounded border border-border/60 bg-surface p-5 shadow-[0_10px_22px_-16px_rgba(0,0,0,0.45)] sm:p-6">
+            <div class="rounded border border-border/60 bg-surface p-6 shadow-[0_10px_22px_-16px_rgba(0,0,0,0.45)]">
               <h3 class="m-0 font-code text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-electric-bright sm:text-[0.76rem]">
                 {{ group.label }}
               </h3>
               @if (group.description) {
-                <p class="mt-2 mb-0 text-[0.82rem] leading-[1.55] text-muted">
+                <p class="hidden sm:block mt-2 mb-0 text-[0.82rem] leading-[1.55] text-muted">
                   {{ group.description }}
                 </p>
               }
@@ -163,18 +163,18 @@ import { TechMarqueeComponent } from '../../components/hero/tech-marquee.compone
           />
         </div>
 
-        <ol class="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4" data-reveal="stagger">
+        <ol class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4" data-reveal="stagger">
           @for (step of processSteps(); track step.number) {
-            <li class="flex flex-col justify-between rounded border border-border/60 bg-surface p-5 sm:p-6">
+            <li class="flex flex-col justify-between rounded border border-border/60 bg-surface p-6">
               <div>
-                <div class="mb-2.5 flex items-center justify-between sm:mb-4">
+                <div class="mb-3 flex items-center justify-between sm:mb-4">
                   <span class="font-display text-[1.1rem] font-extrabold text-electric-bright sm:text-[1.35rem]">
                     {{ step.number }}
                   </span>
                   <span class="hidden sm:inline font-code text-[0.7rem] text-muted">{{ step.duration }}</span>
                 </div>
-                <h3 class="m-0 text-[0.96rem] font-bold text-ink-strong sm:text-[1.02rem]">{{ step.title }}</h3>
-                <p class="mt-2 mb-0 text-[0.9rem] leading-[1.62] text-muted sm:mt-2.5 sm:text-[0.92rem]">
+                <h3 class="m-0 text-[0.98rem] font-bold text-ink-strong sm:text-[1.02rem]">{{ step.title }}</h3>
+                <p class="mt-2.5 mb-0 line-clamp-3 text-[0.88rem] leading-[1.68] text-muted sm:line-clamp-none sm:text-[0.92rem]">
                   {{ step.summary }}
                 </p>
               </div>

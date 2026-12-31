@@ -7,7 +7,7 @@ import { PortfolioStoreService } from '../../services/portfolio-store.service';
   template: `
     <section
       aria-labelledby="contact-heading"
-      class="page-enter relative overflow-hidden py-8 sm:py-12 md:py-16"
+      class="page-enter relative overflow-hidden py-10 sm:py-12 md:py-16"
     >
       <!-- Subtle Ambient Glow -->
       <div class="pointer-events-none absolute inset-0 z-0" aria-hidden="true">
@@ -29,9 +29,9 @@ import { PortfolioStoreService } from '../../services/portfolio-store.service';
           </header>
 
           <!-- Direct Contact Cards (Straight to the point) -->
-          <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+          <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
             <!-- WhatsApp Card (Primary) -->
-            <div class="flex flex-col justify-between rounded-xl border border-electric/50 bg-surface p-5 sm:p-6 md:p-7">
+            <div class="flex flex-col justify-between rounded-xl border border-electric/50 bg-surface p-6 md:p-7">
               <div>
                 <h2 class="m-0 text-[1.12rem] font-bold tracking-[-0.02em] text-ink-strong sm:text-[1.3rem]">
                   WhatsApp
@@ -55,7 +55,7 @@ import { PortfolioStoreService } from '../../services/portfolio-store.service';
             </div>
 
             <!-- Email Card -->
-            <div class="flex flex-col justify-between rounded-xl border border-border/80 bg-surface p-5 sm:p-6 md:p-7">
+            <div class="flex flex-col justify-between rounded-xl border border-border/80 bg-surface p-6 md:p-7">
               <div>
                 <h2 class="m-0 text-[1.12rem] font-bold tracking-[-0.02em] text-ink-strong sm:text-[1.3rem]">
                   Email
@@ -88,8 +88,8 @@ import { PortfolioStoreService } from '../../services/portfolio-store.service';
           </div>
         </div>
 
-        <!-- Right Orange African Vessels Sculptural Artwork (Optimized WebP) -->
-        <aside class="flex justify-center lg:col-span-5">
+        <!-- Right Orange African Vessels Sculptural Artwork (Optimized WebP, hidden on small mobile to keep page compact) -->
+        <aside class="hidden justify-center sm:flex lg:col-span-5">
           <div class="relative w-full max-w-[140px] sm:max-w-[260px] lg:max-w-[400px]">
             <div aria-hidden="true" class="pointer-events-none absolute -inset-6 rounded-full bg-electric/16 blur-3xl"></div>
             <img

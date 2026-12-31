@@ -78,14 +78,14 @@ import { PortfolioStoreService } from '../../services/portfolio-store.service';
           <div class="col-span-2 md:col-span-8 md:self-start">
             <p
               data-home-stagger
-              class="m-0 max-w-[36ch] text-[1rem] leading-[1.72] text-ink sm:max-w-[490px] sm:text-[1.04rem] md:mt-5 md:max-w-[540px] md:text-[1.06rem] md:leading-[1.72]"
+              class="m-0 max-w-[34ch] text-[0.96rem] leading-[1.7] text-ink/90 sm:max-w-[490px] sm:text-[1.04rem] sm:text-ink md:mt-5 md:max-w-[540px] md:text-[1.06rem] md:leading-[1.72]"
             >
               {{ siteCopy().heroSubtitle }}
             </p>
 
             <div
               data-home-stagger
-              class="mt-7 flex flex-wrap items-center gap-x-6 gap-y-4 sm:mt-8 md:gap-x-7"
+              class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4 md:gap-x-7"
             >
               <a
                 routerLink="/contact"
@@ -158,7 +158,7 @@ import { PortfolioStoreService } from '../../services/portfolio-store.service';
             </a>
           </div>
 
-          <ul class="grid grid-cols-1 gap-6 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 lg:gap-6" data-reveal="stagger">
+          <ul class="grid grid-cols-1 gap-7 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 lg:gap-6" data-reveal="stagger">
             @for (project of featuredProjects(); track project.id) {
               <li class="ola-card group relative flex flex-col overflow-hidden border border-border/60">
                 <a
@@ -180,7 +180,7 @@ import { PortfolioStoreService } from '../../services/portfolio-store.service';
                     </span>
                   </div>
 
-                  <div class="flex flex-1 flex-col justify-between p-4 sm:p-5">
+                  <div class="flex flex-1 flex-col justify-between p-5">
                     <div>
                       <p class="hidden sm:block m-0 mb-1 font-code text-[0.68rem] uppercase tracking-[0.14em] text-muted">
                         {{ project.category }}
