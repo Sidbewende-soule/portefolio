@@ -31,23 +31,6 @@ import { TechMarqueeComponent } from '../../components/hero/tech-marquee.compone
             <p class="mt-3 mb-0 text-[0.94rem] leading-[1.68] text-ink sm:text-[1.04rem] md:text-[1.08rem]">
               {{ siteCopy().aboutIntroBody }}
             </p>
-
-            <!-- Explicit Positioning Strip (Desktop/Tablet) -->
-            <div class="hidden sm:flex mt-7 flex-wrap gap-2.5">
-              @for (badge of siteCopy().aboutBadges; track badge; let idx = $index) {
-                <span
-                  class="rounded border bg-canvas/80 px-3 py-1.5 font-code text-[0.74rem] backdrop-blur-sm"
-                  [class.border-electric/45]="idx === 0"
-                  [class.text-electric-bright]="idx === 0"
-                  [class.border-lime/45]="idx === 1"
-                  [class.text-lime-alt]="idx === 1"
-                  [class.border-border]="idx > 1"
-                  [class.text-ink]="idx > 1"
-                >
-                  {{ badge }}
-                </span>
-              }
-            </div>
           </div>
 
           <!-- Dominique's Original Portrait -->

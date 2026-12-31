@@ -105,11 +105,7 @@ export const DEFAULT_SITE_COPY: SiteCopy = {
     'Je suis Dominique SOULE, ingénieur logiciel & architecte de solutions numériques à Ouagadougou.',
   aboutIntroBody:
     'Mon parcours m’a appris qu’un produit durable commence avant le code : je modélise d’abord les données, les règles métier et la sécurité pour livrer des systèmes fiables qui grandissent sans friction. Que j’intervienne en solo ou au sein d’une équipe, j’utilise l’IA (Claude, Gemini, Codex) comme un levier transversal pour prototyper vite, sécuriser les livraisons et automatiser les tâches à faible valeur.',
-  aboutBadges: [
-    '✦ Architecture & systèmes métier',
-    '✦ Web, Mobile & API',
-    '✦ IA en accélérateur transversal',
-  ],
+  aboutBadges: [],
   contactEyebrow: 'Réponse sous 24h ouvrées',
   contactHeading: 'Parlons de votre projet',
   contactSubtitle:
