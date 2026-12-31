@@ -178,9 +178,6 @@ import { TechMarqueeComponent } from '../../components/hero/tech-marquee.compone
                   {{ step.summary }}
                 </p>
               </div>
-              <p class="hidden sm:block mt-5 mb-0 border-t border-border/60 pt-3 font-code text-[0.72rem] text-lime-alt">
-                → {{ step.deliverable }}
-              </p>
             </li>
           }
         </ol>
