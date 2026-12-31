@@ -37,7 +37,7 @@ import { PortfolioStoreService } from '../../services/portfolio-store.service';
 
           <!-- Meta Bar -->
           <dl
-            class="mt-6 grid grid-cols-1 gap-x-8 gap-y-3.5 border-y border-border py-4 text-[0.9rem] sm:mt-8 sm:grid-cols-3 sm:gap-y-5 sm:py-6 sm:text-[0.94rem]"
+            class="mt-6 grid grid-cols-1 gap-x-8 gap-y-3.5 border-y border-border py-4 text-[0.9rem] sm:mt-8 sm:grid-cols-2 sm:gap-y-5 sm:py-6 sm:text-[0.94rem]"
           >
             <div>
               <dt class="font-code text-[0.7rem] uppercase tracking-[0.16em] text-muted">Mon rôle</dt>
@@ -46,34 +46,6 @@ import { PortfolioStoreService } from '../../services/portfolio-store.service';
             <div>
               <dt class="font-code text-[0.7rem] uppercase tracking-[0.16em] text-muted">Durée</dt>
               <dd class="m-0 mt-1 font-semibold text-ink-strong">{{ item.caseStudy.duration }}</dd>
-            </div>
-            <div>
-              <dt class="font-code text-[0.7rem] uppercase tracking-[0.16em] text-muted">Accès</dt>
-              <dd class="m-0 mt-1">
-                @if (item.url.startsWith('/')) {
-                  <a
-                    [routerLink]="item.url"
-                    class="ola-arrow-link max-w-full text-[0.88rem] sm:text-[0.9rem]"
-                  >
-                    {{ item.domain }}
-                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <path d="M3.5 12.5 12.5 3.5M6 3.5h6.5V10" />
-                    </svg>
-                  </a>
-                } @else {
-                  <a
-                    [href]="item.url"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="ola-arrow-link max-w-full break-all text-[0.88rem] sm:break-normal sm:text-[0.9rem]"
-                  >
-                    {{ item.domain }}
-                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <path d="M3.5 12.5 12.5 3.5M6 3.5h6.5V10" />
-                    </svg>
-                  </a>
-                }
-              </dd>
             </div>
           </dl>
         </header>
