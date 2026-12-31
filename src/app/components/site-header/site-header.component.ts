@@ -158,7 +158,7 @@ interface SiteNavLink {
         </div>
 
         <!-- Mobile Nav + Desktop Right Editorial Signature Column -->
-        <div class="relative z-10 flex flex-1 flex-col justify-between lg:col-span-7 lg:p-9">
+        <div class="relative z-10 flex flex-1 flex-col justify-between lg:col-span-7 lg:justify-center lg:p-9">
           <!-- Desktop Close Button inside Modal -->
           <button
             type="button"
@@ -195,20 +195,12 @@ interface SiteNavLink {
 
           <!-- Desktop Personal Signature Editorial Content -->
           <div
-            class="hidden transition-all duration-300 lg:block lg:pr-8"
+            class="hidden transition-all duration-300 lg:block lg:pr-10"
             [style.opacity]="menuOpen() ? '1' : '0'"
             [style.transform]="menuOpen() ? 'translateY(0)' : 'translateY(14px)'"
             [style.transition-delay]="menuOpen() ? '100ms' : '0ms'"
           >
-            <p class="m-0 inline-flex items-center gap-2 font-code text-[0.7rem] uppercase tracking-[0.22em] text-electric-bright">
-              <span class="h-1.5 w-1.5 rounded-full bg-electric-bright" aria-hidden="true"></span>
-              Touche personnelle · {{ profile().availability }}
-            </p>
-            <h2 class="mt-3 mb-0 font-display text-[1.55rem] font-extrabold leading-[1.18] tracking-[-0.03em] text-ink-strong">
-              Ancré dans ma culture,<br />
-              tourné vers <span class="text-electric-bright">l’ingénierie.</span>
-            </h2>
-            <p class="mt-3.5 mb-0 text-[0.92rem] leading-[1.68] text-muted">
+            <p class="m-0 text-[1rem] leading-[1.72] text-ink">
               Au-delà du code, chaque produit que je conçois porte une identité claire, une architecture durable et une exigence de détail assumée.
             </p>
           </div>
