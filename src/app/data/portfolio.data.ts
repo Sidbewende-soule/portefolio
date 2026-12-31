@@ -111,7 +111,7 @@ export const DEFAULT_SITE_COPY: SiteCopy = {
   contactSubtitle:
     'Applications métier, plateformes web/mobile, paiements ou refontes exigeantes — échangeons directement sur WhatsApp ou par email.',
   contactWhatsappDesc:
-    'Idéal pour un premier échange rapide : le message s’adapte automatiquement au type de projet sélectionné.',
+    'Idéal pour un premier échange rapide afin de cadrer votre besoin et vos objectifs.',
   contactEmailDesc:
     'Parfait si vous souhaitez transmettre un cahier des charges, des maquettes ou un contexte détaillé.',
   contactAvailabilityNote: 'Réponse garantie sous 24 heures ouvrées',

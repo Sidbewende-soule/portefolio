@@ -191,14 +191,6 @@ describe('App — Portfolio Multi-Pages Dominique SOULE', () => {
     const waLink = el.querySelector<HTMLAnchorElement>('main a[href^="https://wa.me/22664548355?text="]');
     expect(waLink).toBeTruthy();
 
-    const scopeBtn = Array.from(el.querySelectorAll<HTMLButtonElement>('[role="group"] button')).find(
-      (b) => b.textContent?.includes('Logiciel métier')
-    );
-    expect(scopeBtn).toBeTruthy();
-    scopeBtn?.click();
-    fixture.detectChanges();
-    expect(waLink?.getAttribute('href')).toContain('logiciel%20m%C3%A9tier');
-
     const mailLink = el.querySelector<HTMLAnchorElement>('main a[href^="mailto:sidbewendesoule@gmail.com"]');
     expect(mailLink).toBeTruthy();
     expect(mailLink?.getAttribute('href')).toContain('subject=');

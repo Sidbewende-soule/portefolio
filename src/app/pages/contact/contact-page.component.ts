@@ -1,35 +1,6 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { PortfolioStoreService } from '../../services/portfolio-store.service';
 
-interface ProjectScopeOption {
-  id: string;
-  label: string;
-  message: string;
-}
-
-const PROJECT_SCOPES: ProjectScopeOption[] = [
-  {
-    id: 'metier',
-    label: 'Logiciel métier & tableau de bord',
-    message: 'un logiciel métier / tableau de bord sur mesure',
-  },
-  {
-    id: 'app',
-    label: 'Application Web / Mobile & API',
-    message: 'une application web ou mobile avec API',
-  },
-  {
-    id: 'paiement',
-    label: 'Paiements & Fintech',
-    message: 'une plateforme avec intégration de paiements (Mobile Money / cartes)',
-  },
-  {
-    id: 'ia-site',
-    label: 'Automatisation IA / Refonte',
-    message: 'une automatisation IA ou une refonte de plateforme',
-  },
-];
-
 @Component({
   selector: 'app-contact-page',
   standalone: true,
@@ -59,33 +30,6 @@ const PROJECT_SCOPES: ProjectScopeOption[] = [
               {{ siteCopy().contactSubtitle }}
             </p>
           </header>
-
-          <!-- Accepted Project Scopes (One-Click Prefill for WhatsApp & Email) -->
-          <div class="mb-6 sm:mb-7">
-            <p class="m-0 mb-2.5 font-code text-[0.68rem] uppercase tracking-[0.16em] text-muted">
-              Types de projets acceptés · cliquez pour préremplir le message
-            </p>
-            <div class="flex flex-wrap gap-2" role="group" aria-label="Type de projet souhaité">
-              @for (scope of projectScopes; track scope.id) {
-                <button
-                  type="button"
-                  (click)="toggleScope(scope.id)"
-                  [attr.aria-pressed]="selectedScopeId() === scope.id"
-                  class="rounded border px-3 py-1.5 text-[0.76rem] font-medium transition-colors sm:text-[0.8rem]"
-                  [class.border-electric]="selectedScopeId() === scope.id"
-                  [class.bg-electric/15]="selectedScopeId() === scope.id"
-                  [class.text-ink-strong]="selectedScopeId() === scope.id"
-                  [class.border-border]="selectedScopeId() !== scope.id"
-                  [class.bg-surface]="selectedScopeId() !== scope.id"
-                  [class.text-muted]="selectedScopeId() !== scope.id"
-                  [class.hover:border-electric/60]="selectedScopeId() !== scope.id"
-                  [class.hover:text-ink-strong]="selectedScopeId() !== scope.id"
-                >
-                  {{ scope.label }}
-                </button>
-              }
-            </div>
-          </div>
 
           <!-- Direct Contact Cards (Simple & Frictionless, No Form) -->
           <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
@@ -190,35 +134,18 @@ export class ContactPageComponent {
   readonly profile = this.store.profile;
   readonly siteCopy = this.store.siteCopy;
   readonly copied = signal(false);
-  readonly projectScopes = PROJECT_SCOPES;
-  readonly selectedScopeId = signal<string | null>(null);
-
-  readonly activeScope = computed(
-    () => this.projectScopes.find((s) => s.id === this.selectedScopeId()) ?? null
-  );
 
   readonly whatsappHref = computed(() => {
     const number = (this.profile().whatsappNumber || '22664548355').replace(/[^0-9]/g, '');
-    const scope = this.activeScope();
-    const text = scope
-      ? `Bonjour Dominique, je souhaite discuter d’un projet concernant ${scope.message}.`
-      : 'Bonjour Dominique, je viens de votre portfolio et je souhaite discuter d’un projet.';
+    const text = 'Bonjour Dominique, je viens de votre portfolio et je souhaite discuter d’un projet.';
     return `https://wa.me/${number}?text=${encodeURIComponent(text)}`;
   });
 
   readonly mailtoHref = computed(() => {
     const email = this.profile().email;
-    const scope = this.activeScope();
-    if (!scope) {
-      return `mailto:${email}`;
-    }
-    const subject = encodeURIComponent(`Projet — ${scope.label}`);
+    const subject = encodeURIComponent('Prise de contact — Nouveau projet');
     return `mailto:${email}?subject=${subject}`;
   });
-
-  toggleScope(id: string): void {
-    this.selectedScopeId.update((current) => (current === id ? null : id));
-  }
 
   copyEmail(): void {
     if (typeof navigator !== 'undefined' && navigator.clipboard) {
