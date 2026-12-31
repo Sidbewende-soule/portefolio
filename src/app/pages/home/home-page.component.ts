@@ -26,8 +26,8 @@ import { PortfolioStoreService } from '../../services/portfolio-store.service';
           aria-hidden="true"
         ></div>
 
-        <!-- Side-by-Side Sculpted Rail: Airy Stacked Title Left + Symbol Right on Mobile; Full 2-Column on Desktop -->
-        <div class="relative z-10 mx-auto grid w-full max-w-[1320px] grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-8 px-6 sm:gap-x-8 sm:gap-y-9 sm:px-[8.9vw] md:grid-cols-12 md:gap-x-10 md:gap-y-0 md:px-14 lg:gap-x-12 xl:px-20">
+        <!-- Side-by-Side Sculpted Rail: Airy Stacked Title Left + Elevated Symbol Top-Right on Mobile; Full 2-Column on Desktop -->
+        <div class="relative z-10 mx-auto grid w-full max-w-[1320px] grid-cols-[minmax(0,1fr)_auto] items-center gap-x-5 gap-y-8 px-6 sm:gap-x-8 sm:gap-y-9 sm:px-[8.9vw] md:grid-cols-12 md:gap-x-10 md:gap-y-0 md:px-14 lg:gap-x-12 xl:px-20">
           <!-- Title Block (Left beside Symbol on Mobile; Top-Left on Desktop) -->
           <div class="min-w-0 md:col-span-8 md:self-end">
             <div
@@ -53,11 +53,11 @@ import { PortfolioStoreService } from '../../services/portfolio-store.service';
             </h1>
           </div>
 
-          <!-- Sculpted Orange Symbol (Balanced Right beside Title on Mobile; Centered Right Column on Desktop) -->
-          <div class="flex translate-x-2.5 -translate-y-10 items-center justify-end sm:translate-x-3 sm:-translate-y-12 md:col-span-4 md:row-span-2 md:translate-x-0 md:translate-y-0 md:self-center" aria-hidden="true">
-            <div class="relative w-[clamp(96px,27.5vw,160px)] md:w-[230px] lg:w-[295px] xl:w-[335px]">
+          <!-- Sculpted Orange Symbol (Elevated Top-Right clear of text on Mobile; Centered Right Column on Desktop) -->
+          <div class="flex self-start translate-x-1 -translate-y-8 items-start justify-end sm:translate-x-2 sm:-translate-y-10 md:col-span-4 md:row-span-2 md:translate-x-0 md:translate-y-0 md:items-center md:self-center" aria-hidden="true">
+            <div class="relative w-[clamp(80px,22vw,132px)] md:w-[230px] lg:w-[295px] xl:w-[335px]">
               <div
-                class="pointer-events-none absolute -inset-5 rounded-full bg-electric/26 blur-2xl sm:-inset-6 md:-inset-8 md:bg-electric/18 md:blur-3xl"
+                class="pointer-events-none absolute -inset-4 rounded-full bg-electric/18 blur-2xl sm:-inset-5 md:-inset-8 md:bg-electric/18 md:blur-3xl"
               ></div>
               <div class="relative aspect-square w-full">
                 <img
