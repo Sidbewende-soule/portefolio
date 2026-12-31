@@ -26,9 +26,6 @@ import { PortfolioStoreService } from '../../services/portfolio-store.service';
       @if (project(); as item) {
         <!-- Editorial Case Study Header -->
         <header class="max-w-[940px]">
-          <p class="m-0 mb-2 font-code text-[0.7rem] uppercase tracking-[0.18em] text-muted sm:mb-3 sm:text-[0.76rem]">
-            Étude de cas · {{ item.category }} · {{ item.year }}
-          </p>
           <h1
             class="m-0 font-display text-[clamp(1.6rem,4.2vw,3.3rem)] font-extrabold tracking-[-0.04em] leading-[1.08] text-ink-strong"
           >
