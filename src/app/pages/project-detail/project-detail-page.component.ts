@@ -35,15 +35,6 @@ import { PortfolioStoreService } from '../../services/portfolio-store.service';
             {{ item.summary }}
           </p>
 
-          @if (item.caseStudy.statusNote) {
-            <p
-              class="mt-4 mb-0 rounded-md border border-electric/35 bg-surface px-4 py-2.5 text-[0.84rem] leading-[1.55] text-ink sm:text-[0.88rem]"
-            >
-              <strong class="font-semibold text-electric-bright">Note :</strong>
-              {{ item.caseStudy.statusNote }}
-            </p>
-          }
-
           <!-- Meta Bar -->
           <dl
             class="mt-6 grid grid-cols-1 gap-x-8 gap-y-3.5 border-y border-border py-4 text-[0.9rem] sm:mt-8 sm:grid-cols-3 sm:gap-y-5 sm:py-6 sm:text-[0.94rem]"
@@ -183,6 +174,13 @@ import { PortfolioStoreService } from '../../services/portfolio-store.service';
                 }
               </ul>
             </section>
+          }
+
+          <!-- Subtle Footnote (Demo Data Notice) -->
+          @if (item.caseStudy.statusNote) {
+            <p class="m-0 text-[0.78rem] italic leading-[1.6] text-muted/80">
+              * {{ item.caseStudy.statusNote }}
+            </p>
           }
 
           <!-- Next Project + Contact CTA -->

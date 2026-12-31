@@ -150,7 +150,7 @@ export const DECK_PROJECTS: DeckProject[] = [
       role: 'Conception & développement produit (en équipe)',
       duration: '8 semaines',
       statusNote:
-        'Produit métier & démonstration — les montants et tableaux de bord visibles sur l’aperçu reposent sur des données de démonstration.',
+        'Les montants et tableaux de bord visibles sur l’aperçu reposent sur des données de démonstration.',
       context:
         'De nombreuses PME commerciales gèrent encore leur catalogue produits, leurs proformas, leurs bons de commande, leurs livraisons et leurs encaissements sur des tableurs dispersés, ce qui complique le suivi quotidien de la trésorerie.',
       problem:
@@ -435,7 +435,7 @@ export const DECK_PROJECTS: DeckProject[] = [
       role: 'Conception & développement (solo)',
       duration: '6 semaines',
       statusNote:
-        'Produit métier & démonstration — les séances et indicateurs visibles sur l’aperçu reposent sur des données de démonstration.',
+        'Les séances et indicateurs visibles sur l’aperçu reposent sur des données de démonstration.',
       context:
         'Dans de nombreux établissements scolaires, les cahiers de texte papier se perdent, s’abîment ou restent difficiles à contrôler régulièrement, ce qui complique le suivi de l’avancement des programmes par la direction.',
       problem:
